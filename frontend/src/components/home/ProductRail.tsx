@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import type { ProductCard as ProductCardType } from "@/lib/types";
 
 type ProductRailProps = {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   subtitle?: string;
   products: ProductCardType[];
@@ -57,19 +57,19 @@ export function ProductRail({
   const showArrows = canPrev || canNext;
 
   return (
-    <section className="container-page py-16 sm:py-20">
+    <section className="container-page py-12 sm:py-16">
       <div className="flex items-end justify-between gap-6">
         <div>
-          <span className="eyebrow">{eyebrow}</span>
-          <h2 className="mt-3 text-3xl sm:text-4xl">{title}</h2>
-          {subtitle && <p className="mt-3 max-w-md text-muted">{subtitle}</p>}
+          {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+          <h2 className="mt-2 text-2xl sm:text-3xl">{title}</h2>
+          {subtitle && <p className="mt-2 max-w-md text-muted-foreground">{subtitle}</p>}
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
           {viewAllHref && (
             <Link
               href={viewAllHref}
-              className="hidden items-center gap-1 text-sm font-medium text-coral-600 hover:text-coral-700 sm:inline-flex"
+              className="hidden h-9 items-center gap-1 rounded-pill bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover sm:inline-flex"
             >
               {tc("viewAll")}
               <ArrowRight className="h-4 w-4 rtl:rotate-180" />
@@ -81,25 +81,25 @@ export function ProductRail({
                 onClick={() => emblaApi?.scrollPrev()}
                 disabled={!canPrev}
                 label={t("prev")}
-                icon={<ChevronLeft className="h-5 w-5 rtl:rotate-180" />}
+                icon={<ChevronLeft className="h-4 w-4 rtl:rotate-180" />}
               />
               <RailButton
                 onClick={() => emblaApi?.scrollNext()}
                 disabled={!canNext}
                 label={t("next")}
-                icon={<ChevronRight className="h-5 w-5 rtl:rotate-180" />}
+                icon={<ChevronRight className="h-4 w-4 rtl:rotate-180" />}
               />
             </div>
           )}
         </div>
       </div>
 
-      <div className="mt-9 overflow-hidden" ref={emblaRef}>
-        <div className="flex gap-5">
+      <div className="mt-7 overflow-hidden" ref={emblaRef}>
+        <div className="flex gap-4">
           {products.map((product) => (
             <div
               key={product.id}
-              className="min-w-0 flex-[0_0_64%] sm:flex-[0_0_42%] md:flex-[0_0_31%] lg:flex-[0_0_23.5%]"
+              className="min-w-0 flex-[0_0_70%] sm:flex-[0_0_42%] md:flex-[0_0_31%] lg:flex-[0_0_calc(25%-0.75rem)]"
             >
               <ProductCard product={product} />
             </div>
@@ -128,9 +128,9 @@ function RailButton({
       disabled={disabled}
       aria-label={label}
       className={cn(
-        "grid h-10 w-10 place-items-center rounded-full border border-teal-700/20 text-teal-800 transition-colors",
-        "hover:border-teal-700 hover:bg-teal-700/5",
-        "disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-teal-700/20 disabled:hover:bg-transparent",
+        "grid h-9 w-9 place-items-center rounded-full border border-border text-foreground transition-colors",
+        "hover:border-foreground hover:bg-card",
+        "disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-border disabled:hover:bg-transparent",
       )}
     >
       {icon}
