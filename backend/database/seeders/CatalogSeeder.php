@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Enums\LinkType;
 use App\Enums\ProductBadge;
+use App\Enums\ProductType;
 use App\Enums\TagType;
 use App\Models\Category;
 use App\Models\HeroSlide;
@@ -11,10 +12,14 @@ use App\Models\Page;
 use App\Models\Product;
 use App\Models\Setting;
 use App\Models\Tag;
-use Illuminate\Database\Eloquent\Model;
+use App\Support\MastermindContent;
 use Illuminate\Database\Seeder;
-use Spatie\MediaLibrary\HasMedia;
 
+/**
+ * Mastermind demo catalogue: electronics and digital products (EN / AR).
+ * Products ship without photos; the storefront renders a clean monochrome
+ * placeholder until images are uploaded in the admin.
+ */
 class CatalogSeeder extends Seeder
 {
     /** @var array<string, Category> */
@@ -33,9 +38,9 @@ class CatalogSeeder extends Seeder
         $this->seedSettings();
     }
 
-    protected function makeCategory(string $key, array $name, ?string $parentKey = null): Category
+    protected function makeCategory(string $key, array $name, ?string $parentKey = null, ?array $description = null): Category
     {
-        $category = new Category(['name' => $name, 'is_active' => true]);
+        $category = new Category(['name' => $name, 'description' => $description, 'is_active' => true]);
 
         if ($parentKey && isset($this->cat[$parentKey])) {
             $this->cat[$parentKey]->appendNode($category);
@@ -48,18 +53,25 @@ class CatalogSeeder extends Seeder
 
     protected function seedCategories(): void
     {
-        // Level 1 — the three product families shown in "Shop by Categories"
-        $this->makeCategory('cosmetics', ['en' => 'Cosmetics & Skincare', 'ar' => 'مستحضرات التجميل والعناية بالبشرة', 'fr' => 'Cosmétiques et soins de la peau']);
-        $this->makeCategory('supplements', ['en' => 'Food Supplements', 'ar' => 'المكمّلات الغذائية', 'fr' => 'Compléments alimentaires']);
-        $this->makeCategory('devices', ['en' => 'Medical Devices', 'ar' => 'الأجهزة الطبية', 'fr' => 'Dispositifs médicaux']);
+        $this->makeCategory('electronics', ['en' => 'Electronics', 'ar' => 'الإلكترونيات'], null, [
+            'en' => 'Genuine devices and accessories with official warranty.',
+            'ar' => 'أجهزة وإكسسوارات أصلية بضمان رسمي.',
+        ]);
+        $this->makeCategory('digital', ['en' => 'Digital Products', 'ar' => 'المنتجات الرقمية'], null, [
+            'en' => 'Software licences, subscriptions and gift cards — delivered in minutes.',
+            'ar' => 'تراخيص برامج واشتراكات وبطاقات هدايا — تصلك خلال دقائق.',
+        ]);
 
-        // Level 2 (under Cosmetics & Skincare)
-        $this->makeCategory('cleansers', ['en' => 'Cleansers', 'ar' => 'المنظّفات', 'fr' => 'Nettoyants'], 'cosmetics');
-        $this->makeCategory('facecare', ['en' => 'Face Care', 'ar' => 'العناية بالوجه', 'fr' => 'Soins du visage'], 'cosmetics');
-        $this->makeCategory('suncare', ['en' => 'Sun Care', 'ar' => 'الحماية من الشمس', 'fr' => 'Protection solaire'], 'cosmetics');
-        $this->makeCategory('bodycare', ['en' => 'Body Care', 'ar' => 'العناية بالجسم', 'fr' => 'Soins du corps'], 'cosmetics');
+        $this->makeCategory('laptops', ['en' => 'Laptops', 'ar' => 'لابتوبات'], 'electronics');
+        $this->makeCategory('phones', ['en' => 'Phones & Tablets', 'ar' => 'موبايلات وتابلت'], 'electronics');
+        $this->makeCategory('audio', ['en' => 'Audio', 'ar' => 'صوتيات'], 'electronics');
+        $this->makeCategory('wearables', ['en' => 'Wearables', 'ar' => 'ساعات ذكية'], 'electronics');
+        $this->makeCategory('gaming', ['en' => 'Gaming', 'ar' => 'ألعاب'], 'electronics');
+        $this->makeCategory('accessories', ['en' => 'Accessories', 'ar' => 'إكسسوارات'], 'electronics');
 
-        $this->seedCategoryMedia();
+        $this->makeCategory('software', ['en' => 'Software & Licences', 'ar' => 'برامج وتراخيص'], 'digital');
+        $this->makeCategory('subscriptions', ['en' => 'Subscriptions', 'ar' => 'اشتراكات'], 'digital');
+        $this->makeCategory('giftcards', ['en' => 'Gift Cards', 'ar' => 'بطاقات هدايا'], 'digital');
     }
 
     protected function makeTag(string $key, TagType $type, array $name): void
@@ -69,31 +81,33 @@ class CatalogSeeder extends Seeder
 
     protected function seedTags(): void
     {
-        $this->makeTag('oily', TagType::SkinType, ['en' => 'Oily', 'ar' => 'دهنية', 'fr' => 'Grasse']);
-        $this->makeTag('dry', TagType::SkinType, ['en' => 'Dry', 'ar' => 'جافة', 'fr' => 'Sèche']);
-        $this->makeTag('combination', TagType::SkinType, ['en' => 'Combination', 'ar' => 'مختلطة', 'fr' => 'Mixte']);
-        $this->makeTag('sensitive', TagType::SkinType, ['en' => 'Sensitive', 'ar' => 'حساسة', 'fr' => 'Sensible']);
+        foreach (['apple' => 'Apple', 'samsung' => 'Samsung', 'lenovo' => 'Lenovo', 'sony' => 'Sony', 'microsoft' => 'Microsoft', 'anker' => 'Anker'] as $key => $brand) {
+            $this->makeTag($key, TagType::Brand, ['en' => $brand, 'ar' => $brand]);
+        }
 
-        $this->makeTag('acne', TagType::Concern, ['en' => 'Acne', 'ar' => 'حب الشباب', 'fr' => 'Acné']);
-        $this->makeTag('aging', TagType::Concern, ['en' => 'Anti-aging', 'ar' => 'مكافحة الشيخوخة', 'fr' => 'Anti-âge']);
-        $this->makeTag('brightening', TagType::Concern, ['en' => 'Brightening', 'ar' => 'تفتيح البشرة', 'fr' => 'Éclat']);
-        $this->makeTag('hydration', TagType::Concern, ['en' => 'Hydration', 'ar' => 'الترطيب', 'fr' => 'Hydratation']);
+        $this->makeTag('windows', TagType::Platform, ['en' => 'Windows', 'ar' => 'ويندوز']);
+        $this->makeTag('macos', TagType::Platform, ['en' => 'macOS', 'ar' => 'ماك']);
+        $this->makeTag('playstation', TagType::Platform, ['en' => 'PlayStation', 'ar' => 'بلايستيشن']);
+        $this->makeTag('steam', TagType::Platform, ['en' => 'Steam', 'ar' => 'ستيم']);
 
-        $this->makeTag('vegan', TagType::Highlight, ['en' => 'Vegan', 'ar' => 'نباتي', 'fr' => 'Végan']);
-        $this->makeTag('fragrance-free', TagType::Highlight, ['en' => 'Fragrance-free', 'ar' => 'خالٍ من العطور', 'fr' => 'Sans parfum']);
-        $this->makeTag('derm-tested', TagType::Highlight, ['en' => 'Dermatologist-tested', 'ar' => 'مختبَر سريريًا', 'fr' => 'Testé dermatologiquement']);
+        $this->makeTag('anc', TagType::Feature, ['en' => 'Noise cancelling', 'ar' => 'عزل الضوضاء']);
+        $this->makeTag('wireless', TagType::Feature, ['en' => 'Wireless', 'ar' => 'لاسلكي']);
+        $this->makeTag('5g', TagType::Feature, ['en' => '5G', 'ar' => '5G']);
+        $this->makeTag('fast-charging', TagType::Feature, ['en' => 'Fast charging', 'ar' => 'شحن سريع']);
+        $this->makeTag('instant', TagType::Feature, ['en' => 'Instant delivery', 'ar' => 'تسليم فوري']);
     }
 
     protected function seedProducts(): void
     {
         foreach ($this->products() as $data) {
             $product = Product::create([
+                'product_type' => $data['type'] ?? ProductType::Physical,
                 'name' => $data['name'],
                 'short_description' => $data['short'],
                 'description' => $data['description'],
-                'ingredients' => $data['ingredients'],
-                'benefits' => $data['benefits'],
-                'how_to_use' => $data['how_to_use'],
+                'ingredients' => $data['specs'],
+                'benefits' => $data['highlights'],
+                'how_to_use' => $data['setup'],
                 'price' => $data['price'],
                 'compare_at_price' => $data['compare_at'] ?? null,
                 'currency' => 'USD',
@@ -103,7 +117,10 @@ class CatalogSeeder extends Seeder
                 'primary_category_id' => $this->cat[$data['category']]->id,
             ]);
 
-            $product->categories()->sync([$this->cat[$data['category']]->id]);
+            $product->categories()->sync([
+                $this->cat[$data['category']]->id,
+                $this->cat[$data['category']]->parent_id,
+            ]);
             $product->tags()->sync(collect($data['tags'])->map(fn ($k) => $this->tag[$k]->id)->all());
 
             foreach ($data['variants'] ?? [] as $i => $variant) {
@@ -116,104 +133,158 @@ class CatalogSeeder extends Seeder
                     'is_active' => true,
                 ]);
             }
-
-            foreach ($data['images'] ?? [] as $image) {
-                $this->attachMedia($product, 'gallery', $image, $product->getTranslation('name', 'en'));
-            }
         }
     }
 
     protected function products(): array
     {
+        $digitalSetup = [
+            'en' => ['Complete your order', 'Receive the code by email / WhatsApp within minutes', 'Redeem it on the official platform'],
+            'ar' => ['أكمل طلبك', 'استلم الكود بالبريد / واتساب خلال دقائق', 'فعّله على المنصة الرسمية'],
+        ];
+
         return [
             [
-                'category' => 'cleansers', 'price' => 15.00,
-                'badges' => [ProductBadge::NewArrival->value],
-                'tags' => ['oily', 'acne', 'derm-tested'],
-                'name' => ['en' => 'Dermo Glow Facial Cleanser', 'ar' => 'ديرمو غلو غسول الوجه', 'fr' => 'Dermo Glow Nettoyant Visage'],
-                'short' => ['en' => 'Exfoliating AHA/BHA foaming face wash.', 'ar' => 'غسول رغوي مقشّر بأحماض AHA وBHA.', 'fr' => 'Nettoyant moussant exfoliant AHA/BHA.'],
-                'description' => ['en' => 'A foaming cleanser with glycolic and salicylic acids that exfoliates dead cells, deeply unclogs pores and purifies the skin for a clearer, brighter and more balanced complexion.', 'ar' => 'غسول رغوي بحمضي الجلايكوليك والساليسيليك يقشّر الخلايا الميتة وينظّف المسام بعمق وينقّي البشرة لإطلالة أكثر صفاءً وإشراقًا وتوازنًا.', 'fr' => 'Un nettoyant moussant à l’acide glycolique et salicylique qui exfolie les cellules mortes, désincruste les pores en profondeur et purifie la peau pour un teint plus net, éclatant et équilibré.'],
-                'ingredients' => ['en' => 'Glycolic Acid (AHA), Salicylic Acid (BHA), Aloe Vera, Allantoin, Tea Tree Oil.', 'ar' => 'حمض الجلايكوليك (AHA)، حمض الساليسيليك (BHA)، الصبار، الألانتوين، زيت شجرة الشاي.', 'fr' => 'Acide glycolique (AHA), Acide salicylique (BHA), Aloe vera, Allantoïne, Huile d’arbre à thé.'],
-                'benefits' => ['en' => ['Exfoliates dead skin cells', 'Reduces blemishes and acne marks', 'Purifies and calms inflammation', 'Regulates excess sebum'], 'ar' => ['يقشّر خلايا الجلد الميتة', 'يقلّل الشوائب وآثار حب الشباب', 'ينقّي البشرة ويهدّئ الالتهاب', 'ينظّم إفراز الدهون الزائدة'], 'fr' => ['Exfolie les cellules mortes', 'Réduit les imperfections et cicatrices d’acné', 'Purifie la peau et réduit l’inflammation', 'Régule l’excès de sébum']],
-                'how_to_use' => ['en' => ['Apply to wet skin', 'Lather in circular motions for one minute', 'Rinse thoroughly with water'], 'ar' => ['ضعيه على بشرة مبللة', 'دلّكيه بحركات دائرية لمدة دقيقة', 'اشطفيه جيدًا بالماء'], 'fr' => ['Appliquer sur peau mouillée', 'Faire mousser par mouvements circulaires une minute', 'Rincer abondamment']],
-                'variants' => [['name' => '150 ml', 'sku' => 'DG-CL-150']],
-                'images' => ['cleanser.jpg', 'collection.jpg'],
-            ],
-            [
-                'category' => 'facecare', 'price' => 28.00,
+                'category' => 'laptops', 'price' => 1148.00, 'compare_at' => 1349.00,
                 'featured' => true, 'badges' => [ProductBadge::Bestseller->value],
-                'tags' => ['brightening', 'hydration', 'derm-tested'],
-                'name' => ['en' => 'Clarifying Day Cream', 'ar' => 'كريم التفتيح النهاري', 'fr' => 'Crème Clarifiante Jour'],
-                'short' => ['en' => 'Brightening day moisturiser for an even tone.', 'ar' => 'مرطّب نهاري مفتّح لتوحيد لون البشرة.', 'fr' => 'Soin de jour clarifiant pour un teint unifié.'],
-                'description' => ['en' => 'A daytime clarifying cream with niacinamide, hyaluronic acid, alpha arbutin and kojic acid that reduces dark spots, evens tone and delivers lasting hydration.', 'ar' => 'كريم نهاري مفتّح يحتوي على النياسيناميد وحمض الهيالورونيك وألفا أربوتين وحمض الكوجيك، يقلّل البقع الداكنة ويوحّد اللون ويمنح ترطيبًا يدوم طويلًا.', 'fr' => 'Une crème de jour clarifiante au niacinamide, acide hyaluronique, alpha arbutine et acide kojique qui atténue les taches, unifie le teint et apporte une hydratation durable.'],
-                'ingredients' => ['en' => 'Niacinamide (Vitamin B3), Hyaluronic Acid, Alpha Arbutin, Kojic Acid.', 'ar' => 'نياسيناميد (فيتامين B3)، حمض الهيالورونيك، ألفا أربوتين، حمض الكوجيك.', 'fr' => 'Niacinamide (Vitamine B3), Acide hyaluronique, Alpha arbutine, Acide kojique.'],
-                'benefits' => ['en' => ['Reduces pigmentation spots', 'Evens skin tone', 'Intense, long-lasting hydration', 'Fades hyperpigmentation and post-blemish marks'], 'ar' => ['يقلّل البقع التصبغية', 'يوحّد لون البشرة', 'ترطيب مكثّف يدوم طويلًا', 'يخفّف التصبّغ وآثار ما بعد الحبوب'], 'fr' => ['Réduit les taches pigmentaires', 'Unifie la couleur de la peau', 'Hydratation intense et durable', 'Atténue l’hyperpigmentation et les taches post-inflammatoires']],
-                'how_to_use' => ['en' => ['Apply in the morning', 'Massage into the face in circular motions until absorbed'], 'ar' => ['يُطبّق صباحًا', 'دلّكيه على الوجه بحركات دائرية حتى الامتصاص'], 'fr' => ['Appliquer le matin', 'Masser le visage par mouvements circulaires pour faciliter la pénétration']],
-                'variants' => [['name' => '50 ml', 'sku' => 'DV-CJ-50']],
-                'images' => ['day-cream.jpg', 'day-cream-alt.jpg'],
+                'tags' => ['lenovo', 'windows'],
+                'name' => ['en' => 'Lenovo ThinkPad E16 Gen 2 — 16" WUXGA, Core Ultra 7', 'ar' => 'لينوفو ثينك باد E16 الجيل الثاني — 16 بوصة، Core Ultra 7'],
+                'short' => ['en' => 'Business laptop with a 16" display, 32GB RAM and all-day battery.', 'ar' => 'لابتوب أعمال بشاشة 16 بوصة وذاكرة 32 جيجا وبطارية تدوم طوال اليوم.'],
+                'description' => ['en' => 'A dependable 16-inch workhorse with Intel Core Ultra 7, a sharp WUXGA anti-glare display, a spill-resistant keyboard and the security features businesses expect.', 'ar' => 'لابتوب عملي بشاشة 16 بوصة ومعالج Intel Core Ultra 7 وشاشة WUXGA مضادة للانعكاس ولوحة مفاتيح مقاومة للسوائل وميزات أمان تحتاجها الشركات.'],
+                'specs' => ['en' => 'Intel Core Ultra 7 155H · 32GB DDR5 · 1TB NVMe SSD · 16" WUXGA IPS 300 nits · Wi-Fi 6E · Windows 11 Pro', 'ar' => 'Intel Core Ultra 7 155H · ذاكرة 32 جيجا DDR5 · تخزين 1 تيرا NVMe · شاشة 16 بوصة WUXGA IPS · Wi-Fi 6E · ويندوز 11 برو'],
+                'highlights' => ['en' => ['Intel Core Ultra 7 with AI boost', '32GB RAM for heavy multitasking', 'Spill-resistant keyboard', 'Fingerprint reader & privacy shutter'], 'ar' => ['معالج Intel Core Ultra 7 مع تسريع الذكاء الاصطناعي', 'ذاكرة 32 جيجا لتعدد المهام', 'لوحة مفاتيح مقاومة للسوائل', 'قارئ بصمة وغطاء كاميرا للخصوصية']],
+                'setup' => ['en' => ['Charge fully before first use', 'Sign in to Windows and run updates', 'Register warranty on the Lenovo support site'], 'ar' => ['اشحن الجهاز بالكامل قبل أول استخدام', 'سجّل الدخول لويندوز وشغّل التحديثات', 'سجّل الضمان على موقع دعم لينوفو']],
+                'variants' => [['name' => '32GB / 1TB', 'sku' => 'LNV-E16G2-32-1T'], ['name' => '16GB / 512GB', 'sku' => 'LNV-E16G2-16-512', 'price' => 949.00]],
             ],
             [
-                'category' => 'facecare', 'price' => 30.00,
-                'featured' => true, 'badges' => [ProductBadge::Bestseller->value],
-                'tags' => ['brightening', 'aging', 'derm-tested'],
-                'name' => ['en' => 'Clarifying Night Cream', 'ar' => 'كريم التفتيح الليلي', 'fr' => 'Crème Clarifiante Nuit'],
-                'short' => ['en' => 'Overnight brightening and barrier repair.', 'ar' => 'تفتيح ليلي وإصلاح لحاجز البشرة.', 'fr' => 'Éclat et réparation de la barrière, la nuit.'],
-                'description' => ['en' => 'A night clarifying cream with ceramides, niacinamide, alpha arbutin, kojic acid, vitamin C and licorice extract that brightens, evens tone and strengthens the skin barrier while you sleep.', 'ar' => 'كريم ليلي مفتّح يحتوي على السيراميد والنياسيناميد وألفا أربوتين وحمض الكوجيك وفيتامين C وخلاصة العرقسوس، يفتّح ويوحّد اللون ويقوّي حاجز البشرة أثناء النوم.', 'fr' => 'Une crème de nuit clarifiante aux céramides, niacinamide, alpha arbutine, acide kojique, vitamine C et extrait de réglisse qui illumine, unifie le teint et renforce la barrière cutanée pendant le sommeil.'],
-                'ingredients' => ['en' => 'Ceramides, Niacinamide (B3), Alpha Arbutin, Kojic Acid, Vitamin C, Licorice Extract.', 'ar' => 'سيراميد، نياسيناميد (B3)، ألفا أربوتين، حمض الكوجيك، فيتامين C، خلاصة العرقسوس.', 'fr' => 'Céramides, Niacinamide (B3), Alpha arbutine, Acide kojique, Vitamine C, Extrait de réglisse.'],
-                'benefits' => ['en' => ['Reduces pigmentation spots', 'Evens skin tone', 'Reinforces the skin barrier', 'Fades hyperpigmentation and post-blemish marks'], 'ar' => ['يقلّل البقع التصبغية', 'يوحّد لون البشرة', 'يقوّي حاجز البشرة', 'يخفّف التصبّغ وآثار ما بعد الحبوب'], 'fr' => ['Réduit les taches pigmentaires', 'Unifie la couleur de la peau', 'Renforce la barrière cutanée', 'Atténue l’hyperpigmentation et les taches post-inflammatoires']],
-                'how_to_use' => ['en' => ['Apply at night', 'Massage into the face in circular motions until absorbed'], 'ar' => ['يُطبّق ليلًا', 'دلّكيه على الوجه بحركات دائرية حتى الامتصاص'], 'fr' => ['Appliquer la nuit', 'Masser le visage par mouvements circulaires pour faciliter la pénétration']],
-                'variants' => [['name' => '50 ml', 'sku' => 'DV-CN-50']],
-                'images' => ['night-cream.jpg', 'product-1.jpg'],
-            ],
-            [
-                'category' => 'suncare', 'price' => 22.00,
-                'featured' => true, 'badges' => [ProductBadge::Bestseller->value, ProductBadge::NewArrival->value],
-                'tags' => ['sensitive', 'fragrance-free', 'derm-tested'],
-                'name' => ['en' => 'Dermo Protect Sunscreen', 'ar' => 'ديرمو بروتكت واقٍ شمسي', 'fr' => 'Dermo Protect Crème Solaire'],
-                'short' => ['en' => 'High mineral protection, no chemical filters.', 'ar' => 'حماية معدنية عالية بدون فلاتر كيميائية.', 'fr' => 'Haute protection minérale, sans filtres chimiques.'],
-                'description' => ['en' => 'A broad-spectrum mineral sunscreen free of chemical filters. It protects against UVA and UVB rays with a non-greasy, fast-absorbing, non-comedogenic and fragrance-free formula suitable for every skin type.', 'ar' => 'واقٍ شمسي معدني واسع الطيف خالٍ من الفلاتر الكيميائية. يحمي من أشعة UVA وUVB بتركيبة غير دهنية سريعة الامتصاص وغير مسدّة للمسام وخالية من العطور تناسب جميع أنواع البشرة.', 'fr' => 'Un écran solaire minéral large spectre sans filtres chimiques. Il protège des rayons UVA et UVB avec une formule non grasse, à absorption rapide, non comédogène et sans parfum, adaptée à tous les types de peau.'],
-                'ingredients' => ['en' => 'Zinc Oxide, natural-origin actives, Glycerin, Tocopherol (Vitamin E).', 'ar' => 'أكسيد الزنك، مكوّنات ذات أصل طبيعي، جليسرين، توكوفيرول (فيتامين E).', 'fr' => 'Oxyde de zinc, actifs d’origine naturelle, Glycérine, Tocophérol (Vitamine E).'],
-                'benefits' => ['en' => ['Broad-spectrum UVA/UVB protection', 'Lightweight, non-greasy texture', 'Hypoallergenic and fragrance-free', 'Non-comedogenic — suits acne-prone skin'], 'ar' => ['حماية واسعة الطيف من UVA وUVB', 'قوام خفيف غير دهني', 'مضاد للحساسية وخالٍ من العطور', 'غير مسدّ للمسام ويناسب البشرة المعرّضة للحبوب'], 'fr' => ['Protection large spectre UVA/UVB', 'Texture légère et non grasse', 'Hypoallergénique et sans parfum', 'Non comédogène, idéal pour les peaux à imperfections']],
-                'how_to_use' => ['en' => ['Apply generously before sun exposure', 'Reapply every 2 to 4 hours'], 'ar' => ['ضعيه بسخاء قبل التعرّض للشمس', 'أعيدي تطبيقه كل ساعتين إلى أربع ساعات'], 'fr' => ['Appliquer généreusement avant l’exposition au soleil', 'Renouveler l’application toutes les 2 à 4 heures']],
-                'variants' => [['name' => '50 ml', 'sku' => 'DP-SS-50']],
-                'images' => ['brightening-spf.jpg', 'hero-campaign.jpg'],
-            ],
-            [
-                'category' => 'bodycare', 'price' => 20.00,
-                'tags' => ['dry', 'hydration', 'brightening'],
-                'name' => ['en' => 'Nourishing Body Lotion', 'ar' => 'لوشن الجسم المغذّي', 'fr' => 'Lait de Corps Nourrissant'],
-                'short' => ['en' => 'Brightening, fast-absorbing daily body care.', 'ar' => 'عناية يومية مفتّحة سريعة الامتصاص للجسم.', 'fr' => 'Soin corporel éclat, à absorption rapide.'],
-                'description' => ['en' => 'A nourishing body lotion with niacinamide, glycerin, alpha arbutin, kojic acid, vitamin C and glycolic acid that hydrates, gently exfoliates and evens the skin tone.', 'ar' => 'لوشن مغذٍّ للجسم يحتوي على النياسيناميد والجليسرين وألفا أربوتين وحمض الكوجيك وفيتامين C وحمض الجلايكوليك، يرطّب ويقشّر بلطف ويوحّد لون البشرة.', 'fr' => 'Un lait corporel nourrissant au niacinamide, glycérine, alpha arbutine, acide kojique, vitamine C et acide glycolique qui hydrate, exfolie en douceur et unifie le teint.'],
-                'ingredients' => ['en' => 'Niacinamide (B3), Glycerin, Alpha Arbutin, Kojic Acid, Vitamin C, Glycolic Acid (AHA).', 'ar' => 'نياسيناميد (B3)، جليسرين، ألفا أربوتين، حمض الكوجيك، فيتامين C، حمض الجلايكوليك (AHA).', 'fr' => 'Niacinamide (B3), Glycérine, Alpha arbutine, Acide kojique, Vitamine C, Acide glycolique (AHA).'],
-                'benefits' => ['en' => ['Deep, lasting hydration', 'Brightens and evens the skin tone', 'Gently exfoliates for smoother skin', 'Softens and comforts the body'], 'ar' => ['ترطيب عميق يدوم طويلًا', 'يفتّح ويوحّد لون البشرة', 'يقشّر بلطف لبشرة أنعم', 'ينعّم الجسم ويمنحه الراحة'], 'fr' => ['Hydratation profonde et durable', 'Éclaircit et unifie le teint', 'Exfolie en douceur pour une peau plus lisse', 'Adoucit et apaise le corps']],
-                'how_to_use' => ['en' => ['Warm a generous amount between your palms for 3 seconds', 'Massage upward from ankles to waist, then wrists to shoulders, and lower abdomen upward for 2 minutes'], 'ar' => ['دفّئي كمية وفيرة بين راحتيك لمدة 3 ثوانٍ', 'دلّكيه صعودًا من الكاحلين إلى الخصر، ثم من المعصمين إلى الكتفين، ومن أسفل البطن إلى الأعلى لمدة دقيقتين'], 'fr' => ['Chauffez une noix de produit entre les paumes 3 secondes', 'Massez en remontant des chevilles vers la taille, des poignets vers les épaules, puis du bas-ventre vers le haut pendant 2 minutes']],
-                'variants' => [['name' => '250 ml', 'sku' => 'DV-BL-250']],
-                'images' => ['body-lotion.jpg', 'body-lotion-pump.jpg'],
-            ],
-            [
-                'category' => 'bodycare', 'price' => 18.00,
+                'category' => 'laptops', 'price' => 1299.00,
                 'badges' => [ProductBadge::NewArrival->value],
-                'tags' => ['sensitive', 'fragrance-free', 'derm-tested'],
-                'name' => ['en' => 'Dermo Cica Repair Cream', 'ar' => 'ديرمو سيكا كريم مصلح', 'fr' => 'Dermo Cica Crème Cicatrisante'],
-                'short' => ['en' => 'Soothing repair cream for fast healing.', 'ar' => 'كريم مهدّئ ومصلح لالتئام سريع.', 'fr' => 'Crème réparatrice apaisante pour une guérison rapide.'],
-                'description' => ['en' => 'A repairing cream with beeswax, beta-sitosterol, panthenol, aloe vera, zinc oxide and plant oils that forms a breathable barrier, soothes and speeds up skin recovery. Fragrance-free and suitable for all ages, including during pregnancy and breastfeeding.', 'ar' => 'كريم مصلح يحتوي على شمع العسل وبيتا-سيتوستيرول والبانثينول والصبار وأكسيد الزنك وزيوت نباتية، يشكّل طبقة حاجزة تسمح بالتنفّس ويهدّئ ويسرّع تعافي البشرة. خالٍ من العطور ويناسب جميع الأعمار، بما في ذلك أثناء الحمل والرضاعة.', 'fr' => 'Une crème réparatrice à la cire d’abeille, au bêta-sitostérol, au panthénol, à l’aloe vera, à l’oxyde de zinc et aux huiles végétales qui forme une barrière respirante, apaise et accélère la réparation de la peau. Sans parfum et convient à tous les âges, y compris pendant la grossesse et l’allaitement.'],
-                'ingredients' => ['en' => 'Beeswax, Beta-sitosterol, Panthenol, Aloe Vera Extract, Zinc Oxide, Sesame Oil, Olive Oil, Almond Oil.', 'ar' => 'شمع العسل، بيتا-سيتوستيرول، بانثينول، خلاصة الصبار، أكسيد الزنك، زيت السمسم، زيت الزيتون، زيت اللوز.', 'fr' => 'Cire d’abeille, Bêta-sitostérol, Panthénol, Extrait d’aloe vera, Oxyde de zinc, Huile de sésame, Huile d’olive, Huile d’amande.'],
-                'benefits' => ['en' => ['Forms a breathable protective barrier', 'Reduces inflammation and itching', 'Deeply hydrates and speeds regeneration', 'Supports skin repair'], 'ar' => ['يشكّل طبقة حاجزة واقية تسمح بالتنفّس', 'يقلّل الالتهاب والحكة', 'يرطّب بعمق ويسرّع التجدّد', 'يدعم إصلاح البشرة'], 'fr' => ['Forme une barrière respirante protectrice', 'Réduit les inflammations et démangeaisons', 'Hydrate en profondeur et accélère la régénération', 'Soutient la réparation de la peau']],
-                'how_to_use' => ['en' => ['Apply a thin layer to wounds, cuts or burns 2–3 times a day', 'Cover with a bandage or dressing if needed'], 'ar' => ['ضعي طبقة رقيقة على الجروح أو الحروق مرتين إلى ثلاث مرات يوميًا', 'غطّيها بضمادة أو لاصق عند الحاجة'], 'fr' => ['Appliquer une fine couche sur les plaies, blessures ou brûlures 2 à 3 fois par jour', 'Recouvrir d’un pansement si nécessaire']],
-                'variants' => [['name' => '50 ml', 'sku' => 'DC-RC-50']],
-                'images' => ['product-1.jpg', 'collection.jpg'],
+                'tags' => ['apple', 'macos'],
+                'name' => ['en' => 'MacBook Air 13" — M3, 16GB, 512GB', 'ar' => 'ماك بوك إير 13 بوصة — M3، 16 جيجا، 512 جيجا'],
+                'short' => ['en' => 'Thin, silent and fast — up to 18 hours of battery life.', 'ar' => 'نحيف وصامت وسريع — بطارية تصل إلى 18 ساعة.'],
+                'description' => ['en' => 'The M3 chip makes everyday work and creative apps feel instant, in a fanless design that weighs just 1.24 kg.', 'ar' => 'شريحة M3 تجعل العمل اليومي وتطبيقات الإبداع فورية، بتصميم بدون مروحة ووزن 1.24 كجم فقط.'],
+                'specs' => ['en' => 'Apple M3 (8-core CPU, 10-core GPU) · 16GB unified memory · 512GB SSD · 13.6" Liquid Retina · 2× Thunderbolt · MagSafe 3', 'ar' => 'شريحة Apple M3 · ذاكرة موحدة 16 جيجا · تخزين 512 جيجا · شاشة Liquid Retina مقاس 13.6 · منفذا Thunderbolt · MagSafe 3'],
+                'highlights' => ['en' => ['Fanless and completely silent', 'Up to 18 hours of battery', 'Supports two external displays (lid closed)'], 'ar' => ['بدون مروحة وصامت تمامًا', 'بطارية حتى 18 ساعة', 'يدعم شاشتين خارجيتين (مع غلق الغطاء)']],
+                'setup' => ['en' => ['Open the lid to power on', 'Sign in with your Apple ID', 'Migrate data from your old Mac if needed'], 'ar' => ['افتح الغطاء للتشغيل', 'سجّل الدخول بحساب Apple ID', 'انقل بياناتك من الماك القديم عند الحاجة']],
+                'variants' => [['name' => 'Midnight', 'sku' => 'APL-MBA13-M3-MID'], ['name' => 'Starlight', 'sku' => 'APL-MBA13-M3-STL'], ['name' => 'Space Gray', 'sku' => 'APL-MBA13-M3-SG']],
             ],
             [
-                'category' => 'facecare', 'price' => 24.00,
-                'tags' => ['sensitive', 'hydration', 'fragrance-free', 'derm-tested'],
-                'name' => ['en' => 'Dermanthenol Repair Cream', 'ar' => 'ديرمانثينول كريم مرمّم', 'fr' => 'Dermanthenol Crème Réparatrice'],
-                'short' => ['en' => 'Panthenol, ceramide & hyaluronic repair.', 'ar' => 'إصلاح بالبانثينول والسيراميد وحمض الهيالورونيك.', 'fr' => 'Réparation panthénol, céramide & acide hyaluronique.'],
-                'description' => ['en' => 'A restorative cream with panthenol (provitamin B5), ceramides and hyaluronic acid that deeply soothes, repairs and reinforces the skin barrier for soft, revitalised and visibly healthier skin.', 'ar' => 'كريم مرمّم يحتوي على البانثينول (بروفيتامين B5) والسيراميد وحمض الهيالورونيك، يهدّئ ويصلح ويقوّي حاجز البشرة بعمق لبشرة ناعمة ومتجدّدة وأكثر صحة.', 'fr' => 'Une crème réparatrice au panthénol (provitamine B5), aux céramides et à l’acide hyaluronique qui apaise, répare et renforce en profondeur la barrière cutanée pour une peau douce, revitalisée et visiblement plus saine.'],
-                'ingredients' => ['en' => 'Panthenol (Provitamin B5), Ceramides, Hyaluronic Acid.', 'ar' => 'بانثينول (بروفيتامين B5)، سيراميد، حمض الهيالورونيك.', 'fr' => 'Panthénol (Provitamine B5), Céramides, Acide hyaluronique.'],
-                'benefits' => ['en' => ['Intense, long-lasting hydration', 'Repairs and soothes irritated skin', 'Reinforces the skin barrier', 'Regeneration and natural radiance'], 'ar' => ['ترطيب مكثّف يدوم طويلًا', 'يصلح ويهدّئ البشرة المتهيّجة', 'يقوّي حاجز البشرة', 'تجدّد وإشراقة طبيعية'], 'fr' => ['Hydratation intense et longue durée', 'Répare et apaise les peaux irritées', 'Renforce la barrière cutanée', 'Régénération et éclat naturel']],
-                'how_to_use' => ['en' => ['Apply to dry or irritated areas', 'Use morning and/or night until absorbed'], 'ar' => ['ضعيه على المناطق الجافة أو المتهيّجة', 'استخدميه صباحًا و/أو مساءً حتى الامتصاص'], 'fr' => ['Appliquer sur les zones sèches ou irritées', 'Utiliser matin et/ou soir jusqu’à absorption']],
-                'variants' => [['name' => '50 ml', 'sku' => 'DM-RC-50']],
-                'images' => ['collection.jpg', 'serum.jpg'],
+                'category' => 'phones', 'price' => 899.00, 'compare_at' => 999.00,
+                'featured' => true, 'badges' => [ProductBadge::Bestseller->value],
+                'tags' => ['samsung', '5g', 'fast-charging'],
+                'name' => ['en' => 'Samsung Galaxy S25 — 256GB', 'ar' => 'سامسونج جالاكسي S25 — 256 جيجا'],
+                'short' => ['en' => 'Compact flagship with Galaxy AI and a 50MP triple camera.', 'ar' => 'هاتف رائد بحجم مدمج مع Galaxy AI وكاميرا ثلاثية 50 ميجا.'],
+                'description' => ['en' => 'A 6.2-inch flagship with Snapdragon 8 Elite, a bright 120Hz display and seven years of OS updates.', 'ar' => 'هاتف رائد بشاشة 6.2 بوصة ومعالج Snapdragon 8 Elite وشاشة 120 هرتز ساطعة وتحديثات نظام لمدة سبع سنوات.'],
+                'specs' => ['en' => 'Snapdragon 8 Elite · 12GB RAM · 256GB · 6.2" FHD+ 120Hz AMOLED · 50MP + 12MP + 10MP · 4000 mAh · 25W charging', 'ar' => 'Snapdragon 8 Elite · رام 12 جيجا · 256 جيجا · شاشة AMOLED مقاس 6.2 بتردد 120 هرتز · كاميرات 50 + 12 + 10 ميجا · بطارية 4000 مللي أمبير · شحن 25 واط'],
+                'highlights' => ['en' => ['Galaxy AI features built in', '7 years of Android updates', 'IP68 water and dust resistance'], 'ar' => ['ميزات Galaxy AI مدمجة', 'تحديثات أندرويد لمدة 7 سنوات', 'مقاومة الماء والغبار IP68']],
+                'setup' => ['en' => ['Insert your SIM and power on', 'Use Smart Switch to transfer data', 'Sign in to your Samsung account'], 'ar' => ['ركّب الشريحة وشغّل الهاتف', 'استخدم Smart Switch لنقل البيانات', 'سجّل الدخول لحساب سامسونج']],
+                'variants' => [['name' => 'Navy', 'sku' => 'SMS-S25-256-NV'], ['name' => 'Icy Blue', 'sku' => 'SMS-S25-256-IB'], ['name' => 'Silver Shadow', 'sku' => 'SMS-S25-256-SS']],
+            ],
+            [
+                'category' => 'audio', 'price' => 279.99, 'compare_at' => 399.99,
+                'featured' => true, 'badges' => [ProductBadge::Bestseller->value],
+                'tags' => ['sony', 'anc', 'wireless'],
+                'name' => ['en' => 'Sony WH-1000XM5 Wireless Noise Cancelling Headphones', 'ar' => 'سماعة سوني WH-1000XM5 لاسلكية بعزل الضوضاء'],
+                'short' => ['en' => 'Industry-leading noise cancelling with 30-hour battery.', 'ar' => 'عزل ضوضاء رائد وبطارية تدوم 30 ساعة.'],
+                'description' => ['en' => 'Eight microphones and two processors cancel noise automatically, while the lightweight design stays comfortable for long flights and workdays.', 'ar' => 'ثمانية ميكروفونات ومعالجان يعزلون الضوضاء تلقائيًا، وتصميم خفيف مريح لرحلات الطيران الطويلة وأيام العمل.'],
+                'specs' => ['en' => 'Bluetooth 5.2 · LDAC · 30 h battery (ANC on) · 3-min charge = 3 h playback · USB-C · 250 g', 'ar' => 'بلوتوث 5.2 · LDAC · بطارية 30 ساعة (مع العزل) · شحن 3 دقائق = 3 ساعات تشغيل · USB-C · وزن 250 جرام'],
+                'highlights' => ['en' => ['Auto noise-cancelling optimiser', 'Crystal-clear calls with 4 beamforming mics', 'Multipoint: connect two devices at once'], 'ar' => ['ضبط تلقائي لعزل الضوضاء', 'مكالمات واضحة بأربعة ميكروفونات', 'الاتصال بجهازين في نفس الوقت']],
+                'setup' => ['en' => ['Hold the power button for 7 seconds to pair', 'Install the Sony Headphones Connect app', 'Update the firmware'], 'ar' => ['اضغط زر التشغيل 7 ثوانٍ للاقتران', 'ثبّت تطبيق Sony Headphones Connect', 'حدّث البرنامج الثابت']],
+                'variants' => [['name' => 'Black', 'sku' => 'SNY-XM5-BK'], ['name' => 'Silver', 'sku' => 'SNY-XM5-SL']],
+            ],
+            [
+                'category' => 'audio', 'price' => 179.00, 'compare_at' => 249.00,
+                'badges' => [ProductBadge::NewArrival->value],
+                'tags' => ['apple', 'anc', 'wireless'],
+                'name' => ['en' => 'Apple AirPods Pro (2nd generation) — USB-C', 'ar' => 'أبل إيربودز برو (الجيل الثاني) — USB-C'],
+                'short' => ['en' => 'Active noise cancellation, Adaptive Audio and a USB-C case.', 'ar' => 'عزل ضوضاء نشط وصوت تكيّفي وعلبة USB-C.'],
+                'description' => ['en' => 'The H2 chip delivers up to 2× more noise cancellation, personalised spatial audio and conversation awareness.', 'ar' => 'شريحة H2 تقدم عزل ضوضاء أقوى حتى الضعف وصوتًا مكانيًا مخصصًا ووعيًا بالمحادثة.'],
+                'specs' => ['en' => 'Apple H2 · ANC & Transparency · up to 6 h (30 h with case) · IP54 · USB-C MagSafe case', 'ar' => 'شريحة Apple H2 · عزل ووضع الشفافية · حتى 6 ساعات (30 مع العلبة) · IP54 · علبة USB-C MagSafe'],
+                'highlights' => ['en' => ['Adaptive Audio blends ANC and Transparency', 'Find My with speaker in the case', 'Touch volume control'], 'ar' => ['صوت تكيّفي يمزج العزل والشفافية', 'خاصية Find My مع سماعة في العلبة', 'تحكم بالصوت باللمس']],
+                'setup' => ['en' => ['Open the case next to your iPhone', 'Tap Connect', 'Run the ear-tip fit test'], 'ar' => ['افتح العلبة بجوار الآيفون', 'اضغط اتصال', 'شغّل اختبار ملاءمة السماعات']],
+            ],
+            [
+                'category' => 'wearables', 'price' => 429.00,
+                'tags' => ['apple', 'wireless'],
+                'name' => ['en' => 'Apple Watch Series 10 — GPS + Cellular, 42mm', 'ar' => 'ساعة أبل الإصدار 10 — GPS + خلوي، 42 مم'],
+                'short' => ['en' => 'The thinnest Apple Watch yet, with a wide-angle OLED display.', 'ar' => 'أنحف ساعة أبل حتى الآن بشاشة OLED واسعة الزاوية.'],
+                'description' => ['en' => 'Track workouts, sleep and heart health, take calls without your phone and pay with a tap.', 'ar' => 'تابع التمارين والنوم وصحة القلب، واستقبل المكالمات بدون هاتفك وادفع بلمسة.'],
+                'specs' => ['en' => '42mm aluminium case · Always-on wide-angle OLED · S10 SiP · up to 18 h battery · water resistant to 50 m', 'ar' => 'هيكل ألومنيوم 42 مم · شاشة OLED دائمة التشغيل · شريحة S10 · بطارية حتى 18 ساعة · مقاومة للماء حتى 50 متر'],
+                'highlights' => ['en' => ['Sleep apnoea notifications', 'Fast charging: 80% in 30 minutes', 'Cellular — calls and data without iPhone'], 'ar' => ['تنبيهات انقطاع النفس أثناء النوم', 'شحن سريع: 80٪ في 30 دقيقة', 'خلوي — مكالمات وبيانات بدون آيفون']],
+                'setup' => ['en' => ['Hold the watch near your iPhone', 'Follow the pairing animation', 'Activate the cellular plan with your carrier'], 'ar' => ['قرّب الساعة من الآيفون', 'اتبع خطوات الاقتران', 'فعّل الخط الخلوي مع مزوّد الخدمة']],
+            ],
+            [
+                'category' => 'gaming', 'price' => 499.00, 'compare_at' => 549.00,
+                'featured' => true, 'badges' => [ProductBadge::Limited->value],
+                'tags' => ['sony', 'playstation'],
+                'name' => ['en' => 'PlayStation 5 Slim — Digital Edition', 'ar' => 'بلايستيشن 5 سليم — النسخة الرقمية'],
+                'short' => ['en' => 'Slimmer PS5 with 1TB storage and the DualSense controller.', 'ar' => 'بلايستيشن 5 بتصميم أنحف وتخزين 1 تيرا مع يد DualSense.'],
+                'description' => ['en' => 'Lightning-fast loading, haptic feedback and 4K gaming in a design 30% smaller than the original.', 'ar' => 'تحميل فائق السرعة واهتزاز تفاعلي وألعاب 4K بتصميم أصغر بنسبة 30٪ من الإصدار الأصلي.'],
+                'specs' => ['en' => 'Custom AMD Zen 2 CPU · RDNA 2 GPU · 1TB SSD · 4K up to 120 fps · Wi-Fi 6 · DualSense controller included', 'ar' => 'معالج AMD Zen 2 · كارت RDNA 2 · تخزين 1 تيرا SSD · دقة 4K حتى 120 إطار · Wi-Fi 6 · يد DualSense مرفقة'],
+                'highlights' => ['en' => ['1TB of fast SSD storage', 'Haptic feedback & adaptive triggers', 'Disc drive available as an add-on'], 'ar' => ['تخزين سريع 1 تيرا', 'اهتزاز تفاعلي وأزرار تكيّفية', 'إمكانية إضافة مشغل أقراص']],
+                'setup' => ['en' => ['Connect HDMI and power', 'Pair the DualSense with the USB cable', 'Sign in to PlayStation Network'], 'ar' => ['وصّل كابل HDMI والكهرباء', 'اربط يد DualSense بكابل USB', 'سجّل الدخول لشبكة PlayStation']],
+            ],
+            [
+                'category' => 'accessories', 'price' => 59.99, 'compare_at' => 79.99,
+                'tags' => ['anker', 'fast-charging'],
+                'name' => ['en' => 'Anker Prime 100W GaN Charger — 3 ports', 'ar' => 'شاحن أنكر برايم 100 واط GaN — 3 منافذ'],
+                'short' => ['en' => 'Charge a laptop, phone and earbuds at once from one compact brick.', 'ar' => 'اشحن اللابتوب والهاتف والسماعات معًا من شاحن واحد صغير.'],
+                'description' => ['en' => 'GaN technology packs 100W into a pocket-size charger with intelligent power distribution across two USB-C and one USB-A port.', 'ar' => 'تقنية GaN تضع 100 واط في شاحن بحجم الجيب مع توزيع ذكي للطاقة على منفذي USB-C ومنفذ USB-A.'],
+                'specs' => ['en' => '100W max · 2× USB-C + 1× USB-A · PD 3.0 / PPS · foldable plug', 'ar' => 'قدرة حتى 100 واط · منفذا USB-C ومنفذ USB-A · PD 3.0 / PPS · قابس قابل للطي'],
+                'highlights' => ['en' => ['Charges a MacBook Air at full speed', 'Safe temperature monitoring', 'Travel-friendly foldable plug'], 'ar' => ['يشحن ماك بوك إير بأقصى سرعة', 'مراقبة آمنة لدرجة الحرارة', 'قابس قابل للطي مناسب للسفر']],
+                'setup' => ['en' => ['Plug into the wall', 'Connect your devices with USB-C cables'], 'ar' => ['وصّله بالكهرباء', 'وصّل أجهزتك بكابلات USB-C']],
+            ],
+
+            // ---- Digital products -------------------------------------------------
+            [
+                'type' => ProductType::Digital,
+                'category' => 'software', 'price' => 39.00, 'compare_at' => 199.00,
+                'featured' => true, 'badges' => [ProductBadge::Bestseller->value],
+                'tags' => ['microsoft', 'windows', 'instant'],
+                'name' => ['en' => 'Windows 11 Pro — Lifetime Licence Key', 'ar' => 'ويندوز 11 برو — مفتاح ترخيص مدى الحياة'],
+                'short' => ['en' => 'Genuine retail key for one PC, delivered in minutes.', 'ar' => 'مفتاح أصلي لجهاز واحد، يصلك خلال دقائق.'],
+                'description' => ['en' => 'Upgrade or activate Windows 11 Pro with BitLocker, Remote Desktop and Hyper-V. Lifetime activation on one PC.', 'ar' => 'فعّل أو رقِّ ويندوز 11 برو مع BitLocker وسطح المكتب البعيد وHyper-V. تفعيل مدى الحياة على جهاز واحد.'],
+                'specs' => ['en' => 'Licence: retail, 1 PC · Language: all · Region: global · Delivery: email / WhatsApp', 'ar' => 'الترخيص: ريتيل لجهاز واحد · اللغة: كل اللغات · المنطقة: عالمي · التسليم: بريد / واتساب'],
+                'highlights' => ['en' => ['Genuine Microsoft licence', 'Works for clean install or upgrade', 'Free activation support'], 'ar' => ['ترخيص مايكروسوفت أصلي', 'يعمل مع التثبيت الجديد أو الترقية', 'دعم مجاني في التفعيل']],
+                'setup' => ['en' => ['Open Settings › System › Activation', 'Choose “Change product key”', 'Paste your key and restart'], 'ar' => ['افتح الإعدادات › النظام › التنشيط', 'اختر «تغيير مفتاح المنتج»', 'الصق المفتاح وأعد التشغيل']],
+            ],
+            [
+                'type' => ProductType::Digital,
+                'category' => 'subscriptions', 'price' => 69.99, 'compare_at' => 99.99,
+                'badges' => [ProductBadge::NewArrival->value],
+                'tags' => ['microsoft', 'windows', 'macos', 'instant'],
+                'name' => ['en' => 'Microsoft 365 Family — 12 months, up to 6 users', 'ar' => 'مايكروسوفت 365 فاميلي — 12 شهرًا حتى 6 مستخدمين'],
+                'short' => ['en' => 'Word, Excel, PowerPoint, Outlook and 1TB OneDrive per person.', 'ar' => 'وورد وإكسل وباوربوينت وأوتلوك و1 تيرا OneDrive لكل شخص.'],
+                'description' => ['en' => 'Share premium Office apps and 6TB of cloud storage with up to five other people, across PC, Mac, iOS and Android.', 'ar' => 'شارك تطبيقات أوفيس المميزة و6 تيرا تخزين سحابي مع خمسة أشخاص آخرين على الكمبيوتر والماك وiOS وأندرويد.'],
+                'specs' => ['en' => 'Term: 12 months · Users: up to 6 · Storage: 1TB each · Platforms: Windows, macOS, iOS, Android', 'ar' => 'المدة: 12 شهرًا · المستخدمون: حتى 6 · التخزين: 1 تيرا لكل مستخدم · الأنظمة: ويندوز وماك وiOS وأندرويد'],
+                'highlights' => ['en' => ['Stacks on an existing subscription', 'Advanced security in Outlook & OneDrive', 'Includes Microsoft Defender'], 'ar' => ['يُضاف إلى اشتراكك الحالي', 'أمان متقدم في أوتلوك وOneDrive', 'يتضمن Microsoft Defender']],
+                'setup' => ['en' => ['Go to microsoft.com/redeem', 'Sign in and enter your code', 'Invite family members from your account'], 'ar' => ['ادخل على microsoft.com/redeem', 'سجّل الدخول وأدخل الكود', 'ادعُ أفراد العائلة من حسابك']],
+                'variants' => [['name' => '12 months', 'sku' => 'MS365-FAM-12'], ['name' => '24 months', 'sku' => 'MS365-FAM-24', 'price' => 129.99]],
+            ],
+            [
+                'type' => ProductType::Digital,
+                'category' => 'giftcards', 'price' => 50.00,
+                'tags' => ['playstation', 'instant'],
+                'name' => ['en' => 'PlayStation Store Gift Card — $50 (US)', 'ar' => 'بطاقة متجر بلايستيشن — 50 دولار (أمريكي)'],
+                'short' => ['en' => 'Add $50 to a US PlayStation Network wallet.', 'ar' => 'أضف 50 دولارًا لمحفظة حساب بلايستيشن أمريكي.'],
+                'description' => ['en' => 'Buy games, add-ons and PlayStation Plus on PS5 and PS4. Works with US accounts only.', 'ar' => 'اشترِ الألعاب والإضافات واشتراك PlayStation Plus على PS5 وPS4. يعمل مع الحسابات الأمريكية فقط.'],
+                'specs' => ['en' => 'Value: $50 · Region: United States · Platform: PS5 / PS4 · Delivery: digital code', 'ar' => 'القيمة: 50 دولار · المنطقة: الولايات المتحدة · المنصة: PS5 / PS4 · التسليم: كود رقمي'],
+                'highlights' => ['en' => ['Instant code delivery', 'No expiry date', 'Guaranteed working code'], 'ar' => ['تسليم فوري للكود', 'بدون تاريخ انتهاء', 'كود مضمون']],
+                'setup' => $digitalSetup,
+                'variants' => [['name' => '$10', 'sku' => 'PSN-US-10', 'price' => 10.00], ['name' => '$25', 'sku' => 'PSN-US-25', 'price' => 25.00], ['name' => '$50', 'sku' => 'PSN-US-50'], ['name' => '$100', 'sku' => 'PSN-US-100', 'price' => 100.00]],
+            ],
+            [
+                'type' => ProductType::Digital,
+                'category' => 'giftcards', 'price' => 25.00,
+                'badges' => [ProductBadge::NewArrival->value],
+                'tags' => ['steam', 'instant'],
+                'name' => ['en' => 'Steam Wallet Gift Card — $25 (Global)', 'ar' => 'بطاقة محفظة ستيم — 25 دولار (عالمية)'],
+                'short' => ['en' => 'Top up any Steam account in USD.', 'ar' => 'اشحن أي حساب ستيم بالدولار.'],
+                'description' => ['en' => 'Use Steam Wallet funds for games, software and in-game items on the world’s biggest PC gaming store.', 'ar' => 'استخدم رصيد ستيم لشراء الألعاب والبرامج والعناصر داخل الألعاب من أكبر متجر ألعاب للكمبيوتر.'],
+                'specs' => ['en' => 'Value: $25 · Region: global (USD wallets) · Platform: Steam · Delivery: digital code', 'ar' => 'القيمة: 25 دولار · المنطقة: عالمي (محافظ بالدولار) · المنصة: ستيم · التسليم: كود رقمي'],
+                'highlights' => ['en' => ['Works on any USD Steam wallet', 'Delivered in minutes', 'Guaranteed working code'], 'ar' => ['يعمل على أي محفظة ستيم بالدولار', 'يصلك خلال دقائق', 'كود مضمون']],
+                'setup' => $digitalSetup,
+                'variants' => [['name' => '$25', 'sku' => 'STEAM-GL-25'], ['name' => '$50', 'sku' => 'STEAM-GL-50', 'price' => 50.00]],
             ],
         ];
     }
@@ -222,116 +293,42 @@ class CatalogSeeder extends Seeder
     {
         $slides = [
             [
-                'title' => ['en' => 'Radiance, rooted in science', 'ar' => 'إشراقةٌ نابعةٌ من العلم', 'fr' => 'L’éclat, enraciné dans la science'],
-                'subtitle' => ['en' => 'Discover the Dermovive skincare edit.', 'ar' => 'اكتشفي تشكيلة ديرموفيف للعناية بالبشرة.', 'fr' => 'Découvrez la sélection soin Dermovive.'],
-                'cta_label' => ['en' => 'Shop skincare', 'ar' => 'تسوّقي العناية', 'fr' => 'Voir les soins'],
-                'link_type' => LinkType::Category, 'link_target' => 'cosmetics-skincare',
-                'image' => 'hero-campaign.jpg',
+                'title' => ['en' => 'Upgrade your tech for real performance.', 'ar' => 'طوّر أجهزتك لأداء حقيقي.'],
+                'subtitle' => ['en' => 'Save up to 20% on the latest laptops.', 'ar' => 'وفّر حتى ٢٠٪ على أحدث اللابتوبات.'],
+                'cta_label' => ['en' => 'Shop laptops', 'ar' => 'تسوّق اللابتوبات'],
+                'link_type' => LinkType::Category, 'link_target' => $this->cat['laptops']->slug,
             ],
             [
-                'title' => ['en' => 'Clarify & even your tone', 'ar' => 'صفاءٌ وتوحيدٌ للون بشرتك', 'fr' => 'Clarifiez et unifiez votre teint'],
-                'subtitle' => ['en' => 'The Clarifying Day Cream for a radiant complexion.', 'ar' => 'كريم التفتيح النهاري لإطلالة مشرقة.', 'fr' => 'La Crème Clarifiante Jour pour un teint éclatant.'],
-                'cta_label' => ['en' => 'Discover', 'ar' => 'اكتشفي', 'fr' => 'Découvrir'],
-                'link_type' => LinkType::Product, 'link_target' => 'clarifying-day-cream',
-                'image' => 'hero-shelf.jpg',
+                'title' => ['en' => 'Digital products, delivered in minutes.', 'ar' => 'منتجات رقمية تصلك خلال دقائق.'],
+                'subtitle' => ['en' => 'Official licences, subscriptions and gift cards.', 'ar' => 'تراخيص واشتراكات وبطاقات هدايا رسمية.'],
+                'cta_label' => ['en' => 'Shop digital', 'ar' => 'تسوّق الرقمي'],
+                'link_type' => LinkType::Category, 'link_target' => $this->cat['digital']->slug,
             ],
             [
-                'title' => ['en' => 'Sun care, reimagined', 'ar' => 'حماية شمسية بحلّة جديدة', 'fr' => 'La protection solaire réinventée'],
-                'subtitle' => ['en' => 'Mineral protection, no chemical filters.', 'ar' => 'حماية معدنية بدون فلاتر كيميائية.', 'fr' => 'Protection minérale, sans filtres chimiques.'],
-                'cta_label' => ['en' => 'Protect now', 'ar' => 'احمي بشرتك', 'fr' => 'Se protéger'],
-                'link_type' => LinkType::Category, 'link_target' => 'sun-care',
-                'image' => 'collection.jpg',
+                'title' => ['en' => 'Hear more. Track everything.', 'ar' => 'اسمع أكثر. وتابع كل شيء.'],
+                'subtitle' => ['en' => 'Headphones, earbuds and smartwatches.', 'ar' => 'سماعات وإيربودز وساعات ذكية.'],
+                'cta_label' => ['en' => 'Shop audio', 'ar' => 'تسوّق الصوتيات'],
+                'link_type' => LinkType::Category, 'link_target' => $this->cat['audio']->slug,
             ],
         ];
 
         foreach ($slides as $i => $slide) {
-            $heroSlide = HeroSlide::create([
-                ...collect($slide)->except('image')->all(),
-                'sort_order' => $i,
-                'is_active' => true,
-            ]);
-
-            $this->attachMedia($heroSlide, 'image', $slide['image'], $heroSlide->getTranslation('title', 'en'));
+            HeroSlide::create([...$slide, 'sort_order' => $i, 'is_active' => true]);
         }
     }
 
     protected function seedPages(): void
     {
-        Page::create([
-            'title' => ['en' => 'Our Story', 'ar' => 'قصتنا', 'fr' => 'Notre histoire'],
-            'body' => [
-                'en' => '<figure><img src="/brand/hero-dermo-shelf.jpg" alt="Dermovive products arranged in a skincare shelf" /></figure><p>Mastermind is a cosmetics laboratory specializing in the development and manufacturing of skincare products. We are committed to delivering innovative skincare solutions that combine efficacy, safety, and premium-quality ingredients, tailored to the needs of African and international markets.</p><h2>Our Vision</h2><p>To empower self-confidence through safe and effective cosmetic products formulated with natural ingredients that enhance overall skin health and reveal natural beauty. We aspire to expand our presence across all West African countries by 2030, establishing Mastermind as a trusted leader in the cosmetics industry.</p><h2>Our Mission</h2><p>To become the preferred choice for women worldwide by offering innovative, sustainable and affordable skincare solutions — providing high-quality products at accessible prices for all social and economic groups, while celebrating diversity and promoting natural beauty.</p>',
-                'ar' => '<figure><img src="/brand/hero-dermo-shelf.jpg" alt="منتجات ديرموفيف مرتبة على رف للعناية بالبشرة" /></figure><p>ديرموفيف فارما مختبر لمستحضرات التجميل متخصص في تطوير وتصنيع منتجات العناية بالبشرة. نلتزم بتقديم حلول مبتكرة للعناية بالبشرة تجمع بين الفعالية والأمان والمكوّنات عالية الجودة، مصمّمة لتلبية احتياجات الأسواق الأفريقية والعالمية.</p><h2>رؤيتنا</h2><p>تعزيز الثقة بالنفس من خلال منتجات تجميل آمنة وفعّالة مصنوعة من مكوّنات طبيعية تعزّز صحة البشرة وتُبرز الجمال الطبيعي. نطمح إلى التوسّع في جميع دول غرب أفريقيا بحلول عام 2030 لنصبح روّادًا موثوقين في صناعة التجميل.</p><h2>رسالتنا</h2><p>أن نصبح الخيار المفضّل للنساء حول العالم بتقديم حلول عناية مبتكرة ومستدامة وبأسعار في المتناول، مع توفير منتجات عالية الجودة بأسعار تناسب جميع الفئات الاجتماعية والاقتصادية، والاحتفاء بالتنوّع وتعزيز الجمال الطبيعي.</p>',
-                'fr' => '<figure><img src="/brand/hero-dermo-shelf.jpg" alt="Produits Dermovive disposés sur une étagère de soin" /></figure><p>Mastermind est un laboratoire cosmétique spécialisé dans le développement et la fabrication de produits de soin. Nous nous engageons à proposer des solutions de soin innovantes alliant efficacité, sécurité et ingrédients de qualité premium, adaptées aux besoins des marchés africains et internationaux.</p><h2>Notre Vision</h2><p>Renforcer la confiance en soi grâce à des produits cosmétiques sûrs et efficaces, formulés avec des ingrédients naturels qui améliorent la santé de la peau et révèlent la beauté naturelle. Nous aspirons à étendre notre présence dans toute l’Afrique de l’Ouest d’ici 2030, faisant de Mastermind un leader de confiance dans l’industrie cosmétique.</p><h2>Notre Mission</h2><p>Devenir le choix préféré des femmes du monde entier en offrant des soins innovants, durables et abordables — des produits de haute qualité à des prix accessibles à tous les groupes sociaux et économiques, tout en célébrant la diversité et en valorisant la beauté naturelle.</p>',
-            ],
-            'is_published' => true,
-        ]);
-
-        Page::create([
-            'title' => ['en' => 'Contact', 'ar' => 'تواصلي معنا', 'fr' => 'Contact'],
-            'body' => [
-                'en' => '<figure><img src="/brand/collection-dermo-white.jpg" alt="Dermovive skincare product collection" /></figure><p>Questions about our products? Our team is here to help you choose the right Dermovive routine for your skin.</p><ul><li><strong>Email:</strong> dermovivepharmasn@gmail.com</li><li><strong>Egypt phone:</strong> 01002058424</li><li><strong>WhatsApp:</strong> +221 77 486 22 47</li><li><strong>Address:</strong> Nasr City, Cairo, Egypt</li></ul>',
-                'ar' => '<figure><img src="/brand/collection-dermo-white.jpg" alt="مجموعة منتجات ديرموفيف للعناية بالبشرة" /></figure><p>هل لديك أسئلة حول منتجاتنا؟ فريقنا هنا لمساعدتك على اختيار روتين ديرموفيف المناسب لبشرتك.</p><ul><li><strong>البريد الإلكتروني:</strong> dermovivepharmasn@gmail.com</li><li><strong>هاتف مصر:</strong> 01002058424</li><li><strong>واتساب:</strong> +221 77 486 22 47</li><li><strong>العنوان:</strong> مدينة نصر، القاهرة</li></ul>',
-                'fr' => '<figure><img src="/brand/collection-dermo-white.jpg" alt="Collection de produits de soin Dermovive" /></figure><p>Des questions sur nos produits ? Notre équipe vous aide à choisir le rituel Dermovive adapté à votre peau.</p><ul><li><strong>E-mail :</strong> dermovivepharmasn@gmail.com</li><li><strong>Téléphone Égypte :</strong> 01002058424</li><li><strong>WhatsApp :</strong> +221 77 486 22 47</li><li><strong>Adresse :</strong> Nasr City, Le Caire, Égypte</li></ul>',
-            ],
-            'is_published' => true,
-        ]);
+        foreach (MastermindContent::pages() as $slug => $page) {
+            Page::query()->updateOrCreate(['slug' => $slug], [...$page, 'is_published' => true]);
+        }
     }
 
     protected function seedSettings(): void
     {
-        Setting::set('site_name', 'Mastermind');
-        Setting::set('tagline', 'Innovative, safe and effective skincare — crafted for African and international skin.');
-        Setting::set('contact_email', 'dermovivepharmasn@gmail.com');
-        Setting::set('contact_phone', '+221 77 486 22 47');
-        Setting::set('egypt_phone', '01002058424');
-        Setting::set('whatsapp_number', '+221774862247');
-        Setting::set('facebook_url', 'https://www.facebook.com/people/Dermovive-pharma/61578885461744/');
-        Setting::set('tiktok_url', 'https://www.tiktok.com/@dermovive_pharma');
-        Setting::set('address', 'مدينة نصر، القاهرة');
-        Setting::set('usd_to_egp_rate', '51.5');
-    }
-
-    protected function seedCategoryMedia(): void
-    {
-        $images = [
-            'cosmetics' => 'collection.jpg',
-            'supplements' => 'product-1.jpg',
-            'devices' => 'hero-shelf.jpg',
-            'cleansers' => 'cleanser.jpg',
-            'facecare' => 'day-cream.jpg',
-            'suncare' => 'brightening-spf.jpg',
-            'bodycare' => 'body-lotion-pump.jpg',
-        ];
-
-        foreach ($images as $key => $image) {
-            if (isset($this->cat[$key])) {
-                $this->attachMedia($this->cat[$key], 'image', $image, $this->cat[$key]->getTranslation('name', 'en'));
-            }
+        foreach (MastermindContent::settings() as $key => $value) {
+            Setting::set($key, $value);
         }
-    }
-
-    protected function attachMedia(Model&HasMedia $model, string $collection, string $filename, ?string $name = null): void
-    {
-        $path = $this->assetPath($filename);
-
-        if (! $path) {
-            $this->command?->warn("Seed media missing: {$filename}");
-
-            return;
-        }
-
-        $model
-            ->addMedia($path)
-            ->preservingOriginal()
-            ->usingName($name ?? pathinfo($filename, PATHINFO_FILENAME))
-            ->toMediaCollection($collection);
-    }
-
-    protected function assetPath(string $filename): ?string
-    {
-        $path = database_path('seeders/media/'.$filename);
-
-        return is_file($path) ? $path : null;
+        Setting::set('usd_to_egp_rate', '49.5');
     }
 }

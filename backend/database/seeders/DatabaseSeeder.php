@@ -11,15 +11,15 @@ class DatabaseSeeder extends Seeder
     /**
      * Seed the application's database.
      *
-     * Phase 0: a single admin account so the Filament panel is usable.
-     * Phase 1 will add roles/permissions and the catalog demo seeders.
+     * A single admin account for the Filament panel, then the Mastermind
+     * demo catalogue (electronics + digital products).
      */
     public function run(): void
     {
         User::query()->updateOrCreate(
-            ['email' => 'admin@dermovive.test'],
+            ['email' => 'admin@mastermind.test'],
             [
-                'name' => 'Dermovive Admin',
+                'name' => 'Mastermind Admin',
                 'password' => Hash::make('password'),
                 'email_verified_at' => now(),
             ],
