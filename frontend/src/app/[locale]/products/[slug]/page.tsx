@@ -6,6 +6,8 @@ import { Breadcrumbs } from "@/components/catalog/Breadcrumbs";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { ProductBuyBox } from "@/components/product/ProductBuyBox";
 import { ProductTabs } from "@/components/product/ProductTabs";
+import { KindBadge } from "@/components/product/KindBadge";
+import { productKind } from "@/lib/catalog-meta";
 import { ProductRail } from "@/components/home/ProductRail";
 import { getProduct } from "@/lib/queries";
 import { alternatesFor, localeUrl } from "@/lib/seo";
@@ -87,6 +89,7 @@ export default async function ProductPage({ params }: { params: Params }) {
   const tc = await getTranslations("catalog");
 
   const category = product.primary_category;
+  const kind = productKind(product);
   const crumbs = [
     { href: "/", label: tc("breadcrumbHome") },
     { href: "/products", label: tc("allProducts") },
@@ -120,14 +123,14 @@ export default async function ProductPage({ params }: { params: Params }) {
               </Link>
             )}
 
-            <h1 className="mt-2 text-4xl sm:text-5xl">{product.name}</h1>
+            <h1 className="mt-2 text-3xl sm:text-4xl lg:text-[2.75rem] lg:leading-tight">{product.name}</h1>
 
-            {product.badges.length > 0 && (
-              <div className="mt-4 flex flex-wrap gap-2">
-                {product.badges.map((badge) => (
+            <div className="mt-4 flex flex-wrap gap-2">
+              <KindBadge kind={kind} className="px-3 py-1 text-xs" />
+              {product.badges.map((badge) => (
                   <span
                     key={badge.value}
-                    className="rounded-pill bg-badge border border-badge-border px-3 py-1 text-xs font-semibold uppercase tracking-wide text-foreground"
+                    className="rounded-pill border border-badge-border bg-badge px-3 py-1 text-xs font-medium text-badge-foreground"
                   >
                     {t(`badge.${badge.value}`)}
                   </span>

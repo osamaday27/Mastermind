@@ -90,7 +90,7 @@ export function ProductTabs({
           <ol className="space-y-4">
             {howToUse.map((step, index) => (
               <li key={index} className="flex items-start gap-4">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-teal-700 text-sm font-semibold text-cream">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
                   {index + 1}
                 </span>
                 <span className="pt-1 text-foreground">{step}</span>

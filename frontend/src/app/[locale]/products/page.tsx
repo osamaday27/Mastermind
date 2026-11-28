@@ -103,7 +103,7 @@ export default async function ProductsPage({
           <SearchX className="h-10 w-10 text-muted-foreground" aria-hidden />
           <h2 className="mt-4 text-2xl">{t("empty.title")}</h2>
           <p className="mt-2 max-w-sm text-muted-foreground">{t("empty.body")}</p>
-          <Link href="/products" className={buttonClasses({ variant: "outline", className: "mt-6" })}>
+          <Link href="/products" className={buttonClasses({ variant: "secondary", className: "mt-6" })}>
             {t("empty.reset")}
           </Link>
         </div>
