@@ -41,7 +41,7 @@ export function WhatsAppButton({ phone }: WhatsAppButtonProps) {
     >
       <span
         role="tooltip"
-        className="pointer-events-none absolute end-full top-1/2 me-3 hidden -translate-y-1/2 whitespace-nowrap rounded-pill bg-teal-900 px-3.5 py-2 text-xs font-semibold text-cream opacity-0 shadow-soft transition-all duration-300 group-hover:-translate-x-1 group-hover:opacity-100 group-focus-within:-translate-x-1 group-focus-within:opacity-100 sm:block rtl:group-hover:translate-x-1 rtl:group-focus-within:translate-x-1"
+        className="pointer-events-none absolute end-full top-1/2 me-3 hidden -translate-y-1/2 whitespace-nowrap rounded-pill bg-primary px-3.5 py-2 text-xs font-medium text-primary-foreground opacity-0 shadow-[var(--shadow-card)] transition-all duration-300 group-hover:-translate-x-1 group-hover:opacity-100 group-focus-within:-translate-x-1 group-focus-within:opacity-100 sm:block rtl:group-hover:translate-x-1 rtl:group-focus-within:translate-x-1"
       >
         {t("label")}
       </span>
@@ -56,7 +56,7 @@ export function WhatsAppButton({ phone }: WhatsAppButtonProps) {
         target="_blank"
         rel="noreferrer noopener"
         aria-label={t("ariaLabel")}
-        className="relative grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_12px_32px_rgba(22,163,74,0.38)] ring-4 ring-cream/90 transition duration-300 ease-[var(--ease-soft)] hover:-translate-y-1 hover:scale-105 hover:bg-[#20bd5a] hover:shadow-[0_16px_38px_rgba(22,163,74,0.48)] focus-visible:outline-none focus-visible:ring-[5px] focus-visible:ring-coral-300 sm:h-16 sm:w-16"
+        className="relative grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_12px_32px_rgba(22,163,74,0.38)] ring-4 ring-background transition duration-300 ease-[var(--ease-soft)] hover:-translate-y-1 hover:scale-105 hover:bg-[#20bd5a] hover:shadow-[0_16px_38px_rgba(22,163,74,0.48)] focus-visible:outline-none focus-visible:ring-[5px] focus-visible:ring-foreground/40 sm:h-16 sm:w-16"
       >
         <WhatsAppIcon className="h-8 w-8 sm:h-9 sm:w-9" />
       </a>
