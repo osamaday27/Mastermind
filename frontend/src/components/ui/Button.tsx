@@ -9,7 +9,7 @@ const base =
 const variants: Record<Variant, string> = {
   /** Solid ink — the one clear call to action. */
   primary: "bg-primary text-primary-foreground hover:bg-primary-hover",
-  /** Hairline zinc border on the page background. */
+  /** 1px ink outline; inverts on hover. */
   secondary:
     "border border-foreground bg-background text-foreground hover:bg-foreground hover:text-background",
   ghost: "text-foreground hover:bg-card",

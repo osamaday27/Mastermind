@@ -1,14 +1,16 @@
 {
   "common": {
-    "brand": "Mastermind",
-    "tagline": "Electronics & digital products",
+    "brand": "MasterMind",
+    "tagline": "Shop Smarter. Live Better.",
     "description": "Mastermind is your store for genuine electronics and instant digital products — laptops, phones, audio, software licences and gift cards, with clear prices and real warranty.",
     "explore": "Shop now",
     "learnMore": "Learn more",
     "viewAll": "View all",
     "comingSoon": "Coming soon",
     "skipToContent": "Skip to content",
-    "toggleTheme": "Toggle light / dark mode"
+    "toggleTheme": "Toggle light / dark mode",
+    "slogan": "Shop Smarter. Live Better.",
+    "promo": "Instant digital delivery · Official warranty · Delivery across Egypt"
   },
   "nav": {
     "home": "Home",
@@ -311,9 +313,9 @@
   },
   "designSystem": {
     "title": "Brand & style guide",
-    "subtitle": "The Mastermind visual identity — monochrome tech palette, typography, buttons and product cards, in light and dark mode.",
+    "subtitle": "The MasterMind identity — strictly monochrome, sharp 1px geometry, Manrope + Inter and IBM Plex Sans Arabic, in light and dark mode.",
     "brand": "Logo",
-    "brandNote": "The monogram is an “M” with a signal node above its apex — a mind connecting ideas. Use it in ink on light surfaces and in white on ink. Keep clear space equal to the node’s diameter on every side.",
+    "brandNote": "A sharp, geometric “M” cut from a solid square, paired with an uppercase Manrope wordmark. Use Black on light surfaces, White on ink, and Black / Silver for premium placements. Keep clear space equal to one stem width on every side; never round, rotate or recolour the mark.",
     "colors": "Colour tokens",
     "typography": "Typography",
     "buttons": "Buttons",
@@ -321,7 +323,8 @@
     "secondary": "Secondary",
     "badges": "Badges",
     "cards": "Product cards",
-    "sampleHeading": "Upgrade your tech for real performance.",
-    "sampleBody": "Genuine electronics and instant digital products — clear prices, real warranty."
+    "sampleHeading": "Shop Smarter. Live Better.",
+    "sampleBody": "Genuine electronics and instant digital products — clear prices, real warranty.",
+    "ratio": "Proportion: ≈60% white / light gray · 30% black / dark gray · 10% medium gray. No gradients or accent colours."
   }
 }

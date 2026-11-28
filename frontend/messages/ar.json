@@ -1,14 +1,16 @@
 {
   "common": {
-    "brand": "Mastermind",
-    "tagline": "إلكترونيات ومنتجات رقمية",
+    "brand": "MasterMind",
+    "tagline": "تسوّق بذكاء. عِش أفضل.",
     "description": "Mastermind متجرك للإلكترونيات الأصلية والمنتجات الرقمية الفورية — لابتوبات وموبايلات وصوتيات وتراخيص برامج وبطاقات هدايا، بأسعار واضحة وضمان حقيقي.",
     "explore": "تسوّق الآن",
     "learnMore": "اعرف المزيد",
     "viewAll": "عرض الكل",
     "comingSoon": "قريبًا",
     "skipToContent": "انتقل إلى المحتوى",
-    "toggleTheme": "التبديل بين الوضع الفاتح والداكن"
+    "toggleTheme": "التبديل بين الوضع الفاتح والداكن",
+    "slogan": "تسوّق بذكاء. عِش أفضل.",
+    "promo": "تسليم رقمي فوري · ضمان رسمي · توصيل لكل مصر"
   },
   "nav": {
     "home": "الرئيسية",
@@ -311,9 +313,9 @@
   },
   "designSystem": {
     "title": "دليل الهوية والأسلوب",
-    "subtitle": "الهوية البصرية لـ Mastermind — لوحة ألوان تقنية أحادية، الخطوط، الأزرار وكروت المنتجات، في الوضعين الفاتح والداكن.",
+    "subtitle": "هوية MasterMind — أحادية اللون تمامًا، حواف حادة وخطوط 1px، بخطوط Manrope وInter وIBM Plex Sans Arabic، في الوضعين الفاتح والداكن.",
     "brand": "الشعار",
-    "brandNote": "الرمز حرف «M» تعلوه نقطة إشارة عند قمته — عقل يربط الأفكار. استخدمه باللون الأسود على الخلفيات الفاتحة وبالأبيض على الأسود، واترك مسافة فارغة حوله تساوي قطر النقطة.",
+    "brandNote": "حرف «M» هندسي حاد مقطوع من مربع مصمت، مع كلمة MASTERMIND بخط Manrope بأحرف كبيرة. استخدم النسخة السوداء على الخلفيات الفاتحة، والبيضاء على الأسود، والأسود/الفضي للاستخدامات المميزة. اترك مسافة حوله تساوي عرض ساق الحرف، ولا تجعل حوافه دائرية أو تغيّر لونه.",
     "colors": "رموز الألوان",
     "typography": "الخطوط",
     "buttons": "الأزرار",
@@ -321,7 +323,8 @@
     "secondary": "ثانوي",
     "badges": "الشارات",
     "cards": "كروت المنتجات",
-    "sampleHeading": "Upgrade your tech for real performance.",
-    "sampleBody": "Genuine electronics and instant digital products — clear prices, real warranty."
+    "sampleHeading": "Shop Smarter. Live Better.",
+    "sampleBody": "Genuine electronics and instant digital products — clear prices, real warranty.",
+    "ratio": "النسبة: ≈٦٠٪ أبيض/رمادي فاتح · ٣٠٪ أسود/رمادي داكن · ١٠٪ رمادي متوسط. بدون تدرجات أو ألوان مميزة."
   }
 }

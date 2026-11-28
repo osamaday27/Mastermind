@@ -38,9 +38,18 @@ function HeaderSearch({ className }: { className?: string }) {
 
 export function Header({ categories }: { categories: Category[] }) {
   const t = useTranslations("nav");
+  const tc = useTranslations("common");
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background">
+      {/* Promo bar */}
+      <div className="bg-ink text-white">
+        <div className="container-page flex h-9 items-center justify-center gap-3 text-[0.72rem] sm:justify-between">
+          <p className="font-display font-bold uppercase tracking-[0.16em]">{tc("slogan")}</p>
+          <p className="hidden text-mist sm:block">{tc("promo")}</p>
+        </div>
+      </div>
+
       {/* Row 1 — brand, search, utilities */}
       <div className="container-page flex h-16 items-center gap-4 lg:h-[4.5rem] lg:gap-8">
         <Logo />

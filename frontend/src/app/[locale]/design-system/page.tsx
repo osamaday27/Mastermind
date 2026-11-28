@@ -14,29 +14,31 @@ export const metadata: Metadata = {
 
 /** Semantic tokens with their light / dark values (mirrors globals.css). */
 const tokens = [
-  { name: "background", light: "#FFFFFF", dark: "#09090B", use: "Page" },
-  { name: "surface", light: "#FAFAFA", dark: "#0F0F12", use: "Sections, panels" },
-  { name: "card", light: "#F4F4F5", dark: "#18181B", use: "Product image field" },
-  { name: "foreground", light: "#09090B", dark: "#FAFAFA", use: "Text, icons" },
-  { name: "muted-foreground", light: "#71717A", dark: "#A1A1AA", use: "Secondary text" },
-  { name: "border", light: "#E4E4E7", dark: "#27272A", use: "Hairlines" },
-  { name: "border-strong", light: "#D4D4D8", dark: "#3F3F46", use: "Inputs, badges" },
-  { name: "primary", light: "#09090B", dark: "#FAFAFA", use: "Primary button" },
-  { name: "primary-hover", light: "#27272A", dark: "#E4E4E7", use: "Button hover" },
+  { name: "background", light: "#FFFFFF", dark: "#0B0B0B", use: "Page" },
+  { name: "surface / card", light: "#F7F7F7", dark: "#1F1F1F", use: "Sections, product image field" },
+  { name: "foreground", light: "#0B0B0B", dark: "#FFFFFF", use: "Text, icons" },
+  { name: "muted-foreground", light: "#6B7280", dark: "#E5E7EB", use: "Secondary text" },
+  { name: "border", light: "#E5E7EB", dark: "#333333", use: "1px hairlines" },
+  { name: "border-strong", light: "#6B7280", dark: "#6B7280", use: "Inputs, emphasis" },
+  { name: "primary", light: "#0B0B0B", dark: "#FFFFFF", use: "Primary button" },
+  { name: "primary-hover", light: "#333333", dark: "#E5E7EB", use: "Button hover" },
 ];
 
-const zinc = [
-  ["50", "#FAFAFA"],
-  ["100", "#F4F4F5"],
-  ["200", "#E4E4E7"],
-  ["300", "#D4D4D8"],
-  ["400", "#A1A1AA"],
-  ["500", "#71717A"],
-  ["600", "#52525B"],
-  ["700", "#3F3F46"],
-  ["800", "#27272A"],
-  ["900", "#18181B"],
-  ["950", "#09090B"],
+/** The complete brand palette — nothing outside these seven values. */
+const palette = [
+  ["Ink", "#0B0B0B"],
+  ["Ink 2", "#1F1F1F"],
+  ["Ink 3", "#333333"],
+  ["Steel", "#6B7280"],
+  ["Mist", "#E5E7EB"],
+  ["Snow", "#F7F7F7"],
+  ["White", "#FFFFFF"],
+] as const;
+
+const logoVariants = [
+  { file: "/brand/logo-black.svg", label: "Black", bg: "bg-white" },
+  { file: "/brand/logo-white.svg", label: "White", bg: "bg-ink" },
+  { file: "/brand/logo-black-silver.svg", label: "Black / Silver", bg: "bg-snow" },
 ] as const;
 
 function sample(
@@ -94,26 +96,35 @@ export default async function DesignSystemPage({
   return (
     <div className="container-page py-14">
       <header className="max-w-2xl pb-10">
-        <span className="eyebrow">Mastermind · v1.0</span>
+        <span className="eyebrow">MasterMind · Shop Smarter. Live Better. · v2.0</span>
         <h1 className="mt-3 text-4xl sm:text-5xl">{t("title")}</h1>
         <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t("subtitle")}</p>
       </header>
 
       {/* Brand */}
       <Section title={t("brand")}>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="flex h-44 items-center justify-center gap-3 rounded-panel border border-border bg-background" dir="ltr">
-            <LogoMark className="h-14 w-14" />
-            <span className="text-3xl font-semibold tracking-[-0.04em]">Mastermind</span>
-          </div>
-          <div className="flex h-44 items-center justify-center gap-3 rounded-panel bg-ink text-white" dir="ltr">
-            <svg viewBox="0 0 64 64" aria-hidden className="h-14 w-14">
-              <rect width="64" height="64" rx="16" fill="#fafafa" />
-              <path d="M17 45V20.5L32 35l15-14.5V45" fill="none" stroke="#09090b" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
-              <circle cx="32" cy="17" r="4" fill="#71717a" />
-            </svg>
-            <span className="text-3xl font-semibold tracking-[-0.04em]">Mastermind</span>
-          </div>
+        <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          {logoVariants.map((logo) => (
+            <figure key={logo.file} className={`flex flex-col ${logo.bg}`}>
+              <div className="flex h-40 items-center justify-center px-6">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={logo.file} alt={`MasterMind logo — ${logo.label}`} className="h-9 w-auto" />
+              </div>
+              <figcaption className="border-t border-border bg-background px-4 py-2.5 text-xs text-muted-foreground">
+                {logo.label} · <span className="font-mono">{logo.file}</span>
+              </figcaption>
+            </figure>
+          ))}
+          <figure className="flex flex-col bg-background">
+            <div className="flex h-40 items-center justify-center gap-4">
+              <LogoMark variant="black" className="h-16 w-16" />
+              <LogoMark variant="black" className="h-8 w-8" />
+              <LogoMark variant="black" className="h-4 w-4" />
+            </div>
+            <figcaption className="border-t border-border px-4 py-2.5 text-xs text-muted-foreground">
+              Favicon · <span className="font-mono">/brand/favicon.svg</span>
+            </figcaption>
+          </figure>
         </div>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">{t("brandNote")}</p>
       </Section>
@@ -137,7 +148,7 @@ export default async function DesignSystemPage({
                   {[token.light, token.dark].map((hex) => (
                     <td key={hex} className="px-4 py-3">
                       <span className="inline-flex items-center gap-2.5">
-                        <span className="h-6 w-6 rounded-md ring-1 ring-border-strong" style={{ background: hex }} />
+                        <span className="h-6 w-6 ring-1 ring-border" style={{ background: hex }} />
                         <span className="price font-mono text-xs">{hex}</span>
                       </span>
                     </td>
@@ -149,24 +160,25 @@ export default async function DesignSystemPage({
           </table>
         </div>
 
-        <div className="mt-6 grid grid-cols-11 gap-1.5" dir="ltr">
-          {zinc.map(([step, hex]) => (
-            <div key={step}>
-              <div className="h-14 rounded-lg ring-1 ring-border" style={{ background: hex }} />
-              <p className="mt-1.5 text-[0.65rem] font-medium">{step}</p>
-              <p className="price hidden font-mono text-[0.6rem] text-muted-foreground md:block">{hex}</p>
+        <div className="mt-6 grid grid-cols-7 border border-border" dir="ltr">
+          {palette.map(([name, hex]) => (
+            <div key={hex} className="border-e border-border last:border-e-0">
+              <div className="h-20" style={{ background: hex }} />
+              <p className="border-t border-border px-2 pt-2 text-[0.7rem] font-semibold">{name}</p>
+              <p className="price px-2 pb-2 font-mono text-[0.65rem] text-muted-foreground">{hex}</p>
             </div>
           ))}
         </div>
+        <p className="mt-3 text-sm text-muted-foreground">{t("ratio")}</p>
       </Section>
 
       {/* Typography */}
       <Section title={t("typography")}>
         <div className="grid gap-4 lg:grid-cols-2">
           <div className="rounded-panel border border-border p-6" dir="ltr" lang="en">
-            <p className="eyebrow">Geist — Latin · numbers</p>
-            <p className="mt-4 text-5xl font-semibold tracking-tight">Aa 0123456789</p>
-            <p className="mt-4 text-2xl font-semibold tracking-tight">{t("sampleHeading")}</p>
+            <p className="eyebrow">Manrope — headings · Inter — body</p>
+            <p className="mt-4 font-display text-5xl font-extrabold tracking-tight">Aa 0123456789</p>
+            <p className="mt-4 font-display text-2xl font-bold tracking-tight">{t("sampleHeading")}</p>
             <p className="mt-2 text-muted-foreground">{t("sampleBody")}</p>
             <div className="mt-5 flex gap-6 text-sm text-muted-foreground">
               <span className="font-normal">Regular 400</span>
@@ -176,9 +188,9 @@ export default async function DesignSystemPage({
             </div>
           </div>
           <div className="rounded-panel border border-border p-6 font-[family-name:var(--font-arabic)]" dir="rtl" lang="ar">
-            <p className="eyebrow">Readex Pro — العربية</p>
+            <p className="eyebrow">IBM Plex Sans Arabic — العربية</p>
             <p className="mt-4 text-5xl font-semibold">أب جـ ٠١٢٣</p>
-            <p className="mt-4 text-2xl font-semibold">طوّر أدواتك، وارتقِ بأدائك.</p>
+            <p className="mt-4 text-2xl font-bold">تسوّق بذكاء. عِش أفضل.</p>
             <p className="mt-2 text-muted-foreground">
               أجهزة إلكترونية أصلية ومنتجات رقمية تصلك فورًا — بأسعار واضحة وضمان حقيقي.
             </p>
