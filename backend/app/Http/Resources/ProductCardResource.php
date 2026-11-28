@@ -33,6 +33,7 @@ class ProductCardResource extends JsonResource
             'egp_compare_at_price' => PriceConverter::toEgp($this->compare_at_price, $this->currency),
             'usd_to_egp_rate' => PriceConverter::usdToEgpRate(),
             'is_featured' => (bool) $this->is_featured,
+            'product_type' => $this->product_type?->value ?? 'physical',
             'badges' => $this->badgePayload(),
             'primary_category' => $this->whenLoaded('primaryCategory', fn () => $this->primaryCategory ? [
                 'id' => $this->primaryCategory->id,

@@ -15,7 +15,7 @@ trait CachesApiResponses
 {
     protected function cachedPayload(string $key, callable $callback): mixed
     {
-        $ttl = (int) config('dermovive.api_cache_ttl', 300);
+        $ttl = (int) config('mastermind.api_cache_ttl', 300);
 
         if ($ttl <= 0) {
             return $callback();

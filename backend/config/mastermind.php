@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'locales' => ['en', 'ar', 'fr'],
+    'locales' => ['en', 'ar'],
 
     'default_locale' => 'en',
 
@@ -24,7 +24,6 @@ return [
     'locale_labels' => [
         'en' => 'English',
         'ar' => 'العربية',
-        'fr' => 'Français',
     ],
 
     /*

@@ -35,7 +35,7 @@ class TagController extends Controller
                 ->groupBy(fn (Tag $tag) => $tag->type?->value);
 
             // Stable, meaningful order for the filter sections.
-            $order = [TagType::SkinType, TagType::Concern, TagType::Highlight];
+            $order = [TagType::Brand, TagType::Platform, TagType::Feature];
 
             $groups = Collection::make($order)
                 ->map(function (TagType $type) use ($tags) {

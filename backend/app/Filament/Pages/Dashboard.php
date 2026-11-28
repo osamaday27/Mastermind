@@ -13,12 +13,12 @@ class Dashboard extends BaseDashboard
 
     public function getTitle(): string
     {
-        return 'Dermovive Control Center';
+        return 'Mastermind Control Center';
     }
 
     public function getSubheading(): ?string
     {
-        return 'Manage your catalog, storefront content and site settings from one place.';
+        return 'Manage electronics, digital products, storefront content and settings from one place.';
     }
 
     public function getColumns(): int|string|array

@@ -27,17 +27,19 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName('Mastermind')
-            ->brandLogo(asset('images/logo.png'))
-            ->brandLogoHeight('2.5rem')
-            ->favicon(asset('images/logo.png'))
+            ->brandLogo(asset('images/logo.svg'))
+            ->darkModeBrandLogo(asset('images/logo-dark.svg'))
+            ->brandLogoHeight('2rem')
+            ->favicon(asset('images/icon.svg'))
             ->colors([
-                'primary' => Color::hex('#E87A8E'), // Dermovive coral
-                'gray' => Color::hex('#1C4A45'),    // Dermovive deep teal (neutral ink)
+                // Mastermind monochrome identity: ink + zinc grays.
+                'primary' => Color::Zinc,
+                'gray' => Color::Zinc,
             ])
-            ->font('Poppins')
+            ->font('Inter')
             ->plugins([
                 SpatieLaravelTranslatablePlugin::make()
-                    ->defaultLocales(config('dermovive.locales')),
+                    ->defaultLocales(config('mastermind.locales')),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')

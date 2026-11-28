@@ -32,7 +32,7 @@ class ManageSettings extends Page implements HasForms
     /** Setting keys managed by this page. */
     protected const KEYS = [
         'site_name', 'tagline', 'contact_email', 'contact_phone',
-        'egypt_phone', 'address', 'usd_to_egp_rate',
+        'address', 'usd_to_egp_rate',
         'instagram_url', 'facebook_url', 'tiktok_url', 'whatsapp_number',
     ];
 
@@ -58,9 +58,6 @@ class ManageSettings extends Page implements HasForms
                     ->schema([
                         Forms\Components\TextInput::make('contact_email')->email(),
                         Forms\Components\TextInput::make('contact_phone')->tel(),
-                        Forms\Components\TextInput::make('egypt_phone')
-                            ->tel()
-                            ->label('Egypt phone'),
                         Forms\Components\Textarea::make('address')->rows(2)->columnSpanFull(),
                     ]),
                 Forms\Components\Section::make('Pricing')

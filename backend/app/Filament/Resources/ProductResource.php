@@ -3,6 +3,7 @@
 namespace App\Filament\Resources;
 
 use App\Enums\ProductBadge;
+use App\Enums\ProductType;
 use App\Filament\Resources\ProductResource\Pages;
 use App\Models\Category;
 use App\Models\Product;
@@ -59,6 +60,15 @@ class ProductResource extends Resource
                                         ->all()),
                             ]),
 
+                            Forms\Components\ToggleButtons::make('product_type')
+                                ->label('Product type')
+                                ->options(ProductType::class)
+                                ->default(ProductType::Physical)
+                                ->inline()
+                                ->required()
+                                ->helperText('Digital products show a “Digital” badge and instant-delivery messaging.')
+                                ->columnSpanFull(),
+
                             Forms\Components\Textarea::make('short_description')
                                 ->rows(2)
                                 ->maxLength(500)
@@ -114,22 +124,24 @@ class ProductResource extends Resource
                         ])->columns(2),
 
                     Forms\Components\Tabs\Tab::make('Details')
-                        ->icon('heroicon-o-beaker')
+                        ->icon('heroicon-o-clipboard-document-list')
                         ->schema([
                             Forms\Components\Repeater::make('benefits')
+                                ->label('Highlights')
                                 ->simple(Forms\Components\TextInput::make('benefit')->required())
-                                ->addActionLabel('Add benefit')
+                                ->addActionLabel('Add highlight')
                                 ->reorderable(),
 
                             Forms\Components\Repeater::make('how_to_use')
-                                ->label('How to use (steps)')
+                                ->label('Setup & activation (steps)')
                                 ->simple(Forms\Components\TextInput::make('step')->required())
                                 ->addActionLabel('Add step')
                                 ->reorderable(),
 
                             Forms\Components\Textarea::make('ingredients')
+                                ->label('Specifications')
                                 ->rows(4)
-                                ->helperText('Full ingredient (INCI) list.')
+                                ->helperText('Key technical specs, e.g. CPU, RAM, storage, display, battery, compatibility.')
                                 ->columnSpanFull(),
                         ]),
 
@@ -146,7 +158,7 @@ class ProductResource extends Resource
                                 ->schema([
                                     Forms\Components\TextInput::make('name')
                                         ->required()
-                                        ->placeholder('e.g. 30 ml / Light')
+                                        ->placeholder('e.g. 256GB / Space Black, or 1 PC / 1 year')
                                         ->columnSpan(2),
                                     Forms\Components\TextInput::make('sku')->label('SKU'),
                                     Forms\Components\TextInput::make('price')->numeric()->prefix('$'),
@@ -187,6 +199,10 @@ class ProductResource extends Resource
                     ->searchable()
                     ->weight('medium')
                     ->description(fn (Product $r) => $r->sku),
+
+                Tables\Columns\TextColumn::make('product_type')
+                    ->label('Type')
+                    ->badge(),
 
                 Tables\Columns\TextColumn::make('primaryCategory.name')
                     ->label('Category')

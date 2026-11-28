@@ -28,8 +28,8 @@ Route::prefix('v1')->name('api.v1.')->middleware(SetLocale::class)->group(functi
                 'status' => 'ok',
                 'app' => config('app.name'),
                 'locale' => app()->getLocale(),
-                'locales' => config('dermovive.locales'),
-                'default_locale' => config('dermovive.default_locale'),
+                'locales' => config('mastermind.locales'),
+                'default_locale' => config('mastermind.default_locale'),
             ],
         ]);
     })->name('health');

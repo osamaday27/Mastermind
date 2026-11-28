@@ -23,7 +23,7 @@ trait GeneratesSlug
     public function generateUniqueSlug(): string
     {
         $field = property_exists($this, 'slugSource') ? $this->slugSource : 'name';
-        $locale = config('dermovive.default_locale');
+        $locale = config('mastermind.default_locale');
 
         $source = method_exists($this, 'getTranslation')
             ? $this->getTranslation($field, $locale, false)

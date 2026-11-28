@@ -36,10 +36,10 @@ class TagResource extends Resource
                 ->schema([
                     Forms\Components\Select::make('type')
                         ->options(TagType::class)
-                        ->default(TagType::Concern)
+                        ->default(TagType::Feature)
                         ->required()
                         ->native(false)
-                        ->helperText('Skin type & concern tags power the catalog filters.'),
+                        ->helperText('Brand, platform and feature tags power the catalog filters.'),
 
                     Forms\Components\TextInput::make('name')
                         ->required()

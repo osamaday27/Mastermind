@@ -21,8 +21,8 @@ return [
             All endpoints are unauthenticated and return a consistent envelope: `{ "data": ... }`,
             with `links` and `meta` added on paginated listings.
 
-            **Localisation.** Content is trilingual (English, Arabic, French). Send an
-            `Accept-Language: en|ar|fr` header (or `?locale=` for quick checks) to pick the
+            **Localisation.** Content is bilingual (English, Arabic). Send an
+            `Accept-Language: en|ar` header (or `?locale=` for quick checks) to pick the
             language; translatable fields are returned already resolved to that locale, and the
             response carries a matching `Content-Language` header. The default is English.
 

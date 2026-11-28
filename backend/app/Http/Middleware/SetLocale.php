@@ -15,14 +15,14 @@ use Symfony\Component\HttpFoundation\Response;
  * The frontend drives content via Accept-Language (it never sends ?locale=),
  * so an explicit ?locale= is treated as a stronger, intentional override for
  * direct/debug access where the browser would otherwise pin Accept-Language.
- * Only locales listed in config('dermovive.locales') are honoured.
+ * Only locales listed in config('mastermind.locales') are honoured.
  */
 class SetLocale
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $supported = config('dermovive.locales', ['en']);
-        $default = config('dermovive.default_locale', 'en');
+        $supported = config('mastermind.locales', ['en']);
+        $default = config('mastermind.default_locale', 'en');
 
         $locale = $this->fromQuery($request, $supported)
             ?? $this->fromHeader($request, $supported)

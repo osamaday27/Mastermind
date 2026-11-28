@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\ProductBadge;
+use App\Enums\ProductType;
 use App\Models\Concerns\GeneratesSlug;
 use Illuminate\Database\Eloquent\Casts\AsEnumCollection;
 use Illuminate\Database\Eloquent\Model;
@@ -24,6 +25,7 @@ class Product extends Model implements HasMedia
     protected $fillable = [
         'slug',
         'sku',
+        'product_type',
         'name',
         'short_description',
         'description',
@@ -57,6 +59,7 @@ class Product extends Model implements HasMedia
         'compare_at_price' => 'decimal:2',
         'is_active' => 'boolean',
         'is_featured' => 'boolean',
+        'product_type' => ProductType::class,
         'badges' => AsEnumCollection::class.':'.ProductBadge::class,
     ];
 
@@ -87,7 +90,7 @@ class Product extends Model implements HasMedia
 
     public function registerMediaConversions(?Media $media = null): void
     {
-        $this->addMediaConversion('thumb')->fit(Fit::Crop, 500, 625)->nonQueued();
+        $this->addMediaConversion('thumb')->fit(Fit::Contain, 600, 600)->nonQueued();
         $this->addMediaConversion('preview')->width(1000)->nonQueued();
     }
 }
