@@ -47,9 +47,15 @@ const ICON_RULES: [RegExp, LucideIcon][] = [
   [/desktop|workstation/, Monitor],
 ];
 
-export function categoryIcon(slugOrName: string | undefined | null): LucideIcon {
+/** The icon matching a category slug/name, or `null` when nothing matches. */
+export function matchCategoryIcon(slugOrName: string | undefined | null): LucideIcon | null {
   const key = (slugOrName ?? "").toLowerCase();
-  return ICON_RULES.find(([pattern]) => pattern.test(key))?.[1] ?? LayoutGrid;
+  return ICON_RULES.find(([pattern]) => pattern.test(key))?.[1] ?? null;
+}
+
+/** The icon for a category, falling back to a neutral grid glyph. */
+export function categoryIcon(slugOrName: string | undefined | null): LucideIcon {
+  return matchCategoryIcon(slugOrName) ?? LayoutGrid;
 }
 
 const DIGITAL_PATTERN =

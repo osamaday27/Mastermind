@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Camera, Gamepad2, Headphones, Laptop, Smartphone, Watch } from "lucide-react";
-import { categoryIcon } from "@/lib/catalog-meta";
+import { matchCategoryIcon } from "@/lib/catalog-meta";
 import { cn } from "@/lib/utils";
 
 /**
@@ -58,11 +58,8 @@ export function MediaImage({
   }
 
   const key = seed || alt;
-  const hinted = hint ? categoryIcon(hint) : null;
   const Glyph =
-    hinted && hinted.displayName !== "LayoutGrid"
-      ? hinted
-      : FALLBACK_ICONS[seededIndex(key, FALLBACK_ICONS.length)];
+    matchCategoryIcon(hint) ?? FALLBACK_ICONS[seededIndex(key, FALLBACK_ICONS.length)];
 
   return (
     <div
