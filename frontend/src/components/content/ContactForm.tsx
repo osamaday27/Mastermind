@@ -9,7 +9,7 @@ import { buttonClasses } from "@/components/ui/Button";
 type Status = "idle" | "sending" | "success" | "error";
 
 const inputClass =
-  "h-11 w-full rounded-xl border border-teal-700/15 bg-white/70 px-4 text-sm text-ink placeholder:text-muted focus:border-coral-400 focus:outline-none focus:ring-2 focus:ring-coral-400/40";
+  "h-11 w-full rounded-xl border border-border-strong bg-surface px-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none focus:ring-2 focus:ring-foreground/10";
 
 const initialValues = {
   name: "",
@@ -108,18 +108,18 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="flex flex-col items-center justify-center rounded-card border border-teal-700/10 bg-white/60 p-10 text-center">
-        <span className="grid h-14 w-14 place-items-center rounded-full bg-coral-100 text-coral-600">
+      <div className="flex flex-col items-center justify-center rounded-card border border-border bg-surface p-10 text-center">
+        <span className="grid h-14 w-14 place-items-center rounded-full bg-card text-foreground">
           <CheckCircle2 className="h-7 w-7" />
         </span>
-        <h2 className="mt-5 text-xl text-teal-800">{t("form.title")}</h2>
-        <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">
+        <h2 className="mt-5 text-xl text-foreground">{t("form.title")}</h2>
+        <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
           {t("form.success")}
         </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-6 text-sm font-medium text-coral-600 hover:text-coral-700"
+          className="mt-6 text-sm font-medium text-muted-foreground hover:text-foreground"
         >
           {t("form.sendAnother")}
         </button>
@@ -130,9 +130,9 @@ export function ContactForm() {
   const sending = status === "sending";
 
   return (
-    <div className="rounded-card border border-teal-700/10 bg-white/60 p-6 sm:p-8">
-      <h2 className="text-xl text-teal-800">{t("form.title")}</h2>
-      <p className="mt-2 text-sm text-muted">{t("form.note")}</p>
+    <div className="rounded-card border border-border bg-surface p-6 sm:p-8">
+      <h2 className="text-xl text-foreground">{t("form.title")}</h2>
+      <p className="mt-2 text-sm text-muted-foreground">{t("form.note")}</p>
 
       <form className="mt-6 space-y-4" onSubmit={handleSubmit} noValidate>
         <Field id="name" label={t("form.name")} error={fieldErrors.name}>
@@ -190,12 +190,12 @@ export function ContactForm() {
             required
             value={values.message}
             onChange={set("message")}
-            className="w-full rounded-xl border border-teal-700/15 bg-white/70 px-4 py-3 text-sm text-ink placeholder:text-muted focus:border-coral-400 focus:outline-none focus:ring-2 focus:ring-coral-400/40"
+            className="w-full rounded-xl border border-border-strong bg-surface px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none focus:ring-2 focus:ring-foreground/10"
           />
         </Field>
 
         {status === "error" && (
-          <p className="text-sm text-coral-600" role="alert">
+          <p className="text-sm text-muted-foreground" role="alert">
             {t("form.error")}
           </p>
         )}
@@ -231,13 +231,13 @@ function Field({
     <div>
       <label
         htmlFor={id}
-        className="mb-1.5 block text-sm font-medium text-teal-800"
+        className="mb-1.5 block text-sm font-medium text-foreground"
       >
         {label}
       </label>
       {children}
       {error && (
-        <p className="mt-1 text-xs text-coral-600" role="alert">
+        <p className="mt-1 text-xs text-muted-foreground" role="alert">
           {error}
         </p>
       )}

@@ -55,7 +55,7 @@ export async function Pagination({
   const pages = pageWindow(current, meta.last_page);
 
   const edgeClass =
-    "inline-flex h-10 items-center gap-1 rounded-pill border border-teal-700/15 px-4 text-sm font-medium text-teal-800 transition-colors hover:border-teal-700 hover:bg-teal-700/5";
+    "inline-flex h-10 items-center gap-1 rounded-pill border border-border-strong px-4 text-sm font-medium text-foreground transition-colors hover:border-foreground hover:bg-card";
 
   return (
     <nav aria-label={t("label")} className="flex items-center justify-center gap-2">
@@ -74,7 +74,7 @@ export async function Pagination({
       <ul className="flex items-center gap-1.5">
         {pages.map((page, index) =>
           page === null ? (
-            <li key={`gap-${index}`} className="px-1 text-muted" aria-hidden>
+            <li key={`gap-${index}`} className="px-1 text-muted-foreground" aria-hidden>
               …
             </li>
           ) : (
@@ -85,8 +85,8 @@ export async function Pagination({
                 className={cn(
                   "grid h-10 w-10 place-items-center rounded-full text-sm font-medium transition-colors",
                   page === current
-                    ? "bg-teal-700 text-cream"
-                    : "text-teal-800 hover:bg-teal-700/5",
+                    ? "bg-primary text-primary-foreground"
+                    : "text-foreground hover:bg-card",
                 )}
               >
                 {page}

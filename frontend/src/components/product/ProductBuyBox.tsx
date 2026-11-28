@@ -51,11 +51,11 @@ export function ProductBuyBox({
       {priceLabel && (
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-3xl font-semibold text-ink">{priceLabel}</span>
+            <span className="text-3xl font-semibold text-foreground">{priceLabel}</span>
             {compareLabel && discount !== null && (
               <>
-                <span className="text-lg text-muted line-through">{compareLabel}</span>
-                <span className="rounded-pill bg-coral-500 px-2.5 py-1 text-xs font-semibold text-white shadow-[var(--shadow-coral)]">
+                <span className="text-lg text-muted-foreground line-through">{compareLabel}</span>
+                <span className="rounded-pill bg-primary px-2.5 py-1 text-xs font-semibold text-white ">
                   {t("save", { percent: discount })}
                 </span>
               </>
@@ -63,9 +63,9 @@ export function ProductBuyBox({
           </div>
           {egpPriceLabel && currency !== "EGP" && (
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-xl font-semibold text-teal-700">{egpPriceLabel}</span>
+              <span className="text-xl font-semibold text-foreground">{egpPriceLabel}</span>
               {egpCompareLabel && discount !== null && (
-                <span className="text-sm text-muted line-through">{egpCompareLabel}</span>
+                <span className="text-sm text-muted-foreground line-through">{egpCompareLabel}</span>
               )}
             </div>
           )}
@@ -74,7 +74,7 @@ export function ProductBuyBox({
 
       {variants.length > 0 && (
         <div>
-          <p className="text-sm font-medium text-teal-800">{t("variant.label")}</p>
+          <p className="text-sm font-medium text-foreground">{t("variant.label")}</p>
           <div className="mt-2.5 flex flex-wrap gap-2">
             {variants.map((option, index) => (
               <button
@@ -85,8 +85,8 @@ export function ProductBuyBox({
                 className={cn(
                   "rounded-pill border px-4 py-2 text-sm font-medium transition-colors",
                   index === selected
-                    ? "border-teal-700 bg-teal-700 text-cream"
-                    : "border-teal-700/20 text-teal-800 hover:border-teal-700",
+                    ? "border-teal-700 bg-primary text-primary-foreground"
+                    : "border-border-strong text-foreground hover:border-foreground",
                 )}
               >
                 {option.name}
@@ -119,7 +119,7 @@ export function ProductBuyBox({
           >
             <ShoppingBag className="h-5 w-5" />
             {t("cta.addToCart")}
-            <span className="text-xs font-normal text-muted">
+            <span className="text-xs font-normal text-muted-foreground">
               ({t("cta.comingSoon")})
             </span>
           </button>
@@ -140,7 +140,7 @@ export function ProductBuyBox({
           </button>
         </div>
 
-        <p className="text-xs leading-relaxed text-muted">{t("commerceNote")}</p>
+        <p className="text-xs leading-relaxed text-muted-foreground">{t("commerceNote")}</p>
       </div>
     </div>
   );

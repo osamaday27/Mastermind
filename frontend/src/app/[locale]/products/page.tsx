@@ -76,7 +76,7 @@ export default async function ProductsPage({
       <header className="max-w-2xl">
         <span className="eyebrow">{t("eyebrow")}</span>
         <h1 className="mt-3 text-4xl sm:text-5xl">{t("allProducts")}</h1>
-        <p className="mt-4 text-lg leading-relaxed text-muted">
+        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
           {t("allProductsSubtitle")}
         </p>
       </header>
@@ -85,7 +85,7 @@ export default async function ProductsPage({
         <ProductFilters categories={categories} />
       </div>
 
-      <p className="mt-8 text-sm text-muted">
+      <p className="mt-8 text-sm text-muted-foreground">
         {t("results", { count: list.meta.total })}
       </p>
 
@@ -99,10 +99,10 @@ export default async function ProductsPage({
           </div>
         </>
       ) : (
-        <div className="mt-6 grid place-items-center rounded-card border border-teal-700/10 bg-white/50 px-6 py-20 text-center">
-          <SearchX className="h-10 w-10 text-teal-700/30" aria-hidden />
+        <div className="mt-6 grid place-items-center rounded-card border border-border bg-surface px-6 py-20 text-center">
+          <SearchX className="h-10 w-10 text-muted-foreground" aria-hidden />
           <h2 className="mt-4 text-2xl">{t("empty.title")}</h2>
-          <p className="mt-2 max-w-sm text-muted">{t("empty.body")}</p>
+          <p className="mt-2 max-w-sm text-muted-foreground">{t("empty.body")}</p>
           <Link href="/products" className={buttonClasses({ variant: "outline", className: "mt-6" })}>
             {t("empty.reset")}
           </Link>

@@ -84,34 +84,34 @@ export default async function ContactPage({ params }: { params: Params }) {
         {page?.body ? (
           <CmsContent html={page.body} className="mt-5" />
         ) : (
-          <p className="mt-5 text-lg leading-relaxed text-muted">{t("intro")}</p>
+          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{t("intro")}</p>
         )}
       </header>
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
         {/* Details */}
         <div>
-          <h2 className="text-xl text-teal-800">{t("detailsTitle")}</h2>
+          <h2 className="text-xl text-foreground">{t("detailsTitle")}</h2>
           <ul className="mt-6 space-y-6">
             {details.map((item) => (
               <li key={item.label} className="flex items-start gap-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-coral-100 text-coral-600">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-card text-foreground">
                   <item.icon className="h-5 w-5" />
                 </span>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     {item.label}
                   </p>
                   {item.href ? (
                     <a
                       href={item.href}
                       dir={item.ltr ? "ltr" : undefined}
-                      className="mt-1 block text-teal-800 hover:text-coral-600 rtl:text-right"
+                      className="mt-1 block text-foreground hover:text-foreground rtl:text-right"
                     >
                       {item.value}
                     </a>
                   ) : (
-                    <p className="mt-1 text-teal-800">{item.value}</p>
+                    <p className="mt-1 text-foreground">{item.value}</p>
                   )}
                 </div>
               </li>

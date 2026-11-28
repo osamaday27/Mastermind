@@ -52,7 +52,7 @@ export default async function CategoryPage({ params }: { params: Params }) {
       <header className="mt-6 max-w-2xl">
         <h1 className="text-4xl sm:text-5xl">{category.name}</h1>
         {category.description && (
-          <p className="mt-4 text-lg leading-relaxed text-muted">
+          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
             {category.description}
           </p>
         )}
@@ -83,7 +83,7 @@ export default async function CategoryPage({ params }: { params: Params }) {
           {products.length > 0 && (
             <Link
               href={`/products?category=${category.slug}`}
-              className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-coral-600 hover:text-coral-700"
+              className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground"
             >
               {t("viewAll", { category: category.name })}
               <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
@@ -96,7 +96,7 @@ export default async function CategoryPage({ params }: { params: Params }) {
             <ProductGrid products={products} />
           </div>
         ) : (
-          <p className="mt-6 text-muted">{t("empty.body")}</p>
+          <p className="mt-6 text-muted-foreground">{t("empty.body")}</p>
         )}
       </section>
     </div>

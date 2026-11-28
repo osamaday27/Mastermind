@@ -114,7 +114,7 @@ export default async function ProductPage({ params }: { params: Params }) {
             {category && (
               <Link
                 href={`/categories/${category.slug}`}
-                className="text-sm font-medium uppercase tracking-wider text-coral-600 hover:text-coral-700"
+                className="text-sm font-medium uppercase tracking-wider text-muted-foreground hover:text-foreground"
               >
                 {category.name}
               </Link>
@@ -127,7 +127,7 @@ export default async function ProductPage({ params }: { params: Params }) {
                 {product.badges.map((badge) => (
                   <span
                     key={badge.value}
-                    className="rounded-pill bg-teal-700/8 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-teal-800"
+                    className="rounded-pill bg-badge border border-badge-border px-3 py-1 text-xs font-semibold uppercase tracking-wide text-foreground"
                   >
                     {t(`badge.${badge.value}`)}
                   </span>
@@ -136,7 +136,7 @@ export default async function ProductPage({ params }: { params: Params }) {
             )}
 
             {product.short_description && (
-              <p className="mt-5 text-lg leading-relaxed text-muted">
+              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
                 {product.short_description}
               </p>
             )}
@@ -153,8 +153,8 @@ export default async function ProductPage({ params }: { params: Params }) {
             </div>
 
             {product.tags.length > 0 && (
-              <div className="mt-8 border-t border-teal-700/10 pt-6">
-                <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+              <div className="mt-8 border-t border-border pt-6">
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   {t("tagsLabel")}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -162,7 +162,7 @@ export default async function ProductPage({ params }: { params: Params }) {
                     <Link
                       key={tag.id}
                       href={`/products?tag=${tag.slug}`}
-                      className="rounded-pill border border-teal-700/15 px-3 py-1.5 text-sm text-teal-800 transition-colors hover:border-coral-400 hover:text-coral-700"
+                      className="rounded-pill border border-border-strong px-3 py-1.5 text-sm text-foreground transition-colors hover:border-foreground hover:text-foreground"
                     >
                       {tag.name}
                     </Link>
@@ -176,7 +176,7 @@ export default async function ProductPage({ params }: { params: Params }) {
         {product.description && (
           <section className="mt-16 max-w-3xl">
             <h2 className="text-2xl sm:text-3xl">{t("about")}</h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted">
+            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
               {product.description}
             </p>
           </section>

@@ -40,7 +40,7 @@ export function ProductTabs({
       <div
         role="tablist"
         aria-label={t("label")}
-        className="flex flex-wrap gap-2 border-b border-teal-700/10"
+        className="flex flex-wrap gap-2 border-b border-border"
       >
         {tabs.map((tab) => (
           <button
@@ -54,8 +54,8 @@ export function ProductTabs({
             className={cn(
               "-mb-px border-b-2 px-4 py-3 text-sm font-medium transition-colors",
               active === tab
-                ? "border-coral-500 text-coral-700"
-                : "border-transparent text-teal-800/70 hover:text-teal-800",
+                ? "border-foreground text-muted-foreground"
+                : "border-transparent text-muted-foreground hover:text-foreground",
             )}
           >
             {t(tab)}
@@ -73,17 +73,17 @@ export function ProductTabs({
           <ul className="grid gap-3 sm:grid-cols-2">
             {benefits.map((benefit, index) => (
               <li key={index} className="flex items-start gap-3">
-                <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-coral-100 text-coral-600">
+                <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-card text-foreground">
                   <Check className="h-3.5 w-3.5" />
                 </span>
-                <span className="text-teal-800">{benefit}</span>
+                <span className="text-foreground">{benefit}</span>
               </li>
             ))}
           </ul>
         )}
 
         {active === "ingredients" && ingredients && (
-          <p className="max-w-2xl leading-relaxed text-muted">{ingredients}</p>
+          <p className="max-w-2xl leading-relaxed text-muted-foreground">{ingredients}</p>
         )}
 
         {active === "howToUse" && (
@@ -93,7 +93,7 @@ export function ProductTabs({
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-teal-700 text-sm font-semibold text-cream">
                   {index + 1}
                 </span>
-                <span className="pt-1 text-teal-800">{step}</span>
+                <span className="pt-1 text-foreground">{step}</span>
               </li>
             ))}
           </ol>

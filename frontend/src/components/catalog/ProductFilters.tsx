@@ -51,16 +51,16 @@ export function ProductFilters({
   }
 
   return (
-    <div className="relative z-30 rounded-card border border-teal-700/10 bg-gradient-to-r from-white via-cream to-teal-50/70 shadow-[var(--shadow-soft)] backdrop-blur">
+    <div className="relative z-30 rounded-card border border-border bg-surface shadow-[var(--shadow-soft)] backdrop-blur">
       <div className="flex flex-col gap-4 p-4 lg:flex-row lg:items-end">
         <div className="flex min-w-0 flex-1 flex-col gap-2">
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase text-teal-700">
-            <SlidersHorizontal className="h-4 w-4 text-coral-500" aria-hidden />
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase text-foreground">
+            <SlidersHorizontal className="h-4 w-4 text-muted-foreground" aria-hidden />
             {t("filters.title")}
           </span>
           <form onSubmit={onSearch} className="relative" role="search">
             <Search
-              className="pointer-events-none absolute start-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+              className="pointer-events-none absolute start-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
               aria-hidden
             />
             <input
@@ -71,7 +71,7 @@ export function ProductFilters({
               defaultValue={q}
               placeholder={t("search.placeholder")}
               aria-label={t("search.placeholder")}
-              className="h-12 w-full rounded-[1rem] border border-teal-700/15 bg-white ps-11 pe-4 text-sm text-ink shadow-[0_1px_0_rgba(255,255,255,0.85)_inset] placeholder:text-muted focus:border-coral-400 focus:outline-none focus:ring-2 focus:ring-coral-400/30"
+              className="h-12 w-full rounded-xl border border-border-strong bg-background ps-11 pe-4 text-sm text-foreground  placeholder:text-muted-foreground focus:border-foreground focus:outline-none focus:ring-2 focus:ring-foreground/10"
             />
           </form>
         </div>
@@ -85,7 +85,7 @@ export function ProductFilters({
             label={t("filters.category")}
           />
 
-          <label className="flex flex-col gap-2 text-xs font-bold uppercase text-teal-700">
+          <label className="flex flex-col gap-2 text-xs font-bold uppercase text-foreground">
             {t("sort.label")}
             <select
               id="sort"
@@ -93,7 +93,7 @@ export function ProductFilters({
               onChange={(event) =>
                 update({ sort: event.target.value === "newest" ? null : event.target.value })
               }
-              className="h-12 rounded-[1rem] border border-teal-700/15 bg-white px-4 text-sm font-medium normal-case text-ink focus:border-coral-400 focus:outline-none focus:ring-2 focus:ring-coral-400/30"
+              className="h-12 rounded-xl border border-border-strong bg-background px-4 text-sm font-medium normal-case text-foreground focus:border-foreground focus:outline-none focus:ring-2 focus:ring-foreground/10"
             >
               {SORTS.map((option) => (
                 <option key={option} value={option}>
@@ -106,11 +106,11 @@ export function ProductFilters({
       </div>
 
       {hasFilters && (
-        <div className="flex justify-end border-t border-teal-700/10 px-4 py-3">
+        <div className="flex justify-end border-t border-border px-4 py-3">
           <button
             type="button"
             onClick={() => update({ category: null, q: null, sort: null })}
-            className="inline-flex items-center gap-1.5 rounded-pill border border-coral-300/70 bg-coral-50 px-3 py-1.5 text-sm font-bold text-coral-700 transition-colors hover:border-coral-500 hover:bg-coral-100"
+            className="inline-flex items-center gap-1.5 rounded-pill border border-border-strong bg-background px-3 py-1.5 text-sm font-bold text-muted-foreground transition-colors hover:border-foreground hover:bg-card"
           >
             <X className="h-3.5 w-3.5" aria-hidden />
             {t("filters.clear")}

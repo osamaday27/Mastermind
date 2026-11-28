@@ -26,7 +26,7 @@ export function ProductGallery({
 
   return (
     <div className="space-y-4">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-sand ring-1 ring-teal-700/5">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-card ring-1 ring-border">
         <MediaImage
           src={main?.preview ?? main?.original}
           alt={alt}
@@ -48,8 +48,8 @@ export function ProductGallery({
               className={cn(
                 "relative aspect-square w-20 overflow-hidden rounded-xl ring-1 transition-shadow",
                 index === active
-                  ? "ring-2 ring-coral-500"
-                  : "ring-teal-700/10 hover:ring-teal-700/30",
+                  ? "ring-2 ring-foreground"
+                  : "ring-border hover:ring-border-strong",
               )}
             >
               <MediaImage

@@ -20,9 +20,9 @@ export function CategoryCard({
   return (
     <Link
       href={`/categories/${category.slug}`}
-      className="group block rounded-card focus:outline-none focus-visible:ring-2 focus-visible:ring-coral-400/60 focus-visible:ring-offset-4 focus-visible:ring-offset-cream"
+      className="group block rounded-card focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
     >
-      <div className="relative aspect-[4/5] overflow-hidden rounded-card border border-teal-700/10 bg-white shadow-[var(--shadow-soft)] transition duration-500 ease-[var(--ease-soft)] group-hover:-translate-y-1 group-hover:border-coral-300/70 group-hover:shadow-[var(--shadow-card)]">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-card border border-border bg-background shadow-[var(--shadow-soft)] transition duration-500 ease-[var(--ease-soft)] group-hover:-translate-y-1 group-hover:border-foreground/70 group-hover:shadow-[var(--shadow-card)]">
         <MediaImage
           src={category.image?.preview ?? category.image?.original}
           alt={category.name}
