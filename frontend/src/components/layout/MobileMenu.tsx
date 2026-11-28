@@ -4,14 +4,19 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { categoryIcon } from "@/lib/catalog-meta";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import type { Category } from "@/lib/types";
 
 const primaryLinks = [
   { key: "home", href: "/" },
-  { key: "products", href: "/products" },
+  { key: "allProducts", href: "/products" },
+  { key: "bestSellers", href: "/products?featured=1" },
+  { key: "newArrivals", href: "/products?sort=newest" },
+  { key: "contact", href: "/contact" },
 ] as const;
 
-/** Hamburger + slide-down drawer for small screens, fed by the category tree. */
+/** Hamburger + full-height drawer for small screens, fed by the category tree. */
 export function MobileMenu({ categories }: { categories: Category[] }) {
   const t = useTranslations("nav");
   const [open, setOpen] = useState(false);
@@ -37,7 +42,7 @@ export function MobileMenu({ categories }: { categories: Category[] }) {
         aria-label={t("menu")}
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="grid h-10 w-10 place-items-center rounded-full text-teal-800 transition-colors hover:bg-teal-700/5"
+        className="grid h-10 w-10 place-items-center rounded-full text-foreground transition-colors hover:bg-card"
       >
         {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
@@ -45,21 +50,35 @@ export function MobileMenu({ categories }: { categories: Category[] }) {
       {open && (
         <>
           <div
-            className="fixed inset-x-0 bottom-0 top-18 z-40 bg-ink/20 backdrop-blur-sm"
+            className="fixed inset-0 top-0 z-40 bg-black/30 backdrop-blur-sm"
             onClick={close}
+            aria-hidden
           />
           <nav
             aria-label={t("menu")}
-            className="fixed inset-x-0 top-18 z-40 max-h-[80vh] overflow-y-auto border-b border-teal-700/10 bg-cream shadow-[var(--shadow-card)]"
+            style={{ animation: "pop-in 180ms ease-out" }}
+            className="fixed inset-x-3 top-3 z-50 max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-panel border border-border bg-background shadow-[var(--shadow-pop)]"
           >
-            <div className="container-page space-y-6 py-6">
-              <ul className="space-y-3">
+            <div className="flex items-center justify-between border-b border-border px-5 py-3">
+              <LanguageSwitcher />
+              <button
+                type="button"
+                aria-label={t("close")}
+                onClick={close}
+                className="grid h-10 w-10 place-items-center rounded-full hover:bg-card"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="space-y-6 p-5">
+              <ul className="space-y-1">
                 {primaryLinks.map((item) => (
                   <li key={item.key}>
                     <Link
                       href={item.href}
                       onClick={close}
-                      className="text-sm font-medium text-teal-800/80 hover:text-coral-600"
+                      className="block rounded-xl px-3 py-2.5 text-[0.95rem] font-medium text-foreground hover:bg-card"
                     >
                       {t(item.key)}
                     </Link>
@@ -68,50 +87,27 @@ export function MobileMenu({ categories }: { categories: Category[] }) {
               </ul>
 
               {categories.length > 0 && (
-                <div className="border-t border-teal-700/10 pt-5">
-                  <p className="eyebrow">{t("shop")}</p>
-                  <ul className="mt-3 space-y-4">
-                    {categories.map((category) => (
-                      <li key={category.id}>
-                        <Link
-                          href={`/categories/${category.slug}`}
-                          onClick={close}
-                          className="font-display text-lg text-teal-800"
-                        >
-                          {category.name}
-                        </Link>
-                        {category.children && category.children.length > 0 && (
-                          <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 ps-1">
-                            {category.children.map((child) => (
-                              <li key={child.id}>
-                                <Link
-                                  href={`/categories/${child.slug}`}
-                                  onClick={close}
-                                  className="text-sm text-muted hover:text-coral-600"
-                                >
-                                  {child.name}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </li>
-                    ))}
+                <div className="border-t border-border pt-5">
+                  <p className="eyebrow px-3">{t("categories")}</p>
+                  <ul className="mt-3 grid grid-cols-2 gap-2">
+                    {categories.map((category) => {
+                      const Icon = categoryIcon(category.slug);
+                      return (
+                        <li key={category.id}>
+                          <Link
+                            href={`/categories/${category.slug}`}
+                            onClick={close}
+                            className="flex items-center gap-2.5 rounded-xl bg-card px-3 py-3 text-sm font-medium text-foreground"
+                          >
+                            <Icon className="h-4 w-4 shrink-0" aria-hidden />
+                            <span className="truncate">{category.name}</span>
+                          </Link>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               )}
-
-              <ul className="space-y-3 border-t border-teal-700/10 pt-5">
-                <li>
-                  <Link
-                    href="/contact"
-                    onClick={close}
-                    className="text-sm font-medium text-teal-800/80 hover:text-coral-600"
-                  >
-                    {t("contact")}
-                  </Link>
-                </li>
-              </ul>
             </div>
           </nav>
         </>

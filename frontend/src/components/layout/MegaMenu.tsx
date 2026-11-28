@@ -1,16 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, LayoutGrid } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { categoryIcon } from "@/lib/catalog-meta";
 import { cn } from "@/lib/utils";
 import type { Category } from "@/lib/types";
 
-const linkClass =
-  "text-sm font-medium text-teal-800/80 transition-colors hover:text-coral-600";
+const triggerClass =
+  "inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-muted-foreground";
 
-/** Desktop "Shop" dropdown built from the category tree. Opens on hover/focus. */
+/** Desktop "Categories" dropdown built from the category tree. Opens on hover/focus. */
 export function MegaMenu({ categories }: { categories: Category[] }) {
   const t = useTranslations("nav");
   const [open, setOpen] = useState(false);
@@ -38,8 +39,9 @@ export function MegaMenu({ categories }: { categories: Category[] }) {
   // Without categories (e.g. API down) fall back to a plain link.
   if (categories.length === 0) {
     return (
-      <Link href="/" className={linkClass}>
-        {t("products")}
+      <Link href="/products" className={triggerClass}>
+        <LayoutGrid className="h-4 w-4" aria-hidden />
+        {t("categories")}
       </Link>
     );
   }
@@ -58,12 +60,13 @@ export function MegaMenu({ categories }: { categories: Category[] }) {
         aria-expanded={open}
         aria-haspopup="true"
         onClick={() => setOpen((value) => !value)}
-        onFocus={() => setOpen(true)}
-        className={cn(linkClass, "inline-flex items-center gap-1")}
+        className={triggerClass}
       >
-        {t("shop")}
+        <LayoutGrid className="h-4 w-4" aria-hidden />
+        {t("categories")}
         <ChevronDown
-          className={cn("h-4 w-4 transition-transform duration-300", open && "rotate-180")}
+          className={cn("h-3.5 w-3.5 transition-transform duration-300", open && "rotate-180")}
+          aria-hidden
         />
       </button>
 
@@ -71,36 +74,43 @@ export function MegaMenu({ categories }: { categories: Category[] }) {
         <div
           onMouseEnter={cancelClose}
           onMouseLeave={scheduleClose}
-          className="absolute left-1/2 top-full z-50 mt-3 w-[min(52rem,90vw)] -translate-x-1/2"
+          style={{ animation: "pop-in 160ms ease-out" }}
+          className="absolute start-0 top-full z-50 pt-3"
         >
-          <div className="rounded-card border border-teal-700/10 bg-cream/95 p-6 shadow-[var(--shadow-card)] backdrop-blur">
+          <div className="w-[min(52rem,90vw)] rounded-panel border border-border bg-background p-6 shadow-[var(--shadow-pop)]">
             <div className="grid grid-cols-2 gap-x-8 gap-y-6 md:grid-cols-3">
-              {categories.map((category) => (
-                <div key={category.id}>
-                  <Link
-                    href={`/categories/${category.slug}`}
-                    onClick={() => setOpen(false)}
-                    className="font-display text-lg text-teal-800 transition-colors hover:text-coral-600"
-                  >
-                    {category.name}
-                  </Link>
-                  {category.children && category.children.length > 0 && (
-                    <ul className="mt-2.5 space-y-2">
-                      {category.children.map((child) => (
-                        <li key={child.id}>
-                          <Link
-                            href={`/categories/${child.slug}`}
-                            onClick={() => setOpen(false)}
-                            className="text-sm text-muted transition-colors hover:text-coral-600"
-                          >
-                            {child.name}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              ))}
+              {categories.map((category) => {
+                const Icon = categoryIcon(category.slug);
+                return (
+                  <div key={category.id}>
+                    <Link
+                      href={`/categories/${category.slug}`}
+                      onClick={() => setOpen(false)}
+                      className="group inline-flex items-center gap-2.5 font-medium text-foreground"
+                    >
+                      <span className="grid h-8 w-8 place-items-center rounded-lg bg-card transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                        <Icon className="h-4 w-4" aria-hidden />
+                      </span>
+                      {category.name}
+                    </Link>
+                    {category.children && category.children.length > 0 && (
+                      <ul className="mt-2.5 space-y-2 ps-[2.625rem]">
+                        {category.children.map((child) => (
+                          <li key={child.id}>
+                            <Link
+                              href={`/categories/${child.slug}`}
+                              onClick={() => setOpen(false)}
+                              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                            >
+                              {child.name}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
