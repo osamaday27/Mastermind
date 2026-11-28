@@ -33,7 +33,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"data":{"status":"ok","app":"Dermovive","locale":"en","locales":["en","ar","fr"],"default_locale":"en"}}'
+        content: '{"data":{"status":"ok","app":"Mastermind","locale":"en","locales":["en","ar"],"default_locale":"en"}}'
         headers:
           cache-control: 'no-cache, private'
           content-type: application/json

@@ -43,7 +43,7 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"data":{"slug":"our-story","title":"Our Story","body":"<p>Mastermind was founded by pharmacists who believe effective skincare should also feel beautiful. Every formula blends clinical research with sensorial care.<\/p>","meta":{"title":null,"description":null}}}'
+        content: '{"data":{"slug":"our-story","title":"About Mastermind","body":"<p>Mastermind is an online store for genuine electronics and instant digital products. We bring together laptops, phones, audio, wearables and accessories with official software licences, subscriptions and gift cards \u2014 in one clear, honest catalogue.<\/p><h2>What we promise<\/h2><ul><li>Genuine products from authorised distributors, with full manufacturer warranty.<\/li><li>Digital keys delivered by email or WhatsApp within minutes.<\/li><li>Clear prices in USD with an EGP estimate, and no hidden fees.<\/li><li>Real people who help you choose before you buy.<\/li><\/ul>","meta":{"title":"About Mastermind","description":"Mastermind \u2014 genuine electronics and instant digital products."}}}'
         headers:
           cache-control: 'no-cache, private'
           content-type: application/json
@@ -87,13 +87,107 @@ endpoints:
       -
         custom: []
         status: 200
-        content: '{"data":{"site_name":"Mastermind","tagline":"Science-led skincare, crafted to be loved.","contact_email":"hello@dermovive.test","contact_phone":"+962 7 0000 0000","address":"Amman, Jordan"}}'
+        content: '{"data":{"site_name":"Mastermind","tagline":"Genuine electronics and instant digital products.","contact_email":"osamaday27@gmail.com","contact_phone":"+201090718857","whatsapp_number":"+201090718857","facebook_url":"","tiktok_url":"","address":"Cairo, Egypt","usd_to_egp_rate":"49.5","instagram_url":""}}'
         headers:
           cache-control: 'no-cache, private'
           content-type: application/json
           content-language: en
           vary: Origin
         description: null
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - POST
+    uri: api/v1/contact
+    metadata:
+      custom: []
+      groupName: Content
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Submit a contact message'
+      description: |-
+        Stores a visitor's "Contact Us" enquiry. Rate-limited to curb spam.
+        Returns 201 on success and 422 with field errors on validation failure.
+      authenticated: false
+      deprecated: false
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+      Accept-Language: en
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      name:
+        custom: []
+        name: name
+        description: 'Must not be greater than 255 characters.'
+        required: true
+        example: vmqeopfuudtdsufvyvddq
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      email:
+        custom: []
+        name: email
+        description: 'Must be a valid email address. Must not be greater than 255 characters.'
+        required: true
+        example: kunde.eloisa@example.com
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      phone:
+        custom: []
+        name: phone
+        description: 'Must not be greater than 50 characters.'
+        required: false
+        example: hfqcoynlazghdtqtqxbaj
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      subject:
+        custom: []
+        name: subject
+        description: 'Must not be greater than 255 characters.'
+        required: false
+        example: wbpilpmufinllwloauydl
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        deprecated: false
+      message:
+        custom: []
+        name: message
+        description: 'Must be at least 10 characters. Must not be greater than 5000 characters.'
+        required: true
+        example: smsjuryvojcybzvrbyick
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      name: vmqeopfuudtdsufvyvddq
+      email: kunde.eloisa@example.com
+      phone: hfqcoynlazghdtqtqxbaj
+      subject: wbpilpmufinllwloauydl
+      message: smsjuryvojcybzvrbyick
+    fileParameters: []
+    responses: []
     responseFields: []
     auth: []
     controller: null
