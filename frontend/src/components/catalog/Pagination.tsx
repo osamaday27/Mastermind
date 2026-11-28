@@ -83,7 +83,7 @@ export async function Pagination({
                 href={hrefFor(page)}
                 aria-current={page === current ? "page" : undefined}
                 className={cn(
-                  "grid h-10 w-10 place-items-center rounded-full text-sm font-medium transition-colors",
+                  "grid h-10 w-10 place-items-center rounded-pill text-sm font-medium transition-colors",
                   page === current
                     ? "bg-primary text-primary-foreground"
                     : "text-foreground hover:bg-card",

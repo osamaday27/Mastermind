@@ -37,7 +37,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={t("toggleTheme")}
       title={t("toggleTheme")}
       className={cn(
-        "grid h-10 w-10 place-items-center rounded-full text-foreground transition-colors hover:bg-card focus-visible:outline-2 focus-visible:outline-ring",
+        "grid h-10 w-10 place-items-center rounded-pill text-foreground transition-colors hover:bg-card focus-visible:outline-2 focus-visible:outline-ring",
         className,
       )}
     >

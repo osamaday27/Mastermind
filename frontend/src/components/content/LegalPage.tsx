@@ -74,7 +74,7 @@ export async function LegalPage({ slug, params }: { slug: LegalSlug; params: Par
                 <ul className="mt-4 space-y-2.5">
                   {section.bullets.map((bullet) => (
                     <li key={bullet} className="flex gap-3 leading-relaxed text-muted-foreground">
-                      <span className="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-foreground" aria-hidden />
+                      <span className="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-pill bg-foreground" aria-hidden />
                       <span>{bullet}</span>
                     </li>
                   ))}

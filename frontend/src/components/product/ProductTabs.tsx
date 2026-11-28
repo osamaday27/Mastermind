@@ -73,7 +73,7 @@ export function ProductTabs({
           <ul className="grid gap-3 sm:grid-cols-2">
             {benefits.map((benefit, index) => (
               <li key={index} className="flex items-start gap-3">
-                <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-card text-foreground">
+                <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-pill bg-card text-foreground">
                   <Check className="h-3.5 w-3.5" />
                 </span>
                 <span className="text-foreground">{benefit}</span>
@@ -90,7 +90,7 @@ export function ProductTabs({
           <ol className="space-y-4">
             {howToUse.map((step, index) => (
               <li key={index} className="flex items-start gap-4">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-pill bg-primary text-sm font-semibold text-primary-foreground">
                   {index + 1}
                 </span>
                 <span className="pt-1 text-foreground">{step}</span>

@@ -40,7 +40,7 @@ export function Header({ categories }: { categories: Category[] }) {
   const t = useTranslations("nav");
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-glass backdrop-blur-md supports-[backdrop-filter]:bg-glass">
+    <header className="sticky top-0 z-50 border-b border-border bg-background">
       {/* Row 1 — brand, search, utilities */}
       <div className="container-page flex h-16 items-center gap-4 lg:h-[4.5rem] lg:gap-8">
         <Logo />

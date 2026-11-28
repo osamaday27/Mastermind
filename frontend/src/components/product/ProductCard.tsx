@@ -42,7 +42,7 @@ export function ProductCard({ product }: { product: ProductCardType }) {
         <div className="absolute start-2.5 top-2.5 flex flex-wrap items-center gap-1.5">
           <KindBadge kind={kind} />
           {badge && (
-            <span className="rounded-pill bg-background/90 px-2 py-0.5 text-[0.68rem] font-medium text-foreground ring-1 ring-border backdrop-blur">
+            <span className="rounded-pill bg-background/90 px-2 py-0.5 text-[0.68rem] font-medium text-foreground ring-1 ring-border">
               {t(`badge.${badge.value}`)}
             </span>
           )}

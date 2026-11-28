@@ -42,7 +42,7 @@ export function MobileMenu({ categories }: { categories: Category[] }) {
         aria-label={t("menu")}
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="grid h-10 w-10 place-items-center rounded-full text-foreground transition-colors hover:bg-card"
+        className="grid h-10 w-10 place-items-center rounded-pill text-foreground transition-colors hover:bg-card"
       >
         {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
@@ -50,7 +50,7 @@ export function MobileMenu({ categories }: { categories: Category[] }) {
       {open && (
         <>
           <div
-            className="fixed inset-0 top-0 z-40 bg-black/30 backdrop-blur-sm"
+            className="fixed inset-0 top-0 z-40 bg-ink/50"
             onClick={close}
             aria-hidden
           />
@@ -65,7 +65,7 @@ export function MobileMenu({ categories }: { categories: Category[] }) {
                 type="button"
                 aria-label={t("close")}
                 onClick={close}
-                className="grid h-10 w-10 place-items-center rounded-full hover:bg-card"
+                className="grid h-10 w-10 place-items-center rounded-pill hover:bg-card"
               >
                 <X className="h-5 w-5" />
               </button>

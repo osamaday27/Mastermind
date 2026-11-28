@@ -11,7 +11,7 @@ const variants: Record<Variant, string> = {
   primary: "bg-primary text-primary-foreground hover:bg-primary-hover",
   /** Hairline zinc border on the page background. */
   secondary:
-    "border border-zinc-300 bg-background text-foreground hover:border-foreground hover:bg-card dark:border-zinc-700",
+    "border border-foreground bg-background text-foreground hover:bg-foreground hover:text-background",
   ghost: "text-foreground hover:bg-card",
   /** For use on dark/ink panels. */
   inverse: "bg-background text-foreground hover:bg-card",

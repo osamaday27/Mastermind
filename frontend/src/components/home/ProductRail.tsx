@@ -128,7 +128,7 @@ function RailButton({
       disabled={disabled}
       aria-label={label}
       className={cn(
-        "grid h-9 w-9 place-items-center rounded-full border border-border text-foreground transition-colors",
+        "grid h-9 w-9 place-items-center rounded-pill border border-border text-foreground transition-colors",
         "hover:border-foreground hover:bg-card",
         "disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-border disabled:hover:bg-transparent",
       )}

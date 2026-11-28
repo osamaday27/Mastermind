@@ -31,8 +31,7 @@ type Slide = (typeof SLIDES)[number];
 function SlideArt({ art, badge }: { art: Slide["art"]; badge: string }) {
   return (
     <div className="relative mx-auto aspect-[5/4] w-full max-w-[34rem]">
-      <div className="absolute inset-[12%] rounded-full bg-background/70 blur-3xl" />
-      {art === "laptop" && (
+            {art === "laptop" && (
         <LaptopArt className="animate-float-y absolute inset-x-0 bottom-[6%] w-full" />
       )}
       {art === "digital" && (
@@ -47,7 +46,7 @@ function SlideArt({ art, badge }: { art: Slide["art"]; badge: string }) {
           <WatchArt className="absolute bottom-0 end-[8%] h-[78%] w-auto" />
         </>
       )}
-      <span className="price absolute end-[4%] top-[2%] grid h-20 w-20 place-items-center rounded-full bg-primary text-xl font-semibold text-primary-foreground shadow-[var(--shadow-card)] sm:h-24 sm:w-24 sm:text-2xl">
+      <span className="price absolute end-[4%] top-[2%] grid h-20 w-20 place-items-center rounded-pill bg-primary text-xl font-semibold text-primary-foreground shadow-[var(--shadow-card)] sm:h-24 sm:w-24 sm:text-2xl">
         {badge}
       </span>
     </div>
@@ -93,20 +92,19 @@ export function HeroSlider() {
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
 
   const arrowClass =
-    "absolute top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-border bg-background/80 text-foreground backdrop-blur transition-colors hover:bg-background md:grid";
+    "absolute top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 place-items-center rounded-pill border border-border bg-background text-foreground transition-colors hover:bg-background md:grid";
 
   return (
     <section className="container-page pt-5 sm:pt-6">
       <div
         aria-roledescription="carousel"
         aria-label={t("hero.label")}
-        className="relative overflow-hidden rounded-panel border border-border bg-sheen"
+        className="relative overflow-hidden border border-border bg-surface"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocusCapture={() => setPaused(true)}
         onBlurCapture={() => setPaused(false)}
       >
-        <div className="bg-grid-dots pointer-events-none absolute inset-0 opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
 
         <div className="overflow-hidden" ref={emblaRef}>
           <div className="flex">
@@ -129,7 +127,7 @@ export function HeroSlider() {
                       className="relative max-w-xl"
                     >
                       <span className="eyebrow">
-                        <span className="h-1.5 w-1.5 rounded-full bg-foreground" />
+                        <span className="h-1.5 w-1.5 rounded-pill bg-foreground" />
                         {t(`hero.${slide.key}.eyebrow`)}
                       </span>
                       {index === 0 ? (

@@ -109,7 +109,7 @@ export function ContactForm() {
   if (status === "success") {
     return (
       <div className="flex flex-col items-center justify-center rounded-panel border border-border bg-background p-10 text-center">
-        <span className="grid h-14 w-14 place-items-center rounded-full bg-card text-foreground">
+        <span className="grid h-14 w-14 place-items-center rounded-pill bg-card text-foreground">
           <CheckCircle2 className="h-7 w-7" />
         </span>
         <h2 className="mt-5 text-xl text-foreground">{t("form.title")}</h2>

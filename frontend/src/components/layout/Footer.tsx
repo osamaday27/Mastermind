@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { WhatsAppIcon } from "./WhatsAppButton";
+import { Logo } from "./Logo";
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
@@ -22,7 +23,7 @@ const legalLinks = [
   { key: "terms", href: "/terms-of-service" },
 ] as const;
 
-const linkClass = "text-zinc-400 transition-colors hover:text-white";
+const linkClass = "text-mist transition-colors hover:text-white";
 
 /**
  * Site footer. Always rendered on ink (#09090B) in both themes — the one
@@ -31,6 +32,7 @@ const linkClass = "text-zinc-400 transition-colors hover:text-white";
 export function Footer() {
   const t = useTranslations("footer");
   const tn = useTranslations("nav");
+  const tc = useTranslations("common");
   const year = String(new Date().getFullYear());
 
   const socials = [
@@ -44,13 +46,13 @@ export function Footer() {
   ];
 
   return (
-    <footer id="contact" className="mt-24 bg-[#09090b] text-zinc-400 dark:border-t dark:border-border">
+    <footer id="contact" className="mt-24 bg-ink text-mist dark:border-t dark:border-border">
       {/* Newsletter band */}
       <div className="container-page py-14">
-        <div className="grid items-center gap-8 rounded-panel border border-white/10 bg-white/[0.03] p-8 md:grid-cols-2 md:p-10">
+        <div className="grid items-center gap-8 rounded-panel border border-ink-3 bg-ink-2 p-8 md:grid-cols-2 md:p-10">
           <div>
             <h2 className="text-2xl text-white sm:text-3xl">{t("newsletter.title")}</h2>
-            <p className="mt-2 max-w-md text-sm leading-relaxed text-zinc-400">
+            <p className="mt-2 max-w-md text-sm leading-relaxed text-mist">
               {t("newsletter.subtitle")}
             </p>
           </div>
@@ -66,11 +68,11 @@ export function Footer() {
               name="subscribe"
               required
               placeholder={t("newsletter.placeholder")}
-              className="h-12 w-full rounded-pill border border-white/10 bg-white/5 px-5 text-sm text-white placeholder:text-zinc-500 focus:border-white/40 focus:outline-none"
+              className="h-12 w-full rounded-pill border border-ink-3 bg-ink px-5 text-sm text-white placeholder:text-steel focus:border-steel focus:outline-none"
             />
             <button
               type="submit"
-              className="h-12 shrink-0 rounded-pill bg-white px-6 text-sm font-medium text-[#09090b] transition-colors hover:bg-zinc-200"
+              className="h-12 shrink-0 rounded-pill bg-white px-6 text-sm font-medium text-ink transition-colors hover:bg-mist"
             >
               {t("newsletter.cta")}
             </button>
@@ -79,19 +81,13 @@ export function Footer() {
       </div>
 
       {/* Columns */}
-      <div className="container-page grid gap-10 border-t border-white/10 py-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.3fr]">
+      <div className="container-page grid gap-10 border-t border-ink-3 py-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.3fr]">
         <div>
-          <Link href="/" dir="ltr" className="inline-flex items-center gap-2.5">
-            <svg viewBox="0 0 64 64" aria-hidden className="h-9 w-9">
-              <rect width="64" height="64" rx="16" fill="#fafafa" />
-              <path d="M17 45V20.5L32 35l15-14.5V45" fill="none" stroke="#09090b" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
-              <circle cx="32" cy="17" r="4" fill="#71717a" />
-            </svg>
-            <span className="text-[1.15rem] font-semibold tracking-[-0.04em] text-white">
-              Mastermind
-            </span>
-          </Link>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed">{t("tagline")}</p>
+          <Logo variant="white" />
+          <p className="mt-5 font-display text-sm font-bold uppercase tracking-[0.14em] text-white">
+            {tc("slogan")}
+          </p>
+          <p className="mt-2 max-w-xs text-sm leading-relaxed">{t("tagline")}</p>
           <div className="mt-5 flex gap-2">
             {socials.map(({ label, href, icon: Icon }) => (
               <a
@@ -101,9 +97,13 @@ export function Footer() {
                 rel="noreferrer noopener"
                 aria-label={label}
                 title={label}
-                className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-white transition-colors hover:bg-white hover:text-[#09090b]"
+                className="group grid h-10 w-10 place-items-center border border-ink-3 text-white transition-colors hover:bg-white hover:text-ink"
               >
-                <Icon className="h-4 w-4" />
+                {Icon === WhatsAppIcon ? (
+                  <WhatsAppIcon className="h-4 w-4" glyphClassName="fill-ink group-hover:fill-white" />
+                ) : (
+                  <Icon className="h-4 w-4" />
+                )}
               </a>
             ))}
           </div>
@@ -163,8 +163,8 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="container-page flex flex-col items-center justify-between gap-3 py-6 text-xs text-zinc-500 sm:flex-row">
+      <div className="border-t border-ink-3">
+        <div className="container-page flex flex-col items-center justify-between gap-3 py-6 text-xs text-steel sm:flex-row">
           <p>{t("rights", { year })}</p>
           <p>{t("payments")}</p>
         </div>

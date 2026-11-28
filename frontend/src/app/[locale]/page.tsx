@@ -114,12 +114,12 @@ function PromoTiles() {
       <FadeIn>
         <Link
           href="/products?q=laptop"
-          className="group relative flex min-h-[20rem] flex-col overflow-hidden rounded-panel bg-[#09090b] p-8 text-white sm:p-10 dark:border dark:border-border"
+          className="group relative flex min-h-[20rem] flex-col overflow-hidden rounded-panel bg-ink p-8 text-white sm:p-10 dark:border dark:border-border"
         >
-          <span className="eyebrow text-zinc-400">{t("electronics.eyebrow")}</span>
+          <span className="eyebrow text-mist">{t("electronics.eyebrow")}</span>
           <h2 className="mt-3 max-w-xs text-3xl text-white">{t("electronics.title")}</h2>
-          <p className="mt-2 max-w-xs text-sm text-zinc-400">{t("electronics.body")}</p>
-          <span className="mt-6 inline-flex w-fit items-center gap-2 rounded-pill bg-white px-5 py-2.5 text-sm font-medium text-[#09090b] transition-colors group-hover:bg-zinc-200">
+          <p className="mt-2 max-w-xs text-sm text-mist">{t("electronics.body")}</p>
+          <span className="mt-6 inline-flex w-fit items-center gap-2 rounded-pill bg-white px-5 py-2.5 text-sm font-medium text-ink transition-colors group-hover:bg-mist">
             {t("electronics.cta")}
             <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
           </span>

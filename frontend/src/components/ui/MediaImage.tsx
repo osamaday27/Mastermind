@@ -70,8 +70,6 @@ export function MediaImage({
         className,
       )}
     >
-      <div className="bg-grid-dots absolute inset-0 opacity-60" />
-      <div className="absolute inset-x-[18%] bottom-[14%] h-[10%] rounded-[50%] bg-foreground/10 blur-xl" />
       {createElement(Glyph, {
         className: "relative h-[34%] w-[34%] text-foreground/25",
         strokeWidth: 1.1,

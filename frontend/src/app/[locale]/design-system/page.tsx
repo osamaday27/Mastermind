@@ -106,7 +106,7 @@ export default async function DesignSystemPage({
             <LogoMark className="h-14 w-14" />
             <span className="text-3xl font-semibold tracking-[-0.04em]">Mastermind</span>
           </div>
-          <div className="flex h-44 items-center justify-center gap-3 rounded-panel bg-[#09090b] text-white" dir="ltr">
+          <div className="flex h-44 items-center justify-center gap-3 rounded-panel bg-ink text-white" dir="ltr">
             <svg viewBox="0 0 64 64" aria-hidden className="h-14 w-14">
               <rect width="64" height="64" rx="16" fill="#fafafa" />
               <path d="M17 45V20.5L32 35l15-14.5V45" fill="none" stroke="#09090b" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -221,7 +221,7 @@ export default async function DesignSystemPage({
           </Button>
           <Button disabled>Disabled</Button>
         </div>
-        <div className="mt-5 inline-flex flex-wrap items-center gap-3 rounded-panel bg-[#09090b] p-5">
+        <div className="mt-5 inline-flex flex-wrap items-center gap-3 rounded-panel bg-ink p-5">
           <span className={buttonClasses({ variant: "inverse" })}>Inverse on ink</span>
         </div>
       </Section>
