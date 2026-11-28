@@ -1,21 +1,16 @@
 import Image from "next/image";
+import { Camera, Gamepad2, Headphones, Laptop, Smartphone, Watch } from "lucide-react";
+import { categoryIcon } from "@/lib/catalog-meta";
 import { cn } from "@/lib/utils";
-import { SerumBottle, CreamJar, Sparkle } from "@/components/decor/BrandDecor";
 
 /**
- * Renders a remote API image with `next/image` when a URL is present, and an
- * elegant branded gradient placeholder otherwise (no product imagery is seeded
- * yet). Always fills its nearest positioned ancestor — wrap it in a `relative`
- * box that sets the aspect ratio and `overflow-hidden`.
+ * Renders a remote API image with `next/image` when a URL is present, and a
+ * clean monochrome placeholder (device glyph on a dotted zinc field) otherwise.
+ * Always fills its nearest positioned ancestor — wrap it in a `relative` box
+ * that sets the aspect ratio and `overflow-hidden`.
  */
 
-// Literal class strings (Tailwind v4 scans these; dynamic `from-${x}` would not be detected).
-const gradients = [
-  "from-coral-100 via-cream to-teal-100",
-  "from-teal-100 via-cream to-coral-100",
-  "from-sand via-cream to-coral-100",
-  "from-coral-200 via-sand to-teal-100",
-] as const;
+const FALLBACK_ICONS = [Laptop, Smartphone, Headphones, Watch, Camera, Gamepad2] as const;
 
 function seededIndex(seed: string, mod: number): number {
   let hash = 0;
@@ -31,8 +26,12 @@ type MediaImageProps = {
   sizes?: string;
   priority?: boolean;
   className?: string;
-  /** Seeds the gradient placeholder so cards in a row look varied but stable. */
+  /** Seeds the placeholder glyph so cards in a row look varied but stable. */
   seed?: string;
+  /** Category slug/name used to pick a matching placeholder glyph. */
+  hint?: string | null;
+  /** `contain` for product shots on a neutral field, `cover` for banners. */
+  fit?: "contain" | "cover";
 };
 
 export function MediaImage({
@@ -42,6 +41,8 @@ export function MediaImage({
   priority,
   className,
   seed,
+  hint,
+  fit = "cover",
 }: MediaImageProps) {
   if (src) {
     return (
@@ -51,39 +52,29 @@ export function MediaImage({
         fill
         sizes={sizes}
         priority={priority}
-        className={cn("object-cover", className)}
+        className={cn(fit === "contain" ? "object-contain p-[8%]" : "object-cover", className)}
       />
     );
   }
 
   const key = seed || alt;
-  const gradient = gradients[seededIndex(key, gradients.length)];
-  const Product = seededIndex(key, 2) === 0 ? SerumBottle : CreamJar;
+  const hinted = hint ? categoryIcon(hint) : null;
+  const Glyph =
+    hinted && hinted.displayName !== "LayoutGrid"
+      ? hinted
+      : FALLBACK_ICONS[seededIndex(key, FALLBACK_ICONS.length)];
 
   return (
     <div
       aria-hidden
       className={cn(
-        "relative grid h-full w-full place-items-center overflow-hidden bg-gradient-to-br",
-        gradient,
+        "relative grid h-full w-full place-items-center overflow-hidden bg-card",
         className,
       )}
     >
-      {/* dotted texture for depth */}
-      <div
-        className="absolute inset-0 opacity-[0.35]"
-        style={{
-          backgroundImage:
-            "radial-gradient(rgba(28,74,69,0.14) 1px, transparent 1.4px)",
-          backgroundSize: "14px 14px",
-        }}
-      />
-      <Sparkle className="absolute end-[16%] top-[14%] h-6 w-6 text-coral-400/50" />
-      <Sparkle className="absolute start-[18%] bottom-[20%] h-4 w-4 text-teal-500/40" />
-      <Product className="relative h-[62%] w-auto text-teal-700/25" />
-      <span className="absolute bottom-3 select-none font-display text-xs tracking-[0.3em] text-teal-700/30 uppercase">
-        Dermovive
-      </span>
+      <div className="bg-grid-dots absolute inset-0 opacity-60" />
+      <div className="absolute inset-x-[18%] bottom-[14%] h-[10%] rounded-[50%] bg-foreground/10 blur-xl" />
+      <Glyph className="relative h-[34%] w-[34%] text-foreground/25" strokeWidth={1.1} />
     </div>
   );
 }

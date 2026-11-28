@@ -1,5 +1,5 @@
 /**
- * Types for the Dermovive public API (`/api/v1`). Translatable fields arrive
+ * Types for the Mastermind public API (`/api/v1`). Translatable fields arrive
  * already resolved to the request locale (set via `Accept-Language`), so they
  * are plain strings here. Mirrors the Laravel API Resources in
  * `backend/app/Http/Resources`.
@@ -40,6 +40,8 @@ export type ProductCard = {
   egp_compare_at_price: number | null;
   usd_to_egp_rate: number;
   is_featured: boolean;
+  /** Optional explicit kind; inferred from the category when absent. */
+  product_type?: "digital" | "physical" | "electronic" | null;
   badges: ProductBadge[];
   primary_category?: CategoryRef | null;
   image: MediaUrls;
@@ -88,7 +90,7 @@ export type Settings = {
   [key: string]: string | number | undefined;
 };
 
-/** A single filter tag (skin type / concern / highlight), locale-resolved. */
+/** A single filter tag (brand / feature / platform), locale-resolved. */
 export type Tag = {
   id: number;
   type: string | null;
@@ -136,7 +138,7 @@ export type Paginated<T> = {
   links: PaginationLinks;
 };
 
-/** A purchasable variant (size / shade). `name` is a plain, non-translatable string. */
+/** A purchasable variant (storage / colour / licence tier). `name` is a plain, non-translatable string. */
 export type ProductVariant = {
   id: number;
   name: string;
