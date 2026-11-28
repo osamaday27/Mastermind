@@ -20,36 +20,40 @@ import "../globals.css";
  * builds independent of network access.
  */
 
-/** Latin UI, prices and specs. */
-const geist = localFont({
-  src: "../../fonts/geist-latin.woff2",
+/** English body copy, UI, prices and specs. */
+const inter = localFont({
+  src: "../../fonts/inter-latin.woff2",
   weight: "100 900",
-  variable: "--font-geist",
+  variable: "--font-inter",
   display: "swap",
 });
 
-const geistMono = localFont({
-  src: "../../fonts/geist-mono-latin.woff2",
-  weight: "100 900",
-  variable: "--font-geist-mono",
+/** English headings and the wordmark. */
+const manrope = localFont({
+  src: "../../fonts/manrope-latin.woff2",
+  weight: "200 800",
+  variable: "--font-manrope",
   display: "swap",
-  preload: false,
 });
 
 /**
- * Arabic UI (RTL). The file holds only the Arabic subset, so Latin glyphs fall
- * through to Geist in the `--font-arabic` stack. No metric fallback face is
- * generated: it would claim Latin glyphs for Arial before Geist is reached.
+ * Arabic UI (RTL). The files hold only the Arabic subset, so Latin glyphs fall
+ * through to Inter in the `--font-arabic` stack. No metric fallback face is
+ * generated: it would claim Latin glyphs for Arial before Inter is reached.
  */
-const readex = localFont({
-  src: "../../fonts/readex-pro-arabic.woff2",
-  weight: "160 700",
-  variable: "--font-readex",
+const plexArabic = localFont({
+  src: [
+    { path: "../../fonts/ibm-plex-sans-arabic-400.woff2", weight: "400" },
+    { path: "../../fonts/ibm-plex-sans-arabic-500.woff2", weight: "500" },
+    { path: "../../fonts/ibm-plex-sans-arabic-600.woff2", weight: "600" },
+    { path: "../../fonts/ibm-plex-sans-arabic-700.woff2", weight: "700" },
+  ],
+  variable: "--font-plex-arabic",
   display: "swap",
   adjustFontFallback: false,
 });
 
-const fontVars = `${geist.variable} ${geistMono.variable} ${readex.variable}`;
+const fontVars = `${inter.variable} ${manrope.variable} ${plexArabic.variable}`;
 
 export const viewport: Viewport = {
   themeColor: [
