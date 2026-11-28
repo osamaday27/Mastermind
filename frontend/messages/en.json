@@ -1,0 +1,243 @@
+{
+  "common": {
+    "brand": "Mastermind",
+    "tagline": "Science-led skincare, crafted to be loved.",
+    "explore": "Explore products",
+    "learnMore": "Learn more",
+    "viewAll": "View all",
+    "comingSoon": "Coming soon",
+    "skipToContent": "Skip to content"
+  },
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "categories": "Categories",
+    "about": "Our Story",
+    "contact": "Contact",
+    "shop": "Shop",
+    "menu": "Menu"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Dermatologically crafted",
+      "title": "Radiance, rooted in science",
+      "subtitle": "Discover Dermovive's curated skincare and cosmetics — formulated by pharmacists, loved by skin.",
+      "cta": "Explore the collection",
+      "secondaryCta": "Our story"
+    },
+    "featured": {
+      "eyebrow": "Shop by category",
+      "title": "Find your ritual",
+      "body": "From gentle cleansers to targeted treatments, every formula is built around real skin needs."
+    },
+    "rails": {
+      "featured": {
+        "eyebrow": "Bestsellers",
+        "title": "Featured favourites",
+        "subtitle": "The formulas our community reaches for first."
+      },
+      "newest": {
+        "eyebrow": "Just in",
+        "title": "New arrivals",
+        "subtitle": "Fresh additions to the Dermovive ritual."
+      }
+    },
+    "trust": {
+      "pharmacist": "Pharmacist formulated",
+      "tested": "Dermatologically tested",
+      "clean": "Clean & cruelty-free",
+      "loved": "Made to be loved"
+    },
+    "who": {
+      "eyebrow": "Who is Dermovive",
+      "title": "A skincare laboratory, built on science",
+      "body": "Mastermind is a cosmetics laboratory specializing in the development and manufacturing of skincare products. We deliver innovative solutions that combine efficacy, safety and premium-quality ingredients — tailored to the needs of African and international markets.",
+      "vision": {
+        "label": "Our Vision",
+        "body": "To empower self-confidence through safe, effective products formulated with natural ingredients that enhance skin health and reveal natural beauty — expanding across West Africa by 2030 as a trusted leader in cosmetics."
+      },
+      "mission": {
+        "label": "Our Mission",
+        "body": "To become the preferred choice for women worldwide by offering innovative, sustainable and affordable skincare — high-quality products at accessible prices for all, while celebrating diversity and natural beauty."
+      }
+    },
+    "slider": {
+      "prev": "Previous slide",
+      "next": "Next slide",
+      "goTo": "Go to slide {n}"
+    },
+    "story": {
+      "eyebrow": "Our promise",
+      "title": "Pharmacy-grade care, beautifully made",
+      "body": "Dermovive blends clinical research with sensorial luxury. Clean, effective, and kind to every skin type.",
+      "cta": "Discover Dermovive"
+    },
+    "comingSoon": "Our full catalog is being prepared. The complete product experience is coming soon."
+  },
+  "product": {
+    "badge": {
+      "new": "New",
+      "bestseller": "Bestseller",
+      "limited": "Limited"
+    },
+    "save": "-{percent}%",
+    "about": "About this product",
+    "tagsLabel": "Good for",
+    "commerceNote": "Online ordering is coming soon. Reach out and our team will be glad to help you.",
+    "gallery": {
+      "view": "View image {n}"
+    },
+    "variant": {
+      "label": "Size"
+    },
+    "cta": {
+      "inquire": "Inquire about this product",
+      "addToCart": "Add to cart",
+      "wishlist": "Save to wishlist",
+      "comingSoon": "Coming soon"
+    },
+    "tabs": {
+      "label": "Product details",
+      "benefits": "Benefits",
+      "ingredients": "Ingredients",
+      "howToUse": "How to use"
+    },
+    "related": {
+      "eyebrow": "Complete the ritual",
+      "title": "You may also like"
+    }
+  },
+  "catalog": {
+    "eyebrow": "Catalog",
+    "breadcrumbHome": "Home",
+    "allProducts": "All products",
+    "allProductsSubtitle": "Browse the full Dermovive range. Filter by skin type, concern and category to find your ritual.",
+    "results": "{count, plural, =0 {No products} one {# product} other {# products}}",
+    "productCount": "{count, plural, =0 {No products} one {# product} other {# products}}",
+    "subcategories": "Explore categories",
+    "products": "Products",
+    "viewAll": "View all in {category}",
+    "search": {
+      "placeholder": "Search products…"
+    },
+    "filters": {
+      "title": "Filters",
+      "category": "Category",
+      "allCategories": "All categories",
+      "skin_type": "Skin type",
+      "concern": "Concern",
+      "highlight": "Highlights",
+      "clear": "Clear all"
+    },
+    "sort": {
+      "label": "Sort",
+      "newest": "Newest",
+      "price": "Price: low to high",
+      "price_desc": "Price: high to low",
+      "name": "Name: A–Z"
+    },
+    "empty": {
+      "title": "No products found",
+      "body": "Try adjusting your filters or search terms.",
+      "reset": "Clear filters"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "prev": "Previous",
+      "next": "Next"
+    }
+  },
+  "about": {
+    "eyebrow": "Our Story",
+    "valuesTitle": "What we stand for",
+    "values": {
+      "science": {
+        "title": "Science-led",
+        "body": "Every formula is developed by pharmacists and grounded in dermatological research."
+      },
+      "clean": {
+        "title": "Clean & kind",
+        "body": "Thoughtfully sourced ingredients — cruelty-free and gentle on every skin type."
+      },
+      "trilingual": {
+        "title": "Care in your language",
+        "body": "Guidance and labels in Arabic, English and French, so skincare feels personal."
+      },
+      "tested": {
+        "title": "Dermatologically tested",
+        "body": "Rigorously tested formulas you can trust, for visible results without compromise."
+      }
+    },
+    "certsTitle": "Trusted & certified",
+    "certs": {
+      "derm": "Dermatologically tested",
+      "cruelty": "Cruelty-free",
+      "vegan": "Vegan-friendly",
+      "quality": "Pharmacy-grade quality"
+    },
+    "ctaTitle": "Discover the collection",
+    "ctaBody": "Explore skincare and cosmetics crafted by pharmacists and loved by skin.",
+    "ctaButton": "Explore products"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "intro": "Questions about our products or your routine? Our team is here to help.",
+    "detailsTitle": "Reach us",
+    "email": "Email",
+    "phone": "Phone",
+    "address": "Address",
+    "form": {
+      "title": "Send us a message",
+      "note": "Fill in the form and our team will get back to you shortly.",
+      "name": "Your name",
+      "email": "Your email",
+      "phone": "Phone (optional)",
+      "subject": "Subject (optional)",
+      "message": "Message",
+      "submit": "Send message",
+      "sending": "Sending…",
+      "success": "Thanks for reaching out! Your message has been sent — we'll get back to you soon.",
+      "error": "Sorry, something went wrong. Please try again, or email us directly.",
+      "sendAnother": "Send another message"
+    }
+  },
+  "whatsapp": {
+    "label": "Chat on WhatsApp",
+    "ariaLabel": "Chat with Dermovive on WhatsApp",
+    "message": "Hello Dermovive! I would like to know more about your products."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you're looking for doesn't exist or may have moved.",
+    "home": "Back to home",
+    "browse": "Browse products"
+  },
+  "footer": {
+    "tagline": "Pharmacy-grade skincare and cosmetics, formulated with care.",
+    "explore": "Explore",
+    "company": "Company",
+    "contact": "Contact",
+    "rights": "© {year} Mastermind. All rights reserved.",
+    "newsletter": {
+      "title": "Join the Dermovive circle",
+      "subtitle": "Skincare science, new arrivals, and rituals — in your inbox.",
+      "placeholder": "Your email address",
+      "cta": "Subscribe"
+    },
+    "legal": {
+      "refund": "Refund Policy",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service"
+    }
+  },
+  "designSystem": {
+    "title": "Design System",
+    "subtitle": "The visual language of Mastermind — locked in before we build the pages.",
+    "colors": "Colour palette",
+    "typography": "Typography",
+    "buttons": "Buttons",
+    "cards": "Cards",
+    "sampleHeading": "Radiance, rooted in science",
+    "sampleBody": "Dermovive blends clinical research with sensorial luxury — clean, effective, and kind to every skin type."
+  }
+}
