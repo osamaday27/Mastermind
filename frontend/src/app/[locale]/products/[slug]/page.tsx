@@ -117,7 +117,7 @@ export default async function ProductPage({ params }: { params: Params }) {
             {category && (
               <Link
                 href={`/categories/${category.slug}`}
-                className="text-sm font-medium uppercase tracking-wider text-muted-foreground hover:text-foreground"
+                className="text-sm text-muted-foreground hover:text-foreground"
               >
                 {category.name}
               </Link>
@@ -133,10 +133,9 @@ export default async function ProductPage({ params }: { params: Params }) {
                     className="rounded-pill border border-badge-border bg-badge px-3 py-1 text-xs font-medium text-badge-foreground"
                   >
                     {t(`badge.${badge.value}`)}
-                  </span>
-                ))}
-              </div>
-            )}
+                </span>
+              ))}
+            </div>
 
             {product.short_description && (
               <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
@@ -146,6 +145,8 @@ export default async function ProductPage({ params }: { params: Params }) {
 
             <div className="mt-8">
               <ProductBuyBox
+                productName={product.name}
+                kind={kind}
                 basePrice={product.price}
                 baseEgpPrice={product.egp_price}
                 compareAt={product.compare_at_price}

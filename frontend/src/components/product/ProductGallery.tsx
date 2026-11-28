@@ -26,11 +26,12 @@ export function ProductGallery({
 
   return (
     <div className="space-y-4">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-card ring-1 ring-border">
+      <div className="relative aspect-square overflow-hidden rounded-panel border border-border bg-card">
         <MediaImage
           src={main?.preview ?? main?.original}
           alt={alt}
           seed={seed}
+          fit="contain"
           priority
           sizes="(max-width: 1024px) 100vw, 40rem"
         />
@@ -46,7 +47,7 @@ export function ProductGallery({
               aria-label={t("gallery.view", { n: index + 1 })}
               aria-pressed={index === active}
               className={cn(
-                "relative aspect-square w-20 overflow-hidden rounded-xl ring-1 transition-shadow",
+                "relative aspect-square w-20 overflow-hidden rounded-xl bg-card ring-1 transition-shadow",
                 index === active
                   ? "ring-2 ring-foreground"
                   : "ring-border hover:ring-border-strong",
@@ -56,6 +57,7 @@ export function ProductGallery({
                 src={image.thumb ?? image.original}
                 alt=""
                 seed={`${seed}-${index}`}
+                fit="contain"
                 sizes="5rem"
               />
             </button>
