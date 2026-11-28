@@ -1,11 +1,12 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Mastermind — Design Tokens
-   Monochrome tech palette: white, ink black and zinc grays.
-   Light mode is the default; `.dark` on <html> swaps every semantic token,
-   so components use semantic utilities (bg-surface, text-muted-foreground,
-   border-border …) and adapt to both themes without per-class dark: variants.
+   MasterMind — Design Tokens · "Shop Smarter. Live Better."
+   Strictly monochrome: #0B0B0B #1F1F1F #333333 #6B7280 #E5E7EB #F7F7F7 #FFFFFF
+   (≈60% white / light gray · 30% black / dark gray · 10% medium gray).
+   No gradients, no accent colours, no heavy shadows, sharp 1px geometry.
+   `.dark` on <html> swaps every semantic token, so components use semantic
+   utilities (bg-surface, text-muted-foreground, border-border …) only.
    ========================================================================== */
 
 /* Class-based dark mode (toggled by ThemeToggle, persisted in localStorage). */
@@ -13,61 +14,61 @@
 
 :root {
   /* Surfaces */
-  --background: #ffffff;
-  --surface: #fafafa;
-  --card: #f4f4f5;
-  --card-elevated: #ffffff;
+  --background: #FFFFFF;
+  --surface: #F7F7F7;
+  --card: #F7F7F7;
+  --card-elevated: #FFFFFF;
 
   /* Ink */
-  --foreground: #09090b;
-  --muted-foreground: #71717a;
-  --subtle-foreground: #a1a1aa;
+  --foreground: #0B0B0B;
+  --muted-foreground: #6B7280;
+  --subtle-foreground: #6B7280;
 
   /* Lines */
-  --border: #e4e4e7;
-  --border-strong: #d4d4d8;
+  --border: #E5E7EB;
+  --border-strong: #6B7280;
 
   /* Primary action (black button, white label) */
-  --primary: #09090b;
-  --primary-hover: #27272a;
-  --primary-foreground: #ffffff;
+  --primary: #0B0B0B;
+  --primary-hover: #333333;
+  --primary-foreground: #FFFFFF;
 
   /* Badges */
-  --badge: #f4f4f5;
-  --badge-foreground: #18181b;
-  --badge-border: #d4d4d8;
+  --badge: #FFFFFF;
+  --badge-foreground: #0B0B0B;
+  --badge-border: #E5E7EB;
 
-  /* Glass navbar */
-  --glass: rgba(255, 255, 255, 0.72);
+  /* Header (opaque — no blur/glass effects in this identity) */
+  --glass: #FFFFFF;
 
-  --ring: #09090b;
+  --ring: #0B0B0B;
   color-scheme: light;
 }
 
 .dark {
-  --background: #09090b;
-  --surface: #0f0f12;
-  --card: #18181b;
-  --card-elevated: #121215;
+  --background: #0B0B0B;
+  --surface: #1F1F1F;
+  --card: #1F1F1F;
+  --card-elevated: #1F1F1F;
 
-  --foreground: #fafafa;
-  --muted-foreground: #a1a1aa;
-  --subtle-foreground: #71717a;
+  --foreground: #FFFFFF;
+  --muted-foreground: #E5E7EB;
+  --subtle-foreground: #6B7280;
 
-  --border: #27272a;
-  --border-strong: #3f3f46;
+  --border: #333333;
+  --border-strong: #6B7280;
 
-  --primary: #fafafa;
-  --primary-hover: #e4e4e7;
-  --primary-foreground: #09090b;
+  --primary: #FFFFFF;
+  --primary-hover: #E5E7EB;
+  --primary-foreground: #0B0B0B;
 
-  --badge: #18181b;
-  --badge-foreground: #fafafa;
-  --badge-border: #3f3f46;
+  --badge: #0B0B0B;
+  --badge-foreground: #FFFFFF;
+  --badge-border: #333333;
 
-  --glass: rgba(9, 9, 11, 0.72);
+  --glass: #0B0B0B;
 
-  --ring: #fafafa;
+  --ring: #FFFFFF;
   color-scheme: dark;
 }
 
@@ -93,20 +94,37 @@
 }
 
 @theme {
+  /* Fixed brand inks (for always-dark blocks such as the footer). */
+  --color-ink: #0B0B0B;
+  --color-ink-2: #1F1F1F;
+  --color-ink-3: #333333;
+  --color-steel: #6B7280;
+  --color-mist: #E5E7EB;
+  --color-snow: #F7F7F7;
+
   /* Typography — font CSS vars are injected by next/font in the layout. */
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-arabic: var(--font-readex), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-plex-arabic), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Radius scale */
-  --radius-card: 1rem;
-  --radius-panel: 1.5rem;
-  --radius-pill: 999px;
+  /* Geometry — sharp corners everywhere; controls get a barely-there 2px. */
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+  --radius-card: 0px;
+  --radius-panel: 0px;
+  --radius-pill: 2px;
 
-  /* Elevation — neutral, barely-there shadows */
-  --shadow-soft: 0 1px 2px rgba(9, 9, 11, 0.04), 0 4px 16px rgba(9, 9, 11, 0.04);
-  --shadow-card: 0 1px 2px rgba(9, 9, 11, 0.05), 0 16px 40px rgba(9, 9, 11, 0.08);
-  --shadow-pop: 0 24px 60px -20px rgba(9, 9, 11, 0.35);
+  /* Elevation — none. Separation comes from 1px borders. */
+  --shadow-soft: none;
+  --shadow-card: none;
+  --shadow-pop: none;
 
   /* Motion */
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -124,7 +142,7 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv11";
+    font-feature-settings: "cv11";
   }
 
   /* Arabic locale uses Readex Pro across the UI (Latin glyphs fall back to Geist). */
@@ -134,13 +152,15 @@
   }
 
   h1, h2, h3, h4 {
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-weight: 700;
     letter-spacing: -0.025em;
     color: var(--foreground);
     text-wrap: balance;
   }
 
   html[lang="ar"] :is(h1, h2, h3, h4) {
+    font-family: var(--font-arabic);
     letter-spacing: 0;
   }
 
@@ -191,22 +211,8 @@
   }
 }
 
-/* ---- Decorative utilities ---- */
+/* ---- Utilities ---- */
 @layer utilities {
-  /* Fine dotted grid used behind the hero & placeholders. */
-  .bg-grid-dots {
-    background-image: radial-gradient(color-mix(in srgb, var(--foreground) 12%, transparent) 1px, transparent 1.4px);
-    background-size: 16px 16px;
-  }
-
-  /* Soft metallic sheen for hero panels. */
-  .bg-sheen {
-    background-color: var(--card);
-    background-image:
-      radial-gradient(60% 80% at 85% 20%, color-mix(in srgb, var(--background) 90%, transparent) 0%, transparent 60%),
-      radial-gradient(70% 90% at 10% 100%, color-mix(in srgb, var(--border-strong) 55%, transparent) 0%, transparent 60%);
-  }
-
   .scrollbar-none {
     scrollbar-width: none;
   }
@@ -219,17 +225,12 @@
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-14px); }
 }
-@keyframes whatsapp-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.34); }
-  55% { box-shadow: 0 0 0 13px rgba(37, 211, 102, 0); }
-}
 @keyframes pop-in {
   from { opacity: 0; transform: translateY(-0.35rem) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .animate-float-y { animation: float-y 7s var(--ease-soft) infinite; }
-.whatsapp-pulse { animation: whatsapp-pulse 2.8s ease-out infinite; }
 
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
