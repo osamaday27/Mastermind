@@ -1,3 +1,4 @@
+import { createElement } from "react";
 import Image from "next/image";
 import { Camera, Gamepad2, Headphones, Laptop, Smartphone, Watch } from "lucide-react";
 import { matchCategoryIcon } from "@/lib/catalog-meta";
@@ -71,7 +72,10 @@ export function MediaImage({
     >
       <div className="bg-grid-dots absolute inset-0 opacity-60" />
       <div className="absolute inset-x-[18%] bottom-[14%] h-[10%] rounded-[50%] bg-foreground/10 blur-xl" />
-      <Glyph className="relative h-[34%] w-[34%] text-foreground/25" strokeWidth={1.1} />
+      {createElement(Glyph, {
+        className: "relative h-[34%] w-[34%] text-foreground/25",
+        strokeWidth: 1.1,
+      })}
     </div>
   );
 }
