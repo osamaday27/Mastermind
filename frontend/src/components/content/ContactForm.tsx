@@ -9,7 +9,7 @@ import { buttonClasses } from "@/components/ui/Button";
 type Status = "idle" | "sending" | "success" | "error";
 
 const inputClass =
-  "h-11 w-full rounded-xl border border-border-strong bg-surface px-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none focus:ring-2 focus:ring-foreground/10";
+  "h-11 w-full rounded-xl border border-border-strong bg-background px-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none focus:ring-2 focus:ring-foreground/10";
 
 const initialValues = {
   name: "",
@@ -28,13 +28,13 @@ async function sendEmailNotification(values: typeof initialValues) {
 
   const formData = new FormData();
   formData.append("access_key", web3FormsAccessKey);
-  formData.append("from_name", "Dermovive website");
+  formData.append("from_name", "Mastermind website");
   formData.append("name", values.name);
   formData.append("email", values.email);
   formData.append("phone", values.phone);
   formData.append(
     "subject",
-    values.subject || "New Dermovive contact message",
+    values.subject || "New Mastermind contact message",
   );
   formData.append("message", values.message);
 
@@ -108,7 +108,7 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="flex flex-col items-center justify-center rounded-card border border-border bg-surface p-10 text-center">
+      <div className="flex flex-col items-center justify-center rounded-panel border border-border bg-background p-10 text-center">
         <span className="grid h-14 w-14 place-items-center rounded-full bg-card text-foreground">
           <CheckCircle2 className="h-7 w-7" />
         </span>
@@ -130,7 +130,7 @@ export function ContactForm() {
   const sending = status === "sending";
 
   return (
-    <div className="rounded-card border border-border bg-surface p-6 sm:p-8">
+    <div className="rounded-panel border border-border bg-background p-6 sm:p-8">
       <h2 className="text-xl text-foreground">{t("form.title")}</h2>
       <p className="mt-2 text-sm text-muted-foreground">{t("form.note")}</p>
 
@@ -190,7 +190,7 @@ export function ContactForm() {
             required
             value={values.message}
             onChange={set("message")}
-            className="w-full rounded-xl border border-border-strong bg-surface px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none focus:ring-2 focus:ring-foreground/10"
+            className="w-full rounded-xl border border-border-strong bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none focus:ring-2 focus:ring-foreground/10"
           />
         </Field>
 
