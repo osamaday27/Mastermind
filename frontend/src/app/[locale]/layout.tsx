@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Readex_Pro } from "next/font/google";
+import localFont from "next/font/local";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -13,25 +13,40 @@ import { SITE_URL } from "@/lib/seo";
 import { WHATSAPP_NUMBER } from "@/lib/contact";
 import "../globals.css";
 
+/*
+ * Fonts are self-hosted (src/fonts, variable woff2 from Google Fonts) rather
+ * than loaded via next/font/google: Google sometimes serves `/l/font?kit=…`
+ * URLs that Turbopack's dev font loader cannot resolve. Local files also make
+ * builds independent of network access.
+ */
+
 /** Latin UI, prices and specs. */
-const geist = Geist({
-  subsets: ["latin"],
+const geist = localFont({
+  src: "../../fonts/geist-latin.woff2",
+  weight: "100 900",
   variable: "--font-geist",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
+const geistMono = localFont({
+  src: "../../fonts/geist-mono-latin.woff2",
+  weight: "100 900",
   variable: "--font-geist-mono",
   display: "swap",
+  preload: false,
 });
 
-/** Arabic UI (RTL) — geometric, pairs well with Geist. */
-const readex = Readex_Pro({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700"],
+/**
+ * Arabic UI (RTL). The file holds only the Arabic subset, so Latin glyphs fall
+ * through to Geist in the `--font-arabic` stack. No metric fallback face is
+ * generated: it would claim Latin glyphs for Arial before Geist is reached.
+ */
+const readex = localFont({
+  src: "../../fonts/readex-pro-arabic.woff2",
+  weight: "160 700",
   variable: "--font-readex",
   display: "swap",
+  adjustFontFallback: false,
 });
 
 const fontVars = `${geist.variable} ${geistMono.variable} ${readex.variable}`;
