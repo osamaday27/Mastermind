@@ -1,6 +1,6 @@
 /**
  * SEO helpers: the canonical site origin and per-locale `hreflang` alternates.
- * Every route is locale-prefixed (`/en`, `/ar`, `/fr`), so alternates are a
+ * Every route is locale-prefixed (`/en`, `/ar`), so alternates are a
  * mechanical `${SITE_URL}/${locale}${path}` mapping plus an `x-default`.
  */
 import type { Metadata } from "next";

@@ -1,10 +1,7 @@
 import { defineRouting } from "next-intl/routing";
 
-/**
- * Locale configuration — keep in sync with the backend's
- * config/dermovive.php `locales`.
- */
-export const locales = ["en", "ar", "fr"] as const;
+/** Storefront locales — English (default) and Arabic (RTL). */
+export const locales = ["en", "ar"] as const;
 export type Locale = (typeof locales)[number];
 
 export const defaultLocale: Locale = "en";
@@ -23,12 +20,11 @@ export function dirFor(locale: string): "rtl" | "ltr" {
 export const localeLabels: Record<Locale, string> = {
   en: "English",
   ar: "العربية",
-  fr: "Français",
 };
 
 export const routing = defineRouting({
   locales,
   defaultLocale,
-  // Every URL carries its locale prefix (/en, /ar, /fr) for clarity + SEO.
+  // Every URL carries its locale prefix (/en, /ar) for clarity + SEO.
   localePrefix: "always",
 });

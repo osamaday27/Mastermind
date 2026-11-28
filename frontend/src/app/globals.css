@@ -2,65 +2,111 @@
 
 /* ==========================================================================
    Mastermind — Design Tokens
-   Elegant soft-luxury: coral + deep teal, warm neutrals, editorial type.
-   Tailwind v4 CSS-first config: tokens below generate utilities
-   (e.g. bg-coral-500, text-teal-700, font-display, rounded-card).
-   `static` forces every token to be emitted as a CSS variable on :root,
-   so the full palette is usable via inline styles / arbitrary values
-   even when a given shade has no utility class in use yet.
+   Monochrome tech palette: white, ink black and zinc grays.
+   Light mode is the default; `.dark` on <html> swaps every semantic token,
+   so components use semantic utilities (bg-surface, text-muted-foreground,
+   border-border …) and adapt to both themes without per-class dark: variants.
    ========================================================================== */
-@theme static {
-  /* Brand — Coral (primary / accent), base 500 = #E87A8E */
-  --color-coral-50: #fcf3f5;
-  --color-coral-100: #f9e5ea;
-  --color-coral-200: #f3cad5;
-  --color-coral-300: #edabbc;
-  --color-coral-400: #e991a6;
-  --color-coral-500: #e87a8e;
-  --color-coral-600: #d85c74;
-  --color-coral-700: #bc415c;
-  --color-coral-800: #97354a;
-  --color-coral-900: #79303f;
 
-  /* Brand — Teal (ink / depth), base 700 = #1C4A45 */
-  --color-teal-50: #eff6f5;
-  --color-teal-100: #d7e8e5;
-  --color-teal-200: #b0d1cc;
-  --color-teal-300: #82b3ac;
-  --color-teal-400: #57928a;
-  --color-teal-500: #3a746c;
-  --color-teal-600: #2a5b54;
-  --color-teal-700: #1c4a45;
-  --color-teal-800: #163a36;
-  --color-teal-900: #0f2926;
-  --color-teal-950: #0a1c1a;
+/* Class-based dark mode (toggled by ThemeToggle, persisted in localStorage). */
+@custom-variant dark (&:where(.dark, .dark *));
 
-  /* Warm neutrals */
-  --color-cream: #fbf7f2;
-  --color-sand: #f2eae0;
-  --color-sand-dark: #e7dccd;
-  --color-ink: #20302e;
-  --color-muted: #6b7b78;
+:root {
+  /* Surfaces */
+  --background: #ffffff;
+  --surface: #fafafa;
+  --card: #f4f4f5;
+  --card-elevated: #ffffff;
 
-  /* Semantic aliases */
-  --color-background: #ffffff;
-  --color-foreground: var(--color-ink);
-  --color-primary: var(--color-coral-500);
-  --color-brand: var(--color-teal-700);
+  /* Ink */
+  --foreground: #09090b;
+  --muted-foreground: #71717a;
+  --subtle-foreground: #a1a1aa;
 
-  /* Typography (font CSS vars are injected by next/font in the layout) */
-  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-arabic: var(--font-arabic-sans), ui-sans-serif, system-ui, sans-serif;
+  /* Lines */
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+
+  /* Primary action (black button, white label) */
+  --primary: #09090b;
+  --primary-hover: #27272a;
+  --primary-foreground: #ffffff;
+
+  /* Badges */
+  --badge: #f4f4f5;
+  --badge-foreground: #18181b;
+  --badge-border: #d4d4d8;
+
+  /* Glass navbar */
+  --glass: rgba(255, 255, 255, 0.72);
+
+  --ring: #09090b;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #09090b;
+  --surface: #0f0f12;
+  --card: #18181b;
+  --card-elevated: #121215;
+
+  --foreground: #fafafa;
+  --muted-foreground: #a1a1aa;
+  --subtle-foreground: #71717a;
+
+  --border: #27272a;
+  --border-strong: #3f3f46;
+
+  --primary: #fafafa;
+  --primary-hover: #e4e4e7;
+  --primary-foreground: #09090b;
+
+  --badge: #18181b;
+  --badge-foreground: #fafafa;
+  --badge-border: #3f3f46;
+
+  --glass: rgba(9, 9, 11, 0.72);
+
+  --ring: #fafafa;
+  color-scheme: dark;
+}
+
+/* Semantic tokens → Tailwind utilities (bg-background, text-foreground …). */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-elevated: var(--card-elevated);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-badge: var(--badge);
+  --color-badge-foreground: var(--badge-foreground);
+  --color-badge-border: var(--badge-border);
+  --color-glass: var(--glass);
+  --color-ring: var(--ring);
+}
+
+@theme {
+  /* Typography — font CSS vars are injected by next/font in the layout. */
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-arabic: var(--font-readex), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 
   /* Radius scale */
-  --radius-card: 1.25rem;
+  --radius-card: 1rem;
+  --radius-panel: 1.5rem;
   --radius-pill: 999px;
 
-  /* Elevation — soft, warm-tinted shadows */
-  --shadow-soft: 0 1px 2px rgba(32, 48, 46, 0.04), 0 8px 24px rgba(32, 48, 46, 0.06);
-  --shadow-card: 0 2px 6px rgba(32, 48, 46, 0.05), 0 18px 40px rgba(32, 48, 46, 0.08);
-  --shadow-coral: 0 10px 30px rgba(232, 122, 142, 0.35);
+  /* Elevation — neutral, barely-there shadows */
+  --shadow-soft: 0 1px 2px rgba(9, 9, 11, 0.04), 0 4px 16px rgba(9, 9, 11, 0.04);
+  --shadow-card: 0 1px 2px rgba(9, 9, 11, 0.05), 0 16px 40px rgba(9, 9, 11, 0.08);
+  --shadow-pop: 0 24px 60px -20px rgba(9, 9, 11, 0.35);
 
   /* Motion */
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -70,36 +116,41 @@
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: var(--background);
+    color: var(--foreground);
     font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
   }
 
-  /* Arabic locale uses the Arabic typeface across the UI */
+  /* Arabic locale uses Readex Pro across the UI (Latin glyphs fall back to Geist). */
   html[lang="ar"] body {
     font-family: var(--font-arabic);
+    font-feature-settings: normal;
   }
 
   h1, h2, h3, h4 {
-    font-family: var(--font-display);
     font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--color-teal-800);
+    letter-spacing: -0.025em;
+    color: var(--foreground);
+    text-wrap: balance;
   }
 
-  /* Arabic headings keep the Arabic typeface (the serif display is Latin-only) */
   html[lang="ar"] :is(h1, h2, h3, h4) {
-    font-family: var(--font-arabic);
-    font-weight: 700;
+    letter-spacing: 0;
   }
 
   ::selection {
-    background: var(--color-coral-200);
-    color: var(--color-teal-900);
+    background: var(--foreground);
+    color: var(--background);
+  }
+
+  :focus-visible {
+    outline-color: var(--ring);
   }
 }
 
@@ -117,81 +168,67 @@
 
   /* Eyebrow / kicker label */
   .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     text-transform: uppercase;
-    letter-spacing: 0.22em;
-    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    font-size: 0.7rem;
     font-weight: 600;
-    color: var(--color-coral-600);
+    color: var(--muted-foreground);
+  }
+  html[lang="ar"] .eyebrow {
+    letter-spacing: 0;
+    font-size: 0.8rem;
+  }
+
+  /* Prices & specs — tabular figures keep columns aligned. */
+  .price {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+    letter-spacing: -0.01em;
   }
 }
 
-/* ---- Decorative utilities & motion ---- */
+/* ---- Decorative utilities ---- */
 @layer utilities {
-  /* Soft multi-stop "mesh" gradient used behind the hero & feature panels.
-     Layered radial glows in the brand palette give depth without imagery. */
-  .bg-mesh-warm {
-    background-color: var(--color-teal-800);
-    background-image:
-      radial-gradient(60% 55% at 18% 20%, rgba(232, 122, 142, 0.42) 0%, transparent 60%),
-      radial-gradient(55% 60% at 85% 15%, rgba(87, 146, 138, 0.55) 0%, transparent 55%),
-      radial-gradient(70% 70% at 75% 90%, rgba(10, 28, 26, 0.85) 0%, transparent 65%),
-      radial-gradient(90% 90% at 30% 85%, rgba(28, 74, 69, 0.9) 0%, transparent 70%);
+  /* Fine dotted grid used behind the hero & placeholders. */
+  .bg-grid-dots {
+    background-image: radial-gradient(color-mix(in srgb, var(--foreground) 12%, transparent) 1px, transparent 1.4px);
+    background-size: 16px 16px;
   }
 
-  .bg-mesh-cream {
-    background-color: var(--color-cream);
+  /* Soft metallic sheen for hero panels. */
+  .bg-sheen {
+    background-color: var(--card);
     background-image:
-      radial-gradient(50% 55% at 12% 18%, rgba(232, 122, 142, 0.18) 0%, transparent 60%),
-      radial-gradient(45% 50% at 88% 12%, rgba(130, 179, 172, 0.22) 0%, transparent 60%),
-      radial-gradient(60% 60% at 80% 95%, rgba(242, 234, 224, 0.9) 0%, transparent 60%);
+      radial-gradient(60% 80% at 85% 20%, color-mix(in srgb, var(--background) 90%, transparent) 0%, transparent 60%),
+      radial-gradient(70% 90% at 10% 100%, color-mix(in srgb, var(--border-strong) 55%, transparent) 0%, transparent 60%);
   }
 
-  /* Fine grain overlay adds a tactile, premium finish over flat fills. */
-  .texture-grain::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.5;
-    mix-blend-mode: soft-light;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
   }
 }
 
 @keyframes float-y {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-22px); }
-}
-@keyframes float-y-slow {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(16px) rotate(3deg); }
-}
-@keyframes drift {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(18px, -14px, 0); }
-}
-@keyframes spin-slow {
-  to { transform: rotate(360deg); }
-}
-@keyframes shimmer {
-  0% { opacity: 0.35; transform: scale(0.9); }
-  50% { opacity: 1; transform: scale(1.1); }
-  100% { opacity: 0.35; transform: scale(0.9); }
+  50% { transform: translateY(-14px); }
 }
 @keyframes whatsapp-pulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.34); }
   55% { box-shadow: 0 0 0 13px rgba(37, 211, 102, 0); }
 }
-@keyframes catdd-in {
+@keyframes pop-in {
   from { opacity: 0; transform: translateY(-0.35rem) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .animate-float-y { animation: float-y 7s var(--ease-soft) infinite; }
-.animate-float-y-slow { animation: float-y-slow 9s var(--ease-soft) infinite; }
-.animate-drift { animation: drift 12s var(--ease-soft) infinite; }
-.animate-spin-slow { animation: spin-slow 40s linear infinite; }
-.animate-shimmer { animation: shimmer 4s var(--ease-soft) infinite; }
 .whatsapp-pulse { animation: whatsapp-pulse 2.8s ease-out infinite; }
 
 /* Respect reduced motion */
