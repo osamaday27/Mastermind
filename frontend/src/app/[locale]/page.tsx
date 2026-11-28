@@ -9,7 +9,7 @@ import { HeroSlider } from "@/components/home/HeroSlider";
 import { ProductRail } from "@/components/home/ProductRail";
 import { CategoryTeasers } from "@/components/home/CategoryTeasers";
 import { DigitalArt, LaptopArt } from "@/components/decor/DeviceArt";
-import { getHome } from "@/lib/queries";
+import { getCategoryTree, getHome } from "@/lib/queries";
 import { alternatesFor } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -36,8 +36,14 @@ export default async function HomePage({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const home = await getHome(locale);
+  const [home, tree] = await Promise.all([getHome(locale), getCategoryTree(locale)]);
   const t = await getTranslations("home");
+
+  // Tiles show concrete subcategories (Laptops, Audio, Gift cards …) rather
+  // than the two top-level families; leaf-less parents are kept as-is.
+  const tiles = tree.flatMap((category) =>
+    category.children?.length ? category.children : [category],
+  );
 
   return (
     <>
@@ -50,7 +56,7 @@ export default async function HomePage({
           <h2 className="text-2xl sm:text-3xl">{t("categories.title")}</h2>
           <p className="mt-2 max-w-md text-muted-foreground">{t("categories.subtitle")}</p>
         </FadeIn>
-        <CategoryTeasers categories={home?.categories ?? []} />
+        <CategoryTeasers categories={tiles.length ? tiles : (home?.categories ?? [])} />
       </section>
 
       {home && home.featured.length > 0 && (

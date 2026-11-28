@@ -90,7 +90,7 @@ export type Settings = {
   [key: string]: string | number | undefined;
 };
 
-/** A single filter tag (brand / feature / platform), locale-resolved. */
+/** A single filter tag (brand / platform / feature), locale-resolved. */
 export type Tag = {
   id: number;
   type: string | null;

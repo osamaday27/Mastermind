@@ -57,23 +57,59 @@
       "goTo": "Go to slide {n}"
     },
     "perks": {
-      "delivery": { "title": "Fast delivery", "body": "Across Egypt in 1–3 days" },
-      "instant": { "title": "Instant digital", "body": "Keys sent in minutes" },
-      "warranty": { "title": "Official warranty", "body": "100% genuine products" },
-      "support": { "title": "Real support", "body": "WhatsApp, 7 days a week" }
+      "delivery": {
+        "title": "Fast delivery",
+        "body": "Across Egypt in 1–3 days"
+      },
+      "instant": {
+        "title": "Instant digital",
+        "body": "Keys sent in minutes"
+      },
+      "warranty": {
+        "title": "Official warranty",
+        "body": "100% genuine products"
+      },
+      "support": {
+        "title": "Real support",
+        "body": "WhatsApp, 7 days a week"
+      }
     },
     "categories": {
       "title": "Browse categories",
       "subtitle": "From everyday gadgets to software that powers your work.",
       "fallback": {
-        "laptops": { "label": "Laptops", "query": "laptop" },
-        "phones": { "label": "Phones & tablets", "query": "phone" },
-        "audio": { "label": "Audio", "query": "audio" },
-        "wearables": { "label": "Wearables", "query": "watch" },
-        "gaming": { "label": "Gaming", "query": "gaming" },
-        "smart-home": { "label": "Smart home", "query": "smart home" },
-        "software": { "label": "Software", "query": "software" },
-        "gift-cards": { "label": "Gift cards", "query": "gift card" }
+        "laptops": {
+          "label": "Laptops",
+          "query": "laptop"
+        },
+        "phones": {
+          "label": "Phones & tablets",
+          "query": "phone"
+        },
+        "audio": {
+          "label": "Audio",
+          "query": "audio"
+        },
+        "wearables": {
+          "label": "Wearables",
+          "query": "watch"
+        },
+        "gaming": {
+          "label": "Gaming",
+          "query": "gaming"
+        },
+        "smart-home": {
+          "label": "Smart home",
+          "query": "smart home"
+        },
+        "software": {
+          "label": "Software",
+          "query": "software"
+        },
+        "gift-cards": {
+          "label": "Gift cards",
+          "query": "gift card"
+        }
       }
     },
     "rails": {
@@ -108,10 +144,22 @@
       "body": "We keep the catalogue tight, the prices honest and the support human — so you get the right product the first time.",
       "cta": "Start shopping",
       "pillars": {
-        "authentic": { "title": "Genuine only", "body": "Every device comes from authorised distributors, with its full manufacturer warranty." },
-        "instant": { "title": "Instant digital delivery", "body": "Licence keys and gift cards are delivered by email or WhatsApp within minutes." },
-        "warranty": { "title": "Easy returns", "body": "14-day returns on electronics and a guaranteed replacement for any invalid code." },
-        "support": { "title": "Advice before you buy", "body": "Not sure which model fits? Message us and a real person will help you choose." }
+        "authentic": {
+          "title": "Genuine only",
+          "body": "Every device comes from authorised distributors, with its full manufacturer warranty."
+        },
+        "instant": {
+          "title": "Instant digital delivery",
+          "body": "Licence keys and gift cards are delivered by email or WhatsApp within minutes."
+        },
+        "warranty": {
+          "title": "Easy returns",
+          "body": "14-day returns on electronics and a guaranteed replacement for any invalid code."
+        },
+        "support": {
+          "title": "Advice before you buy",
+          "body": "Not sure which model fits? Message us and a real person will help you choose."
+        }
       }
     }
   },
@@ -176,10 +224,10 @@
       "title": "Filters",
       "category": "Category",
       "allCategories": "All categories",
-      "skin_type": "Brand",
-      "concern": "Feature",
-      "highlight": "Highlights",
-      "clear": "Clear all"
+      "clear": "Clear all",
+      "brand": "Brand",
+      "platform": "Platform",
+      "feature": "Feature"
     },
     "sort": {
       "label": "Sort",

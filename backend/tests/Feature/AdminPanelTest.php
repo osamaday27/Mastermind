@@ -28,11 +28,12 @@ class AdminPanelTest extends TestCase
 
     public function test_catalog_was_seeded(): void
     {
-        $this->assertSame(7, Category::count());
-        $this->assertSame(7, Product::count());
-        $this->assertSame(11, Tag::count());
+        $this->assertSame(11, Category::count());
+        $this->assertSame(12, Product::count());
+        $this->assertSame(15, Tag::count());
         $this->assertSame(3, HeroSlide::count());
-        $this->assertSame(2, Page::count());
+        // About + Contact + the three legal pages.
+        $this->assertSame(5, Page::count());
     }
 
     public function test_category_tree_is_two_levels_deep(): void
