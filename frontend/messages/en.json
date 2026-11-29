@@ -25,7 +25,12 @@
     "menu": "Menu",
     "close": "Close menu",
     "search": "Search",
-    "searchPlaceholder": "Search laptops, phones, licences…"
+    "searchPlaceholder": "Search laptops, phones, licences…",
+    "about": "About",
+    "faq": "FAQ",
+    "trackOrder": "Track order",
+    "wishlist": "Wishlist",
+    "account": "Account"
   },
   "home": {
     "hero": {
@@ -116,14 +121,19 @@
     },
     "rails": {
       "featured": {
-        "eyebrow": "Top picks",
-        "title": "Best sellers",
-        "subtitle": "The devices and licences our customers buy most."
+        "eyebrow": "Hand-picked",
+        "title": "Featured",
+        "subtitle": "Our editors' picks this week."
       },
       "newest": {
         "eyebrow": "Just landed",
         "title": "New arrivals",
         "subtitle": "Fresh tech, added to the store this week."
+      },
+      "bestSellers": {
+        "eyebrow": "Top picks",
+        "title": "Best sellers",
+        "subtitle": "The devices and licences our customers buy most."
       }
     },
     "promo": {
@@ -298,7 +308,8 @@
       "title": "Get the best deals first",
       "subtitle": "New arrivals, price drops and exclusive licence offers — once a week, no spam.",
       "placeholder": "Your email address",
-      "cta": "Subscribe"
+      "cta": "Subscribe",
+      "eyebrow": "Newsletter"
     },
     "legal": {
       "refund": "Returns & refunds",
@@ -313,9 +324,9 @@
   },
   "designSystem": {
     "title": "Brand & style guide",
-    "subtitle": "The MasterMind identity — strictly monochrome, sharp 1px geometry, Manrope + Inter and IBM Plex Sans Arabic, in light and dark mode.",
+    "subtitle": "The MasterMind identity — monochrome with a matte-gold accent, crisp 1px geometry, Manrope + Inter and IBM Plex Sans Arabic, in light and dark mode.",
     "brand": "Logo",
-    "brandNote": "A sharp, geometric “M” cut from a solid square, paired with an uppercase Manrope wordmark. Use Black on light surfaces, White on ink, and Black / Silver for premium placements. Keep clear space equal to one stem width on every side; never round, rotate or recolour the mark.",
+    "brandNote": "A sharp, geometric “M” cut from a solid square, paired with an uppercase Manrope wordmark. Use Black on light surfaces, White on ink, and Black / Gold for premium placements only. Keep clear space equal to one stem width on every side.",
     "colors": "Colour tokens",
     "typography": "Typography",
     "buttons": "Buttons",
@@ -325,6 +336,208 @@
     "cards": "Product cards",
     "sampleHeading": "Shop Smarter. Live Better.",
     "sampleBody": "Genuine electronics and instant digital products — clear prices, real warranty.",
-    "ratio": "Proportion: ≈60% white / light gray · 30% black / dark gray · 10% medium gray. No gradients or accent colours."
+    "ratio": "Proportion: ≈60% white / light gray · 35% black / dark gray · ≤5% matte gold. Gold only for star ratings, VIP / discount badges, active borders and micro-accents — never glossy, never body text on white.",
+    "goldStars": "Gold — star ratings",
+    "goldActive": "Gold — active border",
+    "goldRule": "Gold — active indicator"
+  },
+  "commerce": {
+    "cart": "Cart",
+    "close": "Close",
+    "account": "Account",
+    "wishlist": "Wishlist",
+    "openCart": "Open cart ({count} items)",
+    "addToCart": "Add to cart",
+    "addNamed": "Add {name} to cart",
+    "buyNow": "Buy now",
+    "quickView": "Quick view",
+    "viewDetails": "View full details",
+    "addToWishlist": "Save to wishlist",
+    "removeFromWishlist": "Remove from wishlist",
+    "quantity": "Quantity",
+    "increase": "Increase quantity",
+    "decrease": "Decrease quantity",
+    "remove": "Remove",
+    "subtotal": "Subtotal",
+    "egpEstimate": "Approx. in EGP",
+    "shipping": "Delivery",
+    "shippingAtCheckout": "Confirmed on order",
+    "emptyCart": "Your cart is empty",
+    "emptyCartBody": "Find something you love — it will wait for you here.",
+    "startShopping": "Start shopping",
+    "viewCart": "View cart",
+    "checkout": "Checkout",
+    "continueShopping": "Continue shopping"
+  },
+  "cart": {
+    "title": "Shopping cart",
+    "clear": "Clear cart",
+    "summary": "Order summary",
+    "note": "Genuine products with official warranty. Digital keys are delivered within minutes."
+  },
+  "wishlist": {
+    "title": "Wishlist",
+    "lead": "Products you saved for later, kept on this device.",
+    "emptyTitle": "Your wishlist is empty",
+    "emptyBody": "Tap the heart on any product to save it here.",
+    "browse": "Browse products"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "emptyBody": "Add a product to your cart to check out.",
+    "contactTitle": "Contact details",
+    "deliveryTitle": "Delivery address",
+    "digitalNote": "Your order contains digital products only — codes and keys are sent to your email and WhatsApp.",
+    "fields": {
+      "name": "Full name",
+      "phone": "Phone (WhatsApp)",
+      "email": "Email",
+      "city": "City",
+      "address": "Street address, building, apartment",
+      "notes": "Order notes (optional)"
+    },
+    "payment": {
+      "title": "Payment method",
+      "cod": {
+        "label": "Cash on delivery",
+        "body": "Pay in cash when your order arrives."
+      },
+      "wallet": {
+        "label": "Mobile wallet / InstaPay",
+        "body": "We send the transfer details after confirming your order."
+      },
+      "card": {
+        "label": "Card payment link",
+        "body": "We send a secure card payment link after confirming your order."
+      }
+    },
+    "remember": "Save my details on this device for next time",
+    "summary": "Your order",
+    "placeOrder": "Place order",
+    "howItWorks": "Your order is sent to the MasterMind team on WhatsApp to confirm stock, delivery and payment. Nothing is charged online.",
+    "message": {
+      "header": "New MasterMind order {id}"
+    }
+  },
+  "auth": {
+    "title": "Sign in",
+    "lead": "Save your details once and check out faster every time.",
+    "fields": {
+      "name": "Full name",
+      "phone": "Phone (WhatsApp)",
+      "email": "Email",
+      "city": "City",
+      "address": "Address"
+    },
+    "submit": "Continue",
+    "noteTitle": "How sign-in works for now",
+    "note": "Online accounts are coming soon. Until then, your details are saved privately on this device only — nothing is sent to our servers, and no password is needed."
+  },
+  "account": {
+    "title": "My account",
+    "greeting": "Hello, {name}",
+    "signOut": "Sign out",
+    "orders": "My orders",
+    "noOrders": "You haven't placed an order from this device yet.",
+    "wishlist": "Wishlist ({count})",
+    "details": "My details",
+    "save": "Save changes",
+    "saved": "Saved"
+  },
+  "track": {
+    "title": "Track your order",
+    "lead": "Enter your order number to see its status. Orders are confirmed with you on WhatsApp.",
+    "placedTitle": "Order {id} received — thank you!",
+    "placedBody": "WhatsApp opened with your order details. Send the message so our team can confirm stock, delivery and payment.",
+    "orderNumber": "Order number",
+    "phone": "Phone (optional)",
+    "submit": "Track",
+    "askUpdate": "Ask for an update",
+    "askMessage": "Hello MasterMind! Could you update me on order {id}?",
+    "status": {
+      "received": "Received",
+      "confirmed": "Confirmed",
+      "shipped": "On its way",
+      "delivered": "Delivered"
+    },
+    "statusBody": {
+      "received": "We have your order",
+      "confirmed": "Stock & payment confirmed",
+      "shipped": "With the courier / keys sent",
+      "delivered": "Enjoy your purchase"
+    },
+    "notFoundTitle": "We couldn't find that order on this device",
+    "notFoundBody": "Orders are saved on the device they were placed from. Message us with your order number and we'll update you right away."
+  },
+  "search": {
+    "title": "Search",
+    "resultsFor": "Results for “{q}”",
+    "browse": "Browse by category",
+    "emptyTitle": "No results for “{q}”",
+    "emptyBody": "Check the spelling or try a more general term, like “laptop” or “gift card”.",
+    "browseAll": "Browse all products"
+  },
+  "about": {
+    "title": "About MasterMind",
+    "eyebrow": "Our story",
+    "lead": "An online store for genuine electronics and instant digital products — built to make buying tech simple.",
+    "story1": "MasterMind brings together the devices people use every day — laptops, phones, audio, wearables and accessories — with the software, subscriptions and gift cards that power them, in one clear catalogue.",
+    "story2": "Every device comes from authorised distributors with its full warranty, every licence is official, and every order is confirmed by a real person. Shop smarter, live better.",
+    "valuesTitle": "What we stand for",
+    "ctaTitle": "Ready to upgrade?",
+    "ctaBody": "Explore electronics and digital products, delivered fast.",
+    "ctaButton": "Shop now"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "lead": "Quick answers about ordering, delivery, digital products and returns.",
+    "stillQuestions": "Still have a question? Our team replies on WhatsApp every day.",
+    "groups": {
+      "orders": {
+        "title": "Orders & payment",
+        "how": {
+          "q": "How do I place an order?",
+          "a": "Add products to your cart and go to checkout. Your order is sent to our team on WhatsApp, and we confirm stock, delivery and payment with you within minutes during working hours."
+        },
+        "payment": {
+          "q": "Which payment methods do you accept?",
+          "a": "Cash on delivery for physical products, mobile wallets / InstaPay, and a secure card payment link that we send after confirming your order."
+        },
+        "confirm": {
+          "q": "Is my order final once I place it?",
+          "a": "No payment is taken online. Your order is final only after we confirm it with you, so you can change or cancel it before then."
+        }
+      },
+      "delivery": {
+        "title": "Delivery",
+        "time": {
+          "q": "How long does delivery take?",
+          "a": "Physical products are delivered across Egypt in 1–3 business days. You will receive the courier details on WhatsApp."
+        },
+        "cost": {
+          "q": "How much is delivery?",
+          "a": "Delivery cost depends on your city and is confirmed with your order before you pay."
+        },
+        "digital": {
+          "q": "How are digital products delivered?",
+          "a": "Licence keys, subscriptions and gift cards are sent by email and WhatsApp, usually within minutes of payment."
+        }
+      },
+      "returns": {
+        "title": "Returns & warranty",
+        "policy": {
+          "q": "Can I return a product?",
+          "a": "Physical products can be returned within 14 days if unused and in their original packaging. See our Returns & refunds policy for the details."
+        },
+        "invalidKey": {
+          "q": "What if a digital code doesn't work?",
+          "a": "Tell us within 7 days and we will replace it or refund it in full after verification."
+        },
+        "warranty": {
+          "q": "Do devices come with warranty?",
+          "a": "Yes — every device carries the official manufacturer warranty shown on its product page."
+        }
+      }
+    }
   }
 }

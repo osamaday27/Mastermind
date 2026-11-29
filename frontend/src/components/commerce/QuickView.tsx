@@ -4,7 +4,6 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { buttonClasses } from "@/components/ui/Button";
 import { KindBadge } from "@/components/product/KindBadge";
 import { StarRating } from "@/components/product/StarRating";
 import { discountPercent, formatPrice } from "@/lib/format";
