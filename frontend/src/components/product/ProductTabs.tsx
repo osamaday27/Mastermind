@@ -54,7 +54,7 @@ export function ProductTabs({
             className={cn(
               "-mb-px border-b-2 px-4 py-3 text-sm font-medium transition-colors",
               active === tab
-                ? "border-foreground text-muted-foreground"
+                ? "border-gold text-foreground"
                 : "border-transparent text-muted-foreground hover:text-foreground",
             )}
           >

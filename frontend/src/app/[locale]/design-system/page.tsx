@@ -5,6 +5,7 @@ import { Button, buttonClasses } from "@/components/ui/Button";
 import { LogoMark } from "@/components/layout/Logo";
 import { ProductCard } from "@/components/product/ProductCard";
 import { KindBadge } from "@/components/product/KindBadge";
+import { StarRating } from "@/components/product/StarRating";
 import type { ProductCard as ProductCardType } from "@/lib/types";
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ const tokens = [
   { name: "primary-hover", light: "#333333", dark: "#E5E7EB", use: "Button hover" },
 ];
 
-/** The complete brand palette — nothing outside these seven values. */
+/** Seven neutrals plus the matte-gold luxury accent (≤5%). */
 const palette = [
   ["Ink", "#0B0B0B"],
   ["Ink 2", "#1F1F1F"],
@@ -33,12 +34,14 @@ const palette = [
   ["Mist", "#E5E7EB"],
   ["Snow", "#F7F7F7"],
   ["White", "#FFFFFF"],
+  ["Gold · matte", "#C5A059"],
+  ["Gold · pure", "#D4AF37"],
 ] as const;
 
 const logoVariants = [
   { file: "/brand/logo-black.svg", label: "Black", bg: "bg-white" },
   { file: "/brand/logo-white.svg", label: "White", bg: "bg-ink" },
-  { file: "/brand/logo-black-silver.svg", label: "Black / Silver", bg: "bg-snow" },
+  { file: "/brand/logo-black-gold.svg", label: "Black / Gold", bg: "bg-snow" },
 ] as const;
 
 function sample(
@@ -160,7 +163,7 @@ export default async function DesignSystemPage({
           </table>
         </div>
 
-        <div className="mt-6 grid grid-cols-7 border border-border" dir="ltr">
+        <div className="mt-6 grid grid-cols-3 border border-border sm:grid-cols-9" dir="ltr">
           {palette.map(([name, hex]) => (
             <div key={hex} className="border-e border-border last:border-e-0">
               <div className="h-20" style={{ background: hex }} />
@@ -244,7 +247,26 @@ export default async function DesignSystemPage({
           <KindBadge kind="electronic" />
           <KindBadge kind="digital" />
           <span className="rounded-pill bg-background px-2 py-0.5 text-[0.68rem] font-medium ring-1 ring-border">New</span>
-          <span className="price rounded-pill bg-primary px-2 py-0.5 text-[0.7rem] font-semibold text-primary-foreground">-32%</span>
+          <span className="price rounded-pill bg-gold px-2 py-0.5 text-[0.7rem] font-semibold text-gold-foreground">-32%</span>
+          <span className="rounded-pill border border-gold px-2 py-0.5 text-[0.68rem] font-semibold uppercase tracking-[0.1em]">VIP</span>
+        </div>
+        <div className="mt-6 grid gap-4 sm:grid-cols-3">
+          <div className="rounded-card border border-border p-4">
+            <p className="text-xs text-muted-foreground">{t("goldStars")}</p>
+            <StarRating rating={4.5} count={128} size="md" className="mt-2" />
+          </div>
+          <div className="rounded-card border border-gold p-4 outline outline-1 outline-gold">
+            <p className="text-xs text-muted-foreground">{t("goldActive")}</p>
+            <p className="mt-2 text-sm font-medium">256GB · Space Black</p>
+          </div>
+          <div className="rounded-card border border-border p-4">
+            <p className="text-xs text-muted-foreground">{t("goldRule")}</p>
+            <div className="mt-2 flex items-center gap-2">
+              <span className="h-1.5 w-6 rounded-pill bg-gold" />
+              <span className="h-1.5 w-1.5 rounded-pill bg-border-strong" />
+              <span className="h-1.5 w-1.5 rounded-pill bg-border-strong" />
+            </div>
+          </div>
         </div>
       </Section>
 

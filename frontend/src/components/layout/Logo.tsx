@@ -5,15 +5,15 @@ import { cn } from "@/lib/utils";
 /** The MasterMind monogram: a sharp, geometric "M" cut from a solid square. */
 export const MONOGRAM_PATH = "M14 50V14h10l8 16 8-16h10v36h-8V28l-8 16h-4l-8-16v22z";
 
-export type LogoVariant = "auto" | "black" | "white" | "silver";
+export type LogoVariant = "auto" | "black" | "white" | "gold";
 
 const markColors: Record<LogoVariant, { box: string; m: string; word: string; mind: string }> = {
   /** Follows the theme: ink on light, white on dark. */
   auto: { box: "fill-primary", m: "fill-primary-foreground", word: "text-foreground", mind: "text-foreground" },
   black: { box: "fill-ink", m: "fill-white", word: "text-ink", mind: "text-ink" },
   white: { box: "fill-white", m: "fill-ink", word: "text-white", mind: "text-white" },
-  /** Black / Silver: silver letterform and a steel "MIND". */
-  silver: { box: "fill-ink", m: "fill-mist", word: "text-ink", mind: "text-steel" },
+  /** Black / Gold: matte-gold letterform and "MIND" — premium placements only. */
+  gold: { box: "fill-ink", m: "fill-gold-pure", word: "text-ink", mind: "text-gold-matte" },
 };
 
 export function LogoMark({

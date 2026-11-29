@@ -80,7 +80,7 @@ export function CheckoutView() {
       c.address && `${t("fields.address")}: ${c.address}`,
       c.notes && `${t("fields.notes")}: ${c.notes}`,
     ]
-      .filter((line) => line !== false && line !== "")
+      .filter((line): line is string => typeof line === "string")
       .join("\n")
       .replace(/\n{3,}/g, "\n\n");
   }

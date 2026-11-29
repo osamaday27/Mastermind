@@ -46,7 +46,7 @@ function SlideArt({ art, badge }: { art: Slide["art"]; badge: string }) {
           <WatchArt className="absolute bottom-0 end-[8%] h-[78%] w-auto" />
         </>
       )}
-      <span className="price absolute end-[4%] top-[2%] grid h-20 w-20 place-items-center rounded-pill bg-primary text-xl font-semibold text-primary-foreground shadow-[var(--shadow-card)] sm:h-24 sm:w-24 sm:text-2xl">
+      <span className="price absolute end-[4%] top-[2%] grid h-20 w-20 place-items-center rounded-pill bg-gold text-xl font-semibold text-gold-foreground shadow-[var(--shadow-card)] sm:h-24 sm:w-24 sm:text-2xl">
         {badge}
       </span>
     </div>
@@ -127,7 +127,7 @@ export function HeroSlider() {
                       className="relative max-w-xl"
                     >
                       <span className="eyebrow">
-                        <span className="h-1.5 w-1.5 rounded-pill bg-foreground" />
+                        <span className="h-1.5 w-1.5 rounded-pill bg-gold" />
                         {t(`hero.${slide.key}.eyebrow`)}
                       </span>
                       {index === 0 ? (
@@ -187,7 +187,7 @@ export function HeroSlider() {
               className={cn(
                 "h-1.5 rounded-pill transition-all duration-300",
                 index === selected
-                  ? "w-6 bg-foreground"
+                  ? "w-6 bg-gold"
                   : "w-1.5 bg-foreground/25 hover:bg-foreground/50",
               )}
             />
