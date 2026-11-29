@@ -6,7 +6,7 @@ import type { Category } from "@/lib/types";
 const defaultSizes = "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 18rem";
 
 /**
- * Reusable category tile (image on a zinc field + name) linking into the
+ * Reusable category tile (grayscale image on a light-gray field + name) linking into the
  * catalog. Shows a localised product count when one is available.
  */
 export function CategoryCard({
@@ -31,7 +31,7 @@ export function CategoryCard({
           hint={category.slug}
           sizes={sizes}
           fit="contain"
-          className="transition-transform duration-700 ease-[var(--ease-soft)] group-hover:scale-[1.04]"
+          className="grayscale transition duration-700 ease-[var(--ease-soft)] group-hover:scale-[1.04]"
         />
       </div>
       <div className="flex items-center justify-between gap-2 px-2 pb-1.5 pt-3">

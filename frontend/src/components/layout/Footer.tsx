@@ -12,9 +12,18 @@ import {
 } from "@/lib/contact";
 
 const shopLinks = [
-  { key: "allProducts", href: "/products" },
-  { key: "bestSellers", href: "/products?featured=1" },
+  { key: "shop", href: "/products" },
+  { key: "bestSellers", href: "/products?badge=bestseller" },
   { key: "newArrivals", href: "/products?sort=newest" },
+  { key: "wishlist", href: "/wishlist" },
+  { key: "account", href: "/account" },
+] as const;
+
+const helpLinks = [
+  { key: "about", href: "/about" },
+  { key: "faq", href: "/faq" },
+  { key: "trackOrder", href: "/track-order" },
+  { key: "contact", href: "/contact" },
 ] as const;
 
 const legalLinks = [
@@ -26,7 +35,7 @@ const legalLinks = [
 const linkClass = "text-mist transition-colors hover:text-white";
 
 /**
- * Site footer. Always rendered on ink (#09090B) in both themes — the one
+ * Site footer. Always rendered on ink (#0B0B0B) in both themes — the one
  * deliberately dark block that anchors the monochrome layout.
  */
 export function Footer() {
@@ -46,42 +55,9 @@ export function Footer() {
   ];
 
   return (
-    <footer id="contact" className="mt-24 bg-ink text-mist dark:border-t dark:border-border">
-      {/* Newsletter band */}
-      <div className="container-page py-14">
-        <div className="grid items-center gap-8 rounded-panel border border-ink-3 bg-ink-2 p-8 md:grid-cols-2 md:p-10">
-          <div>
-            <h2 className="text-2xl text-white sm:text-3xl">{t("newsletter.title")}</h2>
-            <p className="mt-2 max-w-md text-sm leading-relaxed text-mist">
-              {t("newsletter.subtitle")}
-            </p>
-          </div>
-          <form
-            action={`mailto:${CONTACT_EMAIL}`}
-            method="post"
-            encType="text/plain"
-            className="flex w-full gap-2"
-            aria-label={t("newsletter.title")}
-          >
-            <input
-              type="email"
-              name="subscribe"
-              required
-              placeholder={t("newsletter.placeholder")}
-              className="h-12 w-full rounded-pill border border-ink-3 bg-ink px-5 text-sm text-white placeholder:text-steel focus:border-steel focus:outline-none"
-            />
-            <button
-              type="submit"
-              className="h-12 shrink-0 rounded-pill bg-white px-6 text-sm font-medium text-ink transition-colors hover:bg-mist"
-            >
-              {t("newsletter.cta")}
-            </button>
-          </form>
-        </div>
-      </div>
-
+    <footer id="contact" className="mt-12 bg-ink text-mist dark:border-t dark:border-border">
       {/* Columns */}
-      <div className="container-page grid gap-10 border-t border-ink-3 py-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.3fr]">
+      <div className="container-page grid gap-10 pb-12 pt-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.3fr]">
         <div>
           <Logo variant="white" />
           <p className="mt-5 font-display text-sm font-bold uppercase tracking-[0.14em] text-white">
@@ -125,11 +101,13 @@ export function Footer() {
         <div>
           <h3 className="text-sm font-semibold text-white">{t("help")}</h3>
           <ul className="mt-4 space-y-3 text-sm">
-            <li>
-              <Link href="/contact" className={linkClass}>
-                {tn("contact")}
-              </Link>
-            </li>
+            {helpLinks.map((link) => (
+              <li key={link.key}>
+                <Link href={link.href} className={linkClass}>
+                  {tn(link.key)}
+                </Link>
+              </li>
+            ))}
             {legalLinks.map((link) => (
               <li key={link.key}>
                 <Link href={link.href} className={linkClass}>

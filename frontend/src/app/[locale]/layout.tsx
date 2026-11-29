@@ -8,6 +8,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { themeInitScript } from "@/components/layout/ThemeToggle";
+import { CommerceProvider } from "@/components/commerce/CommerceUI";
 import { getCategoryTree } from "@/lib/queries";
 import { SITE_URL } from "@/lib/seo";
 import { WHATSAPP_NUMBER } from "@/lib/contact";
@@ -119,12 +120,14 @@ export default async function LocaleLayout({
           >
             {t("skipToContent")}
           </a>
-          <Header categories={categories} />
-          <main id="content" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-          <WhatsAppButton phone={WHATSAPP_NUMBER} />
+          <CommerceProvider>
+            <Header categories={categories} />
+            <main id="content" className="flex-1">
+              {children}
+            </main>
+            <Footer />
+            <WhatsAppButton phone={WHATSAPP_NUMBER} />
+          </CommerceProvider>
         </NextIntlClientProvider>
       </body>
     </html>
