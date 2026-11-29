@@ -39,6 +39,9 @@ export type ProductCard = {
   egp_price: number | null;
   egp_compare_at_price: number | null;
   usd_to_egp_rate: number;
+  /** Average rating (0–5) maintained in the admin; null hides the stars. */
+  rating?: number | null;
+  reviews_count?: number;
   is_featured: boolean;
   /** Optional explicit kind; inferred from the category when absent. */
   product_type?: "digital" | "physical" | "electronic" | null;
@@ -178,6 +181,7 @@ export type ProductQuery = {
   q?: string;
   sort?: string;
   featured?: string;
+  badge?: string;
   page?: string;
   per_page?: string;
 };
