@@ -34,6 +34,8 @@ class Product extends Model implements HasMedia
         'how_to_use',
         'price',
         'compare_at_price',
+        'rating',
+        'reviews_count',
         'currency',
         'is_active',
         'is_featured',
@@ -57,6 +59,8 @@ class Product extends Model implements HasMedia
     protected $casts = [
         'price' => 'decimal:2',
         'compare_at_price' => 'decimal:2',
+        'rating' => 'decimal:1',
+        'reviews_count' => 'integer',
         'is_active' => 'boolean',
         'is_featured' => 'boolean',
         'product_type' => ProductType::class,

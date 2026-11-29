@@ -32,6 +32,8 @@ class ProductCardResource extends JsonResource
             'egp_price' => PriceConverter::toEgp($this->price, $this->currency),
             'egp_compare_at_price' => PriceConverter::toEgp($this->compare_at_price, $this->currency),
             'usd_to_egp_rate' => PriceConverter::usdToEgpRate(),
+            'rating' => $this->rating !== null ? (float) $this->rating : null,
+            'reviews_count' => (int) $this->reviews_count,
             'is_featured' => (bool) $this->is_featured,
             'product_type' => $this->product_type?->value ?? 'physical',
             'badges' => $this->badgePayload(),

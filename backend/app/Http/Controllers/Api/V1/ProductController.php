@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Enums\ProductBadge;
 use App\Http\Concerns\CachesApiResponses;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ProductCardResource;
@@ -26,10 +27,11 @@ class ProductController extends Controller
      * Each item is a lightweight "card" (name, pricing, badges, primary
      * category, primary image).
      *
-     * @queryParam category string Filter by category slug; includes all descendant categories. Example: skincare
-     * @queryParam tag string Filter by tag slug (skin type, concern or highlight). Example: vegan
+     * @queryParam category string Filter by category slug; includes all descendant categories. Example: laptops
+     * @queryParam tag string Filter by tag slug (brand, platform or feature). Example: apple
+     * @queryParam badge string Filter by merchandising badge: `new`, `bestseller`, `limited`. Example: bestseller
      * @queryParam featured boolean Return only featured products. Example: 1
-     * @queryParam q string Search the localised name and short description. Example: serum
+     * @queryParam q string Search the localised name and short description. Example: laptop
      * @queryParam sort string Sort order: `newest` (default), `price`, `price_desc`, `name`. Example: price
      * @queryParam per_page integer Items per page, 1–48 (default 12). Example: 12
      * @queryParam page integer Page number. Example: 1
@@ -51,6 +53,12 @@ class ProductController extends Controller
                 $query->whereHas('tags', fn ($q) => $q->where('slug', $tag));
             }
 
+            if ($badge = ProductBadge::tryFrom((string) $request->query('badge'))) {
+                // Badges are a JSON array of enum values; a quoted LIKE match is
+                // portable across MySQL and sqlite.
+                $query->where('badges', 'like', '%"'.$badge->value.'"%');
+            }
+
             if ($request->boolean('featured')) {
                 $query->where('is_featured', true);
             }
@@ -59,7 +67,7 @@ class ProductController extends Controller
                 // MySQL's JSON_EXTRACT returns utf8mb4_bin values, so LIKE is
                 // case-sensitive; LOWER() on both sides keeps search case-
                 // insensitive and works identically on sqlite (tests). $locale
-                // is validated to en/ar/fr by SetLocale, so the path is safe.
+                // is validated to en/ar by SetLocale, so the path is safe.
                 $like = '%'.mb_strtolower($term).'%';
 
                 $query->where(function ($q) use ($like, $locale) {

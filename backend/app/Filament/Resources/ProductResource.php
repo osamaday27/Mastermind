@@ -178,6 +178,15 @@ class ProductResource extends Resource
                                 Forms\Components\TextInput::make('currency')
                                     ->default('USD')->maxLength(3),
                             ]),
+                            Forms\Components\Grid::make(2)->schema([
+                                Forms\Components\TextInput::make('rating')
+                                    ->numeric()->minValue(0)->maxValue(5)->step(0.1)
+                                    ->suffix('/ 5')
+                                    ->helperText('Average customer rating. Leave empty to hide the stars.'),
+                                Forms\Components\TextInput::make('reviews_count')
+                                    ->label('Number of reviews')
+                                    ->numeric()->minValue(0)->default(0),
+                            ]),
                             Forms\Components\TextInput::make('meta_title')->maxLength(255)->columnSpanFull(),
                             Forms\Components\Textarea::make('meta_description')->rows(2)->columnSpanFull(),
                         ]),

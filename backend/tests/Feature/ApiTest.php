@@ -93,6 +93,10 @@ class ApiTest extends TestCase
 
         $this->assertSame(4, $this->getJson('/api/v1/products?tag=instant-delivery')->json('meta.total'));
 
+        $this->assertSame(4, $this->getJson('/api/v1/products?badge=bestseller')->json('meta.total'));
+        // Unknown badges are ignored rather than matching nothing.
+        $this->assertSame(12, $this->getJson('/api/v1/products?badge=bogus')->json('meta.total'));
+
         $unknown = $this->getJson('/api/v1/products?category=does-not-exist')->assertOk();
         $this->assertSame(0, $unknown->json('meta.total'));
     }
