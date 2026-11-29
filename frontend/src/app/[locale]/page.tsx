@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowRight, BadgeCheck, Download, Headset, ShieldCheck, Truck } from "lucide-react";
+import { ArrowRight, BadgeCheck, Download, Headset, ShieldCheck } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { buttonClasses } from "@/components/ui/Button";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { HeroSlider } from "@/components/home/HeroSlider";
 import { ProductRail } from "@/components/home/ProductRail";
 import { CategoryTeasers } from "@/components/home/CategoryTeasers";
+import { Newsletter } from "@/components/home/Newsletter";
 import { DigitalArt, LaptopArt } from "@/components/decor/DeviceArt";
-import { getCategoryTree, getHome } from "@/lib/queries";
+import { getCategoryTree, getHome, getProducts } from "@/lib/queries";
 import { alternatesFor } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -21,8 +22,8 @@ export async function generateMetadata({
   return { alternates: alternatesFor(locale, "/") };
 }
 
-const perks = [
-  { icon: Truck, key: "delivery" },
+const trust = [
+  { icon: BadgeCheck, key: "authentic" },
   { icon: Download, key: "instant" },
   { icon: ShieldCheck, key: "warranty" },
   { icon: Headset, key: "support" },
@@ -36,7 +37,11 @@ export default async function HomePage({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const [home, tree] = await Promise.all([getHome(locale), getCategoryTree(locale)]);
+  const [home, tree, bestSellers] = await Promise.all([
+    getHome(locale),
+    getCategoryTree(locale),
+    getProducts({ badge: "bestseller", per_page: "12" }, locale),
+  ]);
   const t = await getTranslations("home");
 
   // Tiles show concrete subcategories (Laptops, Audio, Gift cards …) rather
@@ -48,8 +53,6 @@ export default async function HomePage({
   return (
     <>
       <HeroSlider />
-
-      <PerksBar />
 
       <section id="categories" className="container-page scroll-mt-28 pt-14 sm:pt-16">
         <FadeIn>
@@ -73,6 +76,16 @@ export default async function HomePage({
 
       <PromoTiles />
 
+      {bestSellers.data.length > 0 && (
+        <ProductRail
+          eyebrow={t("rails.bestSellers.eyebrow")}
+          title={t("rails.bestSellers.title")}
+          subtitle={t("rails.bestSellers.subtitle")}
+          products={bestSellers.data}
+          viewAllHref="/products?badge=bestseller"
+        />
+      )}
+
       {home && home.newest.length > 0 && (
         <ProductRail
           eyebrow={t("rails.newest.eyebrow")}
@@ -83,23 +96,29 @@ export default async function HomePage({
         />
       )}
 
-      <WhyMastermind />
+      <TrustBadges />
+
+      <Newsletter />
     </>
   );
 }
 
-function PerksBar() {
-  const t = useTranslations("home.perks");
+function TrustBadges() {
+  const t = useTranslations("home.why");
   return (
-    <section className="container-page pt-4">
-      <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-4">
-        {perks.map(({ icon: Icon, key }) => (
-          <li key={key} className="flex items-center gap-3 bg-background px-4 py-4 sm:px-5">
-            <Icon className="h-5 w-5 shrink-0 text-foreground" strokeWidth={1.6} aria-hidden />
-            <div className="min-w-0">
-              <p className="truncate text-sm font-medium text-foreground">{t(`${key}.title`)}</p>
-              <p className="truncate text-xs text-muted-foreground">{t(`${key}.body`)}</p>
-            </div>
+    <section className="container-page py-12 sm:py-16">
+      <FadeIn>
+        <span className="eyebrow">{t("eyebrow")}</span>
+        <h2 className="mt-2 text-2xl sm:text-3xl">{t("title")}</h2>
+      </FadeIn>
+      <ul className="mt-8 grid gap-px overflow-hidden rounded-panel border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        {trust.map(({ icon: Icon, key }) => (
+          <li key={key} className="bg-background p-6">
+            <span className="grid h-11 w-11 place-items-center rounded-card border border-border">
+              <Icon className="h-5 w-5 text-foreground" strokeWidth={1.5} aria-hidden />
+            </span>
+            <h3 className="mt-4 font-sans text-base font-semibold tracking-normal">{t(`pillars.${key}.title`)}</h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{t(`pillars.${key}.body`)}</p>
           </li>
         ))}
       </ul>
@@ -141,42 +160,6 @@ function PromoTiles() {
           <DigitalArt className="pointer-events-none absolute -bottom-4 -end-10 w-[62%] max-w-xs rotate-[-4deg] transition-transform duration-700 ease-[var(--ease-soft)] group-hover:rotate-0" />
         </Link>
       </FadeIn>
-    </section>
-  );
-}
-
-const pillars = ["authentic", "instant", "warranty", "support"] as const;
-
-function WhyMastermind() {
-  const t = useTranslations("home.why");
-  return (
-    <section className="container-page py-16 sm:py-20">
-      <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-        <FadeIn>
-          <span className="eyebrow">{t("eyebrow")}</span>
-          <h2 className="mt-3 text-3xl sm:text-4xl">{t("title")}</h2>
-          <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">{t("body")}</p>
-          <Link href="/products" className={buttonClasses({ size: "lg", className: "mt-8" })}>
-            {t("cta")}
-            <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
-          </Link>
-        </FadeIn>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {pillars.map((key, index) => (
-            <FadeIn key={key} delay={index * 0.05}>
-              <div className="h-full rounded-2xl border border-border bg-surface p-6">
-                <BadgeCheck className="h-5 w-5 text-foreground" strokeWidth={1.6} aria-hidden />
-                <h3 className="mt-4 text-base font-semibold tracking-normal">
-                  {t(`pillars.${key}.title`)}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                  {t(`pillars.${key}.body`)}
-                </p>
-              </div>
-            </FadeIn>
-          ))}
-        </div>
-      </div>
     </section>
   );
 }

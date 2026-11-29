@@ -8,6 +8,8 @@ import { ProductBuyBox } from "@/components/product/ProductBuyBox";
 import { ProductTabs } from "@/components/product/ProductTabs";
 import { KindBadge } from "@/components/product/KindBadge";
 import { productKind } from "@/lib/catalog-meta";
+import { toSnapshot } from "@/lib/snapshot";
+import { StarRating } from "@/components/product/StarRating";
 import { ProductRail } from "@/components/home/ProductRail";
 import { getProduct } from "@/lib/queries";
 import { alternatesFor, localeUrl } from "@/lib/seo";
@@ -125,6 +127,8 @@ export default async function ProductPage({ params }: { params: Params }) {
 
             <h1 className="mt-2 text-3xl sm:text-4xl lg:text-[2.75rem] lg:leading-tight">{product.name}</h1>
 
+            <StarRating rating={product.rating} count={product.reviews_count} size="md" className="mt-3" />
+
             <div className="mt-4 flex flex-wrap gap-2">
               <KindBadge kind={kind} className="px-3 py-1 text-xs" />
               {product.badges.map((badge) => (
@@ -145,13 +149,8 @@ export default async function ProductPage({ params }: { params: Params }) {
 
             <div className="mt-8">
               <ProductBuyBox
-                productName={product.name}
-                kind={kind}
-                basePrice={product.price}
-                baseEgpPrice={product.egp_price}
-                compareAt={product.compare_at_price}
+                product={toSnapshot(product)}
                 compareAtEgp={product.egp_compare_at_price}
-                currency={product.currency}
                 variants={product.variants}
               />
             </div>
