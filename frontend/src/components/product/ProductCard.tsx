@@ -49,7 +49,7 @@ export function ProductCard({ product }: { product: ProductCardType }) {
         </div>
 
         {discount !== null && (
-          <span className="price absolute end-2.5 top-2.5 rounded-pill bg-accent px-2 py-0.5 text-[0.7rem] font-semibold text-accent-foreground">
+          <span className="price absolute end-2.5 top-2.5 rounded-pill bg-primary px-2 py-0.5 text-[0.7rem] font-semibold text-primary-foreground">
             {t("save", { percent: discount })}
           </span>
         )}

@@ -24,7 +24,7 @@ const tokens = [
   { name: "primary-hover", light: "#333333", dark: "#E5E7EB", use: "Button hover" },
 ];
 
-/** The complete brand palette: seven neutrals plus one sparing gold accent. */
+/** The complete brand palette — nothing outside these seven values. */
 const palette = [
   ["Ink", "#0B0B0B"],
   ["Ink 2", "#1F1F1F"],
@@ -33,7 +33,6 @@ const palette = [
   ["Mist", "#E5E7EB"],
   ["Snow", "#F7F7F7"],
   ["White", "#FFFFFF"],
-  ["Gold · accent", "#D4AF37"],
 ] as const;
 
 const logoVariants = [
@@ -161,7 +160,7 @@ export default async function DesignSystemPage({
           </table>
         </div>
 
-        <div className="mt-6 grid grid-cols-4 border border-border sm:grid-cols-8" dir="ltr">
+        <div className="mt-6 grid grid-cols-7 border border-border" dir="ltr">
           {palette.map(([name, hex]) => (
             <div key={hex} className="border-e border-border last:border-e-0">
               <div className="h-20" style={{ background: hex }} />
