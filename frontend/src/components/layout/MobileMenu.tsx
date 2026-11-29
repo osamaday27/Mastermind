@@ -10,9 +10,14 @@ import type { Category } from "@/lib/types";
 
 const primaryLinks = [
   { key: "home", href: "/" },
-  { key: "allProducts", href: "/products" },
-  { key: "bestSellers", href: "/products?featured=1" },
+  { key: "shop", href: "/products" },
+  { key: "bestSellers", href: "/products?badge=bestseller" },
   { key: "newArrivals", href: "/products?sort=newest" },
+  { key: "wishlist", href: "/wishlist" },
+  { key: "account", href: "/account" },
+  { key: "trackOrder", href: "/track-order" },
+  { key: "about", href: "/about" },
+  { key: "faq", href: "/faq" },
   { key: "contact", href: "/contact" },
 ] as const;
 

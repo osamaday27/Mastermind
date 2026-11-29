@@ -1,7 +1,8 @@
-import { useLocale, useTranslations } from "next-intl";
-import { Headset, Search } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Headset } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { buttonClasses } from "@/components/ui/Button";
+import { SearchBar } from "@/components/catalog/SearchBar";
+import { HeaderActions } from "@/components/commerce/HeaderActions";
 import { Logo } from "./Logo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
@@ -12,29 +13,6 @@ import type { Category } from "@/lib/types";
 
 const navLinkClass =
   "text-sm text-muted-foreground transition-colors hover:text-foreground";
-
-/** Header search — a plain GET form, so it works before (and without) JS. */
-function HeaderSearch({ className }: { className?: string }) {
-  const locale = useLocale();
-  const t = useTranslations("nav");
-  return (
-    <form action={`/${locale}/products`} role="search" className={className}>
-      <label className="relative block">
-        <span className="sr-only">{t("search")}</span>
-        <Search
-          className="pointer-events-none absolute start-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-          aria-hidden
-        />
-        <input
-          type="search"
-          name="q"
-          placeholder={t("searchPlaceholder")}
-          className="h-11 w-full rounded-pill border border-border bg-card ps-11 pe-4 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:border-border-strong focus:bg-background focus:outline-none"
-        />
-      </label>
-    </form>
-  );
-}
 
 export function Header({ categories }: { categories: Category[] }) {
   const t = useTranslations("nav");
@@ -54,17 +32,12 @@ export function Header({ categories }: { categories: Category[] }) {
       <div className="container-page flex h-16 items-center gap-4 lg:h-[4.5rem] lg:gap-8">
         <Logo />
 
-        <HeaderSearch className="hidden flex-1 md:block md:max-w-xl lg:max-w-2xl" />
+        <SearchBar className="hidden flex-1 md:block md:max-w-xl lg:max-w-2xl" />
 
-        <div className="ms-auto flex items-center gap-1.5 sm:gap-2">
-          <ThemeToggle />
+        <div className="ms-auto flex items-center gap-1 sm:gap-1.5">
           <LanguageSwitcher className="hidden sm:inline-flex" />
-          <Link
-            href="/products"
-            className={buttonClasses({ size: "sm", className: "hidden lg:inline-flex" })}
-          >
-            {t("shopNow")}
-          </Link>
+          <ThemeToggle />
+          <HeaderActions />
           <MobileMenu categories={categories} />
         </div>
       </div>
@@ -74,13 +47,22 @@ export function Header({ categories }: { categories: Category[] }) {
         <nav className="container-page flex h-11 items-center gap-7">
           <MegaMenu categories={categories} />
           <Link href="/products" className={navLinkClass}>
-            {t("allProducts")}
+            {t("shop")}
           </Link>
-          <Link href="/products?featured=1" className={navLinkClass}>
+          <Link href="/products?badge=bestseller" className={navLinkClass}>
             {t("bestSellers")}
           </Link>
           <Link href="/products?sort=newest" className={navLinkClass}>
             {t("newArrivals")}
+          </Link>
+          <Link href="/about" className={navLinkClass}>
+            {t("about")}
+          </Link>
+          <Link href="/faq" className={navLinkClass}>
+            {t("faq")}
+          </Link>
+          <Link href="/track-order" className={navLinkClass}>
+            {t("trackOrder")}
           </Link>
           <Link href="/contact" className={navLinkClass}>
             {t("contact")}
@@ -98,7 +80,7 @@ export function Header({ categories }: { categories: Category[] }) {
 
       {/* Mobile search */}
       <div className="container-page pb-3 md:hidden">
-        <HeaderSearch />
+        <SearchBar />
       </div>
     </header>
   );
