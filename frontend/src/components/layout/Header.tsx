@@ -45,7 +45,7 @@ export function Header({ categories }: { categories: Category[] }) {
       {/* Promo bar */}
       <div className="bg-ink text-white">
         <div className="container-page flex h-9 items-center justify-center gap-3 text-[0.72rem] sm:justify-between">
-          <p className="font-display font-bold uppercase tracking-[0.16em]">{tc("slogan")}</p>
+          <p className="font-display font-bold uppercase tracking-[0.16em] text-gold">{tc("slogan")}</p>
           <p className="hidden text-mist sm:block">{tc("promo")}</p>
         </div>
       </div>

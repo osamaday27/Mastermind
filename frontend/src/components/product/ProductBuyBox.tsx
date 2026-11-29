@@ -64,7 +64,7 @@ export function ProductBuyBox({
             {compareLabel && discount !== null && (
               <>
                 <span className="price text-lg text-muted-foreground line-through">{compareLabel}</span>
-                <span className="price rounded-pill bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground">
+                <span className="price rounded-pill bg-accent px-2.5 py-0.5 text-xs font-semibold text-accent-foreground">
                   {t("save", { percent: discount })}
                 </span>
               </>

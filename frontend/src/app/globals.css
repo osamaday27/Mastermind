@@ -4,7 +4,10 @@
    MasterMind — Design Tokens · "Shop Smarter. Live Better."
    Strictly monochrome: #0B0B0B #1F1F1F #333333 #6B7280 #E5E7EB #F7F7F7 #FFFFFF
    (≈60% white / light gray · 30% black / dark gray · 10% medium gray).
-   No gradients, no accent colours, no heavy shadows, sharp 1px geometry.
+   Plus ONE accent — pure gold #D4AF37 — used sparingly (≈2%): slogan,
+   discount badges and active indicators. Gold is never body text on white;
+   it sits behind ink (#0B0B0B) text or on ink backgrounds only.
+   No gradients, no heavy shadows, crisp 1px geometry.
    `.dark` on <html> swaps every semantic token, so components use semantic
    utilities (bg-surface, text-muted-foreground, border-border …) only.
    ========================================================================== */
@@ -32,6 +35,10 @@
   --primary: #0B0B0B;
   --primary-hover: #333333;
   --primary-foreground: #FFFFFF;
+
+  /* Accent — pure gold, sparingly */
+  --accent: #D4AF37;
+  --accent-foreground: #0B0B0B;
 
   /* Badges */
   --badge: #FFFFFF;
@@ -62,6 +69,9 @@
   --primary-hover: #E5E7EB;
   --primary-foreground: #0B0B0B;
 
+  --accent: #D4AF37;
+  --accent-foreground: #0B0B0B;
+
   --badge: #0B0B0B;
   --badge-foreground: #FFFFFF;
   --badge-border: #333333;
@@ -86,6 +96,8 @@
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
   --color-badge: var(--badge);
   --color-badge-foreground: var(--badge-foreground);
   --color-badge-border: var(--badge-border);
@@ -101,6 +113,7 @@
   --color-steel: #6B7280;
   --color-mist: #E5E7EB;
   --color-snow: #F7F7F7;
+  --color-gold: #D4AF37;
 
   /* Typography — font CSS vars are injected by next/font in the layout. */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;

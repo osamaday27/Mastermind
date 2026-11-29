@@ -84,7 +84,7 @@ export function Footer() {
       <div className="container-page grid gap-10 border-t border-ink-3 py-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.3fr]">
         <div>
           <Logo variant="white" />
-          <p className="mt-5 font-display text-sm font-bold uppercase tracking-[0.14em] text-white">
+          <p className="mt-5 font-display text-sm font-bold uppercase tracking-[0.14em] text-gold">
             {tc("slogan")}
           </p>
           <p className="mt-2 max-w-xs text-sm leading-relaxed">{t("tagline")}</p>
